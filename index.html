@@ -40,7 +40,8 @@
     .two-cols-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 0.75rem; align-items: start; }
     @media (max-width: 768px) { .two-cols-grid { grid-template-columns: minmax(0, 1fr); } }
     .chord-anchor { position: relative; display: inline; }
-    .chord-float { position: absolute; bottom: 1.02em; left: 0; white-space: nowrap; line-height: 1.08; pointer-events: none; letter-spacing: -0.02em; }
+    .chord-float { position: absolute; bottom: 1.02em; left: 0; font-weight: 700; white-space: nowrap; line-height: 1.08; pointer-events: none; letter-spacing: -0.02em; }
+    .chord-inline { font-weight: 700; }
     .chords-only-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.65em; row-gap: 0.2em; padding: 0.1em 0; }
     .repeat-block { position: relative; border-left: 2px solid #94a3b8; padding-left: 0.65rem; }
     .repeat-block .repeat-block { margin-top: 0.2em; margin-bottom: 0.15em; }
@@ -249,7 +250,6 @@
               <button onclick="setChordScale(0.82, 'M')" id="csM" class="px-1.5 py-1 bg-white text-slate-600 border-l">M</button>
               <button onclick="setChordScale(0.94, 'L')" id="csL" class="px-1.5 py-1 bg-indigo-600 text-white border-l">L</button>
             </div>
-            <!-- CONTROL DE ESPACIO ENTRE RENGLONES -->
             <div class="flex items-center border rounded overflow-hidden text-[11px] font-semibold" data-i18n-title="lineSpacingTitle" title="Espacio entre renglones">
               <span class="px-1.5 py-1 bg-slate-50 text-slate-500 border-r">↕</span>
               <button onclick="changeLineSpacing(-0.05)" class="px-1.5 py-1 bg-white hover:bg-slate-100 text-slate-700">-</button>
@@ -503,7 +503,6 @@
       body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)\n\n@tono: Ab\n# Coro Final (Sube ½ tono)\nCuán [Ab]grande es [Eb/G]Dios, cántale cuán [Fm7]grande es [Ab/C]Dios\nY [Dbadd9]todos lo ve[Bbm7]rán, cuán [Eb7sus4]grande es [Ab]Dios`
     };
 
-    // ================= PERMISOS DE EDITOR / MODO LECTURA =================
     function isEmailAllowedEditor(email) {
       if (!email) return false;
       const cleanList = ALLOWED_EDITORS.map(e => e.trim().toLowerCase()).filter(Boolean);
@@ -559,7 +558,6 @@
       showToast(i18n[lang].toastEditorLocked);
     }
 
-    // ================= INDEXEDDB =================
     function openWorshipIDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
@@ -622,7 +620,6 @@
       return `${slug}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     }
 
-    // ================= LÓGICA MUSICAL Y MODULACIONES =================
     function noteToIndex(note) { let i = SHARPS.indexOf(note); return i !== -1 ? i : FLATS.indexOf(note); }
     function getScaleArrayForKey(k) { return FLAT_KEYS.includes(k) ? FLATS : (SHARP_KEYS.includes(k) ? SHARPS : NEUTRAL_MAP); }
     function indexToNote(idx, k) { return getScaleArrayForKey(k)[((idx % 12) + 12) % 12]; }
@@ -680,7 +677,6 @@
     }
     function chordObjToString(o) { return `${o.main}${o.sup}${o.slash}`; }
 
-    // ================= PARSER Y RENDER =================
     const PAGE_BREAK_REGEX = /^(?:-{3,}|={3,}|\{(?:new_page|np|pagebreak)\}|#pagebreak|\[pagebreak\])$/i;
     const KEY_CHANGE_REGEX = /^(?:@(?:key|tono)\s*:\s*|(?:\{)?(?:key|tono)\s*:\s*|\[\s*(?:key|tono)\s*:\s*)([A-G][#b]?m?)\s*(?:\}|\])?$/i;
     const SECTION_REPEAT_REGEX = /^(.*?)\s*(?:\(\s*[x×]\s*(\d+)\s*\)|\(\s*(\d+)\s*[x×]\s*\)|[x×]\s*(\d+)|(\d+)\s*[x×])\s*$/i;
@@ -727,8 +723,8 @@
 
     function createKeyChangeElement(newKeyInfo, delta) {
       const div = document.createElement('div'); div.className = 'song-line key-change-line flex items-center gap-2 flex-wrap';
-      div.style.marginTop = (0.35 * lineSpacing).toFixed(2) + 'em';
-      div.style.marginBottom = (0.25 * lineSpacing).toFixed(2) + 'em';
+      div.style.marginTop = (0.28 * lineSpacing).toFixed(2) + 'em';
+      div.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em';
       const deltaStr = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${delta} ${i18n[lang].semitonesWord})`;
       const refHint = notationMode === 'rom' ? ` · I = ${newKeyInfo.degreeRefName}` : (notationMode === 'nns' ? ` · 1 = ${newKeyInfo.degreeRefName}` : '');
       const capoHint = newKeyInfo.capo > 0 ? ` · Capo: ${newKeyInfo.effectiveKeyName}` : '';
@@ -751,16 +747,24 @@
     }
 
     function resolveChordCollisions() {
-      const minGap = Math.max(4, Math.round(fontSize * 0.32));
+      const minGap = Math.max(6, Math.round(fontSize * Math.max(0.36, chordScale * 0.44)));
       document.querySelectorAll('#outBody .lyric-line').forEach(lineEl => {
+        lineEl.querySelectorAll('.auto-chord-wrap').forEach(br => br.remove());
         const anchors = Array.from(lineEl.querySelectorAll('.chord-anchor')), markers = Array.from(lineEl.querySelectorAll('.inline-repeat-marker, .repeat-tag, .dynamic-inline'));
         anchors.forEach(a => { a.style.marginLeft = ''; }); markers.forEach(m => { m.style.marginLeft = ''; });
+
         for (let i = 1; i < anchors.length; i++) {
           const pf = anchors[i - 1].querySelector('.chord-float'), cf = anchors[i].querySelector('.chord-float'); if (!pf || !cf) continue;
           const pr = pf.getBoundingClientRect(), cr = cf.getBoundingClientRect();
           if (Math.abs(cr.top - pr.top) < 10 && cr.left < pr.right + minGap) {
             anchors[i].style.marginLeft = Math.ceil(pr.right + minGap - cr.left) + 'px';
-            if (Math.abs(cf.getBoundingClientRect().top - pr.top) >= 10) anchors[i].style.marginLeft = '';
+            if (Math.abs(cf.getBoundingClientRect().top - pr.top) >= 10) {
+              // Evitar que al quitar margen el acorde regrese al renglón de arriba encimándose: bajarlo limpio al siguiente renglón
+              anchors[i].style.marginLeft = '';
+              const br = document.createElement('br');
+              br.className = 'auto-chord-wrap';
+              anchors[i].parentNode.insertBefore(br, anchors[i]);
+            }
           }
         }
         anchors.forEach(anchor => {
@@ -788,22 +792,22 @@
       if (parsed.type === 'empty') return null;
       if (parsed.type === 'section') {
         const div = document.createElement('div'); div.className = 'song-line section-header flex items-center gap-2 flex-wrap';
-        div.style.paddingBottom = (0.16 * lineSpacing).toFixed(2) + 'em';
-        div.style.marginBottom = (0.08 * lineSpacing).toFixed(2) + 'em';
+        div.style.paddingBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
+        div.style.marginBottom = (0.06 * lineSpacing).toFixed(2) + 'em';
         const sec = document.createElement('span'); sec.className = `section-badge inline-block px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${stageMode ? 'bg-slate-700 text-amber-300' : 'bg-slate-200 text-slate-700'}`; sec.textContent = parsed.text; div.appendChild(sec);
         if (parsed.repeat > 1) div.appendChild(createSubtleRepeatTag(parsed.repeat, false));
         return div;
       }
       if (parsed.type === 'dynamic') {
         const div = document.createElement('div'); div.className = `song-line dynamic-cue-line text-[0.82em] italic font-medium ${stageMode ? 'text-amber-300/80' : 'text-slate-500'}`;
-        div.style.marginBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
+        div.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em';
         div.textContent = `▸ ${parsed.text}`; return div;
       }
       if (parsed.chordsOnly) {
         const row = document.createElement('div'); row.className = 'song-line chords-only-line';
-        row.style.marginBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
+        row.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em';
         parsed.segments.forEach(seg => {
-          if (seg.chord) { const cEl = document.createElement('span'); cEl.className = `chord-inline font-bold ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`; cEl.style.fontSize = Math.max(chordScale, 0.88) + 'em'; renderChordHtml(cEl, seg.chord); row.appendChild(cEl); }
+          if (seg.chord) { const cEl = document.createElement('span'); cEl.className = `chord-inline ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`; cEl.style.fontSize = Math.max(chordScale, 0.88) + 'em'; renderChordHtml(cEl, seg.chord); row.appendChild(cEl); }
           if (seg.text) appendFormattedText(row, seg.text, true);
         });
         if (parsed.repeat > 1) row.appendChild(createSubtleRepeatTag(parsed.repeat, false));
@@ -812,19 +816,18 @@
 
       const hasChords = parsed.segments.some(s => s.chord !== null), lineDiv = document.createElement('div');
       lineDiv.className = 'song-line lyric-line whitespace-normal';
-      lineDiv.style.marginBottom = (0.10 * lineSpacing).toFixed(2) + 'em';
+      lineDiv.style.marginBottom = (0.08 * lineSpacing).toFixed(2) + 'em';
       if (hasChords) {
-        // Espaciado estético optimizado por defecto (lineSpacing = 1.0) y 100% escalable
-        lineDiv.style.lineHeight = Math.max(1.35, (1.10 + chordScale * 1.02) * lineSpacing).toFixed(2);
-        lineDiv.style.paddingTop = (chordScale * 0.48 * Math.min(lineSpacing, 1.2)).toFixed(2) + 'em';
+        lineDiv.style.lineHeight = Math.max(1.40, (1.22 + chordScale * 1.06) * lineSpacing).toFixed(2);
+        lineDiv.style.paddingTop = (chordScale * 0.56 * Math.min(lineSpacing, 1.2)).toFixed(2) + 'em';
       } else {
-        lineDiv.style.lineHeight = Math.max(1.15, 1.35 * lineSpacing).toFixed(2);
+        lineDiv.style.lineHeight = Math.max(1.15, 1.32 * lineSpacing).toFixed(2);
       }
 
       parsed.segments.forEach(seg => {
         if (!seg.chord) { appendFormattedText(lineDiv, seg.text, false); return; }
         const anchor = document.createElement('span'); anchor.className = 'chord-anchor';
-        const cSpan = document.createElement('span'); cSpan.className = `chord-float font-bold ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`;
+        const cSpan = document.createElement('span'); cSpan.className = `chord-float ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`;
         cSpan.style.fontSize = chordScale + 'em';
         cSpan.style.bottom = (0.94 + Math.min(lineSpacing, 1.25) * 0.08).toFixed(2) + 'em';
         renderChordHtml(cSpan, seg.chord); anchor.appendChild(cSpan);
@@ -838,7 +841,7 @@
     function openRepeatBlock() {
       const b = document.createElement('div');
       b.className = `repeat-block ${stageMode ? 'stage-repeat' : ''}`;
-      b.style.marginBottom = (0.22 * lineSpacing).toFixed(2) + 'em';
+      b.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em';
       return b;
     }
     function closeRepeatBlock(blockEl, repeatCount) {
@@ -901,7 +904,7 @@
       function applyPendingGap(c) {
         if (!pendingGap) return;
         const prev = Array.isArray(c) ? c[c.length - 1] : c.lastElementChild;
-        if (prev) prev.style.marginBottom = (0.62 * lineSpacing).toFixed(2) + 'em';
+        if (prev) prev.style.marginBottom = (0.58 * lineSpacing).toFixed(2) + 'em';
         pendingGap = false;
       }
       function pushEl(c, el) { if (!el) return; applyPendingGap(c); if (Array.isArray(c)) c.push(el); else c.appendChild(el); }
@@ -944,6 +947,7 @@
     window.addEventListener('resize', resolveChordCollisions);
     window.addEventListener('beforeprint', resolveChordCollisions);
     window.addEventListener('afterprint', resolveChordCollisions);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(resolveChordCollisions);
 
     function insertPageBreak() {
       const ta = document.getElementById('inBody'), pos = ta.selectionStart, val = ta.value;
@@ -951,7 +955,6 @@
     }
     function onBodyInput() { renderDiatonicButtons(); render(); }
 
-    // ================= MODULACIÓN EN EL EDITOR =================
     function getActiveOrigKeyAtPos(pos) {
       const baseKey = document.getElementById('inKey').value, ta = document.getElementById('inBody');
       let currentKey = baseKey;
@@ -986,7 +989,6 @@
     }
     function applyKeyChangeSelected() { applyKeyChangeToEditor(document.getElementById('modTargetKey').value); }
 
-    // ================= DINÁMICAS, REPETICIONES, CONSTRUCTOR =================
     function setDynTab(t) { activeDynTab = t; renderDynamicsPanel(); }
     function renderDynamicsPanel() {
       const cats = DYNAMICS_CATALOG[lang];
