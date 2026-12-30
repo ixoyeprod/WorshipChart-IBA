@@ -481,70 +481,69 @@
     const chordStr=o=>`${o.main}${o.sup}${o.slash}`;
 
     // ================= GUITARRA CAGED + PIANO INVERSIONES =================
-    // Formato compacto: [frets, shape, diff, esLabel, enLabel]
+    // [frets, shape, esLabel, enLabel] (la dificultad se calcula por geometria real)
     const G_CUR={
-      'C':[[[-1,3,2,0,1,0],'C',1,'Abierta (Estándar)','Open (Standard)']],
-      'C/E':[[[0,3,2,0,1,0],'C',1,'Abierta / Bajo E','Open / E Bass']],
-      'C/G':[[[3,3,2,0,1,0],'C',1,'Abierta / Bajo G','Open / G Bass']],
-      'Cmaj7':[[[-1,3,2,0,0,0],'C',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Cadd9':[[[-1,3,2,0,3,0],'C',1,'Abierta (Alabanza)','Open (Worship)'],[[-1,3,2,0,3,3],'C',1,'Abierta c/ 5ta aguda','Open w/ high 5th']],
-      'Cmaj9':[[[-1,3,2,4,3,0],'C',2,'Abierta Jazz/Gospel','Open Jazz/Gospel']],
-      'Csus4':[[[-1,3,3,0,1,1],'C',2,'Posición baja','Low position']],
-      'C7':[[[-1,3,2,3,1,0],'C',1,'Abierta (Estándar)','Open (Standard)']],
-      'D':[[[-1,-1,0,2,3,2],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'D/F#':[[[2,0,0,2,3,2],'D',1,'Pulgar F# (Alabanza)','Thumb F# (Worship)'],[[2,-1,0,2,3,2],'D',2,'Bajo F# (5ta mut.)','F# bass (muted A)']],
-      'D/A':[[[-1,0,0,2,3,2],'D',1,'Abierta / Bajo A','Open / A Bass']],
-      'Dsus4':[[[-1,-1,0,2,3,3],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'Dsus2':[[[-1,-1,0,2,3,0],'D',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Dadd9':[[[-1,-1,0,2,3,0],'D',1,'Abierta (Tipo D2)','Open (D2 feel)']],
-      'D7':[[[-1,-1,0,2,1,2],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'D7sus4':[[[-1,-1,0,2,1,3],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'Dmaj7':[[[-1,-1,0,2,2,2],'D',1,'Abierta (1 dedo)','Open (1-finger bar)']],
-      'Dm':[[[-1,-1,0,2,3,1],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'Dm7':[[[-1,-1,0,2,1,1],'D',1,'Abierta (Estándar)','Open (Standard)']],
-      'Dm9':[[[-1,-1,0,2,1,0],'D',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'E':[[[0,2,2,1,0,0],'E',1,'Abierta (Estándar)','Open (Standard)']],
-      'E/G#':[[[4,2,2,1,0,0],'E',3,'Posición baja / G#','Low pos / G#'],[[4,-1,2,4,5,-1],'C',3,'Inversión media','Mid inversion']],
-      'E7':[[[0,2,0,1,0,0],'E',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Esus4':[[[0,2,2,2,0,0],'E',1,'Abierta (Estándar)','Open (Standard)']],
-      'Em':[[[0,2,2,0,0,0],'E',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Em7':[[[0,2,2,0,3,0],'E',1,'Abierta (Estándar)','Open (Standard)'],[[0,2,2,0,3,3],'E',1,'Abierta (Alabanza)','Open (Worship)']],
-      'Em7/D':[[[-1,-1,0,0,3,0],'D',1,'Abierta / Bajo D','Open / D Bass']],
-      'Em9':[[[0,2,0,0,0,2],'E',1,'Abierta (Fácil)','Open (Easy)']],
-      'F':[[[-1,-1,3,2,1,1],'D',2,'Media cejilla (Fácil)','Mini barre (Easy)'],[[1,3,3,2,1,1],'E',3,'Cejilla estándar','Full barre']],
-      'F/A':[[[-1,0,3,2,1,1],'C',2,'Abierta / Bajo A','Open / A Bass']],
-      'F/C':[[[-1,3,3,2,1,1],'E',2,'Bajo C (5 cuerdas)','C bass (5 str)']],
-      'Fmaj7':[[[-1,-1,3,2,1,0],'D',1,'Abierta (Muy fácil)','Open (Very easy)'],[[-1,3,3,2,1,0],'C',2,'Abierta / Bajo C','Open / C bass']],
-      'Fadd9':[[[-1,-1,3,2,1,3],'D',2,'Abierta (Alabanza)','Open (Worship)']],
-      'Fm':[[[1,3,3,1,1,1],'E',3,'Cejilla estándar','Full barre'],[[-1,-1,3,1,1,1],'D',2,'Media cejilla (Fácil)','Half barre']],
-      'Fm7':[[[1,3,1,1,1,1],'E',3,'Cejilla estándar','Full barre'],[[1,-1,1,1,1,-1],'E',2,'Shell sin cejilla','Shell voicing']],
-      'G':[[[3,2,0,0,0,3],'G',1,'Abierta (Estándar)','Open (Standard)'],[[3,2,0,0,3,3],'G',1,'Abierta (Alabanza 4 dedos)','Open (4-finger Worship)']],
-      'G/B':[[[-1,2,0,0,0,3],'G',1,'Abierta / Bajo B','Open / B Bass'],[[-1,2,0,0,3,3],'G',1,'Abierta (Alabanza / B)','Open (Worship / B)']],
-      'G/D':[[[-1,-1,0,0,0,3],'G',1,'Abierta / Bajo D','Open / D Bass']],
-      'Gsus4':[[[3,2,0,0,1,3],'G',1,'Abierta (Estándar)','Open (Standard)']],
-      'G7':[[[3,2,0,0,0,1],'G',1,'Abierta (Estándar)','Open (Standard)']],
-      'G6':[[[3,2,0,0,0,0],'G',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Gm':[[[3,5,5,3,3,3],'E',3,'Cejilla traste 3','3rd fret barre'],[[-1,-1,0,3,3,3],'D',2,'Tríada c/ D al aire','Triad w/ open D']],
-      'Gm7':[[[3,5,3,3,3,3],'E',3,'Cejilla traste 3','3rd fret barre'],[[3,-1,3,3,3,-1],'E',2,'Shell traste 3 (Fácil)','3rd fret shell']],
-      'A':[[[-1,0,2,2,2,0],'A',1,'Abierta (Estándar)','Open (Standard)']],
-      'A/C#':[[[-1,4,2,2,2,0],'A',2,'Abierta / Bajo C#','Open / C# Bass']],
-      'Asus2':[[[-1,0,2,2,0,0],'A',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Asus4':[[[-1,0,2,2,3,0],'A',1,'Abierta (Estándar)','Open (Standard)']],
-      'A7':[[[-1,0,2,0,2,0],'A',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'A7sus4':[[[-1,0,2,0,3,0],'A',1,'Abierta (Fácil)','Open (Easy)']],
-      'Amaj7':[[[-1,0,2,1,2,0],'A',1,'Abierta (Estándar)','Open (Standard)']],
-      'Am':[[[-1,0,2,2,1,0],'A',1,'Abierta (Estándar)','Open (Standard)']],
-      'Am7':[[[-1,0,2,0,1,0],'A',1,'Abierta (Muy fácil)','Open (Very easy)']],
-      'Am7/G':[[[3,0,2,0,1,0],'A',1,'Abierta / Bajo G','Open / G Bass']],
-      'Am9':[[[-1,0,2,4,1,0],'A',2,'Abierta (Alabanza)','Open (Worship)']],
-      'Bm':[[[-1,2,4,4,3,2],'A',3,'Cejilla estándar','Standard barre'],[[-1,2,0,4,3,2],'A',2,'Sin cejilla (D al aire)','No barre (open D)']],
-      'Bm7':[[[-1,2,0,2,0,2],'A',1,'Abierta (Alabanza fácil)','Open (Easy worship)'],[[-1,2,4,2,3,2],'A',3,'Cejilla traste 2','2nd fret barre']],
-      'Bm7b5':[[[-1,2,3,2,3,-1],'A',2,'Posición baja','Low position']],
-      'B/D#':[[[-1,6,4,4,4,-1],'A',3,'Inversión / Bajo D#','Inversion / D#']],
-      'Bb/D':[[[-1,5,3,3,3,-1],'A',3,'Inversión / Bajo D','Inversion / D']]
+      'C':[[[-1,3,2,0,1,0],'C','Abierta (Estándar)','Open (Standard)']],
+      'C/E':[[[0,3,2,0,1,0],'C','Abierta / Bajo E','Open / E Bass']],
+      'C/G':[[[3,3,2,0,1,0],'C','Abierta / Bajo G','Open / G Bass']],
+      'Cmaj7':[[[-1,3,2,0,0,0],'C','Abierta (Muy fácil)','Open (Very easy)']],
+      'Cadd9':[[[-1,3,2,0,3,0],'C','Abierta (Alabanza)','Open (Worship)'],[[-1,3,2,0,3,3],'C','Abierta c/ 5ta aguda','Open w/ high 5th']],
+      'Cmaj9':[[[-1,3,2,4,3,0],'C','Abierta Jazz/Gospel','Open Jazz/Gospel']],
+      'Csus4':[[[-1,3,3,0,1,1],'C','Posición baja','Low position']],
+      'C7':[[[-1,3,2,3,1,0],'C','Abierta (Estándar)','Open (Standard)']],
+      'D':[[[-1,-1,0,2,3,2],'D','Abierta (Estándar)','Open (Standard)']],
+      'D/F#':[[[2,0,0,2,3,2],'D','Pulgar F# (Alabanza)','Thumb F# (Worship)'],[[2,-1,0,2,3,2],'D','Bajo F# (5ta mut.)','F# bass (muted A)']],
+      'D/A':[[[-1,0,0,2,3,2],'D','Abierta / Bajo A','Open / A Bass']],
+      'Dsus4':[[[-1,-1,0,2,3,3],'D','Abierta (Estándar)','Open (Standard)']],
+      'Dsus2':[[[-1,-1,0,2,3,0],'D','Abierta (Muy fácil)','Open (Very easy)']],
+      'Dadd9':[[[-1,-1,0,2,3,0],'D','Abierta (Tipo D2)','Open (D2 feel)']],
+      'D7':[[[-1,-1,0,2,1,2],'D','Abierta (Estándar)','Open (Standard)']],
+      'D7sus4':[[[-1,-1,0,2,1,3],'D','Abierta (Estándar)','Open (Standard)']],
+      'Dmaj7':[[[-1,-1,0,2,2,2],'D','Abierta (1 dedo)','Open (1-finger bar)']],
+      'Dm':[[[-1,-1,0,2,3,1],'D','Abierta (Estándar)','Open (Standard)']],
+      'Dm7':[[[-1,-1,0,2,1,1],'D','Abierta (Estándar)','Open (Standard)']],
+      'Dm9':[[[-1,-1,0,2,1,0],'D','Abierta (Muy fácil)','Open (Very easy)']],
+      'E':[[[0,2,2,1,0,0],'E','Abierta (Estándar)','Open (Standard)']],
+      'E/G#':[[[4,2,2,1,0,0],'E','Posición baja / G#','Low pos / G#'],[[4,-1,2,4,5,-1],'C','Inversión media','Mid inversion']],
+      'E7':[[[0,2,0,1,0,0],'E','Abierta (Muy fácil)','Open (Very easy)']],
+      'Esus4':[[[0,2,2,2,0,0],'E','Abierta (Estándar)','Open (Standard)']],
+      'Em':[[[0,2,2,0,0,0],'E','Abierta (Muy fácil)','Open (Very easy)']],
+      'Em7':[[[0,2,2,0,3,0],'E','Abierta (Estándar)','Open (Standard)'],[[0,2,2,0,3,3],'E','Abierta (Alabanza)','Open (Worship)']],
+      'Em7/D':[[[-1,-1,0,0,3,0],'D','Abierta / Bajo D','Open / D Bass']],
+      'Em9':[[[0,2,0,0,0,2],'E','Abierta (Fácil)','Open (Easy)']],
+      'F':[[[-1,-1,3,2,1,1],'D','Media cejilla (Sin 5ta/6ta)','Mini barre (4 str)'],[[1,3,3,2,1,1],'E','Cejilla estándar','Full barre']],
+      'F/A':[[[-1,0,3,2,1,1],'C','Abierta / Bajo A','Open / A Bass']],
+      'F/C':[[[-1,3,3,2,1,1],'E','Bajo C (5 cuerdas)','C bass (5 str)']],
+      'Fmaj7':[[[-1,-1,3,2,1,0],'D','Abierta (Muy fácil)','Open (Very easy)'],[[-1,3,3,2,1,0],'C','Abierta / Bajo C','Open / C bass']],
+      'Fadd9':[[[-1,-1,3,2,1,3],'D','Abierta (Alabanza)','Open (Worship)']],
+      'Fm':[[[-1,-1,3,1,1,1],'D','Media cejilla','Half barre'],[[1,3,3,1,1,1],'E','Cejilla estándar','Full barre']],
+      'Fm7':[[[1,-1,1,1,1,-1],'E','Shell sin cejilla completa','Shell voicing'],[[1,3,1,1,1,1],'E','Cejilla estándar','Full barre']],
+      'G':[[[3,2,0,0,0,3],'G','Abierta (Estándar)','Open (Standard)'],[[3,2,0,0,3,3],'G','Abierta (Alabanza 4 dedos)','Open (4-finger Worship)']],
+      'G/B':[[[-1,2,0,0,0,3],'G','Abierta / Bajo B','Open / B Bass'],[[-1,2,0,0,3,3],'G','Abierta (Alabanza / B)','Open (Worship / B)']],
+      'G/D':[[[-1,-1,0,0,0,3],'G','Abierta / Bajo D','Open / D Bass']],
+      'Gsus4':[[[3,2,0,0,1,3],'G','Abierta (Estándar)','Open (Standard)']],
+      'G7':[[[3,2,0,0,0,1],'G','Abierta (Estándar)','Open (Standard)']],
+      'G6':[[[3,2,0,0,0,0],'G','Abierta (Muy fácil)','Open (Very easy)']],
+      'Gm':[[[-1,-1,0,3,3,3],'D','Tríada c/ D al aire','Triad w/ open D'],[[3,5,5,3,3,3],'E','Cejilla traste 3','3rd fret barre']],
+      'Gm7':[[[3,-1,3,3,3,-1],'E','Shell traste 3','3rd fret shell'],[[3,5,3,3,3,3],'E','Cejilla traste 3','3rd fret barre']],
+      'A':[[[-1,0,2,2,2,0],'A','Abierta (Estándar)','Open (Standard)']],
+      'A/C#':[[[-1,4,2,2,2,0],'A','Abierta / Bajo C#','Open / C# Bass']],
+      'Asus2':[[[-1,0,2,2,0,0],'A','Abierta (Muy fácil)','Open (Very easy)']],
+      'Asus4':[[[-1,0,2,2,3,0],'A','Abierta (Estándar)','Open (Standard)']],
+      'A7':[[[-1,0,2,0,2,0],'A','Abierta (Muy fácil)','Open (Very easy)']],
+      'A7sus4':[[[-1,0,2,0,3,0],'A','Abierta (Fácil)','Open (Easy)']],
+      'Amaj7':[[[-1,0,2,1,2,0],'A','Abierta (Estándar)','Open (Standard)']],
+      'Am':[[[-1,0,2,2,1,0],'A','Abierta (Estándar)','Open (Standard)']],
+      'Am7':[[[-1,0,2,0,1,0],'A','Abierta (Muy fácil)','Open (Very easy)']],
+      'Am7/G':[[[3,0,2,0,1,0],'A','Abierta / Bajo G','Open / G Bass']],
+      'Am9':[[[-1,0,2,4,1,0],'A','Abierta (Alabanza)','Open (Worship)']],
+      'Bm':[[[-1,2,0,4,3,2],'A','Sin cejilla (D al aire)','No barre (open D)'],[[-1,2,4,4,3,2],'A','Cejilla estándar','Standard barre']],
+      'Bm7':[[[-1,2,0,2,0,2],'A','Abierta (Alabanza fácil)','Open (Easy worship)'],[[-1,2,4,2,3,2],'A','Cejilla traste 2','2nd fret barre']],
+      'Bm7b5':[[[-1,2,3,2,3,-1],'A','Posición baja','Low position']],
+      'B/D#':[[[-1,6,4,4,4,-1],'A','Inversión / Bajo D#','Inversion / D#']],
+      'Bb/D':[[[-1,5,3,3,3,-1],'A','Inversión / Bajo D','Inversion / D']]
     };
 
-    // [shape, anchorStr, minFret, qualities, offsets, esNote, enNote]
     const CAGED_TPL=[
       ['E',0,0,[''],[0,2,2,1,0,0],'Cejilla 6ta','Barre 6th'],['E',0,0,['m'],[0,2,2,0,0,0],'Menor 6ta','Minor 6th'],['E',0,0,['7'],[0,2,0,1,0,0],'Dom7 6ta','Dom7 6th'],['E',0,1,['maj7'],[0,-1,1,1,0,-1],'Shell Maj7 (6ta)','Maj7 shell 6th'],
       ['E',0,0,['m7'],[0,2,0,0,0,0],'m7 6ta','m7 6th'],['E',0,1,['m7'],[0,-1,0,0,0,-1],'Shell m7 (Popular)','m7 shell'],['E',0,0,['sus4'],[0,2,2,2,0,0],'Sus4 6ta','Sus4 6th'],['E',0,0,['7sus4'],[0,2,0,2,0,0],'7sus4 6ta','7sus4 6th'],
@@ -569,30 +568,48 @@
         let bf=-1;for(let f=0;f<=sF+3;f++){if(f>0&&f<sF)continue;if((tun[bS]+f)%12===tb){bf=f;break;}}
         if(bf===-1)continue;const sh=[-1,-1,-1,-1,-1,-1];sh[bS]=bf;const u=new Set([tb]);
         for(let s=bS+1;s<6;s++){let bF=-1,bs=-999;for(let f=0;f<=sF+3;f++){if(f>0&&f<sF)continue;const pc=(tun[s]+f)%12;if(!pcs.includes(pc))continue;const sc=(!u.has(pc)?10:0)+(f===0?3:-Math.abs(f-sF));if(sc>bs){bs=sc;bF=f;}}if(bF!==-1){sh[s]=bF;u.add((tun[s]+bF)%12);}}
-        const pl=sh.filter(x=>x>=0).length,ts=u.size*15+pl*3-sF*.5;if(pl>=4&&ts>bSc){bSc=ts;best=sh;}
+        const pl=sh.filter(x=>x>=0).length,pos=sh.filter(x=>x>0),sp=pos.length?Math.max(...pos)-Math.min(...pos):0;
+        const ts=u.size*15+pl*3-sF*.5-(sp>3?25:0);if(pl>=4&&sp<=3&&ts>bSc){bSc=ts;best=sh;}
       }
       return best;
     }
 
+    function calcGuitarDiff(frets,shape){
+      const played=frets.filter(f=>f>=0),pos=frets.filter(f=>f>0),op=frets.filter(f=>f===0).length;
+      if(!pos.length)return{diff:1,ok:true,mn:0,sp:0,op,fb:false};
+      const mn=Math.min(...pos),mx=Math.max(...pos),sp=mx-mn;
+      const mnCnt=pos.filter(f=>f===mn).length,fb=mnCnt>=2&&pos.some(f=>f>mn)&&played.length>=5&&op===0;
+      const minFingers=(mnCnt>=2?1:0)+pos.filter(f=>f>mn).length;
+      const isThumb=frets[0]>0&&op>=1&&frets[0]<=3;
+      if(minFingers>4&&!isThumb)return{diff:3,ok:false,mn,sp,op,fb};
+      let diff=2;
+      if(sp>=4||mn>=8)diff=3;
+      else if(op>0&&mx<=4&&!fb&&sp<=2)diff=1;
+      else if(op>0&&mx<=4&&!fb&&sp===3)diff=pos.length>=4?3:2;
+      else if(op===0&&(shape==='G'||(shape==='C'&&sp>=3)))diff=3;
+      else if(fb||sp<=3)diff=2;
+      return{diff,ok:true,mn,sp,op,fb};
+    }
+
     function getGuitarVoicings(rI,q,bI,canon){
       const tun=[4,9,2,7,11,4],res=[],seen=new Set();
-      function push(frets,shape,lbl,cDiff){
+      function push(frets,shape,lbl,curated=false){
         if(!frets||frets.filter(x=>x>=0).length<3)return;
-        const k=frets.join(',');if(seen.has(k))return;seen.add(k);
-        const pos=frets.filter(f=>f>0),op=frets.filter(f=>f===0).length,mn=pos.length?Math.min(...pos):0,mx=pos.length?Math.max(...pos):0;
-        const diff=cDiff===1?1:(op>=2&&mx<=4?1:(mn<=5&&(mx-mn)<=3?(cDiff||2):(mn>=8||(mx-mn)>=4?3:2)));
-        const score=cDiff!==null?(cDiff*100+mn*3-op*8):(180+mn*14+(mx-mn)*10-op*28+(mn>=8?80:0));
-        res.push({frets,shape,label:lbl,minFret:op>0&&mn<=4?0:mn,diff,score});
+        const k=frets.join(',');if(seen.has(k))return;
+        const g=calcGuitarDiff(frets,shape);if(!g.ok&&!curated)return;
+        seen.add(k);
+        const score=g.diff*1000+(curated?-150:0)-g.op*40+g.mn*12+g.sp*15+(g.fb?40:0);
+        res.push({frets,shape,label:lbl,minFret:g.op>0&&g.mn<=4?0:g.mn,diff:g.diff,score});
       }
-      if(G_CUR[canon])G_CUR[canon].forEach(([fr,sh,df,es,en])=>push(fr,sh,{es,en},df));
+      if(G_CUR[canon])G_CUR[canon].forEach(([fr,sh,es,en])=>push(fr,sh,{es,en},true));
       const qN=q==='°'?'dim':(q==='°7'?'dim7':(q==='ø7'?'m7b5':(q==='+'?'aug':q)));
       if(bI===null||bI===rI)CAGED_TPL.forEach(([sh,anc,minF,qs,off,es,en])=>{
         if(!qs.includes(qN))return;let aF=((rI-tun[anc])%12+12)%12;if(aF<minF)aF+=12;
         const fr=off.map(o=>o===-1?-1:aF+o);if(fr.some(f=>f>15||(f<0&&f!==-1)))return;
         const pos=fr.filter(f=>f>0),mn=pos.length?Math.min(...pos):0,op=fr.filter(f=>f===0).length;
-        push(fr,sh,{es:`${es} · ${op>0&&mn<=4?i18n.es.openPos:i18n.es.fretWord+' '+mn}`,en:`${en} · ${op>0&&mn<=4?i18n.en.openPos:i18n.en.fretWord+' '+mn}`},null);
+        push(fr,sh,{es:`${es} · ${op>0&&mn<=4?i18n.es.openPos:i18n.es.fretWord+' '+mn}`,en:`${en} · ${op>0&&mn<=4?i18n.en.openPos:i18n.en.fretWord+' '+mn}`},false);
       });
-      [1,4,7].forEach(sf=>{const fb=fallbackGuitar(rI,q,bI,sf);if(fb){const pos=fb.filter(f=>f>0),mn=pos.length?Math.min(...pos):0;push(fb,bI!==null?'Slash':'CAGED',{es:`Posición traste ${mn||1}`,en:`Fret ${mn||1} voicing`},null);}});
+      [1,4,7].forEach(sf=>{const fb=fallbackGuitar(rI,q,bI,sf);if(fb){const pos=fb.filter(f=>f>0),mn=pos.length?Math.min(...pos):0;push(fb,bI!==null?'Slash':'CAGED',{es:`Posición traste ${mn||1}`,en:`Fret ${mn||1} voicing`},false);}});
       if(!res.length)res.push({frets:[-1,-1,-1,-1,-1,-1],shape:'?',label:{es:'Sin diagrama',en:'No diagram'},minFret:0,diff:2,score:999});
       res.sort((a,b)=>a.score-b.score);return res.slice(0,7);
     }
@@ -616,23 +633,78 @@
     function getPianoVoicings(rI,q,bI){
       const uIv=[];getChordIvs(q).forEach(iv=>{const m=((iv%12)+12)%12;if(!uIv.includes(m))uIv.push(m);});
       const lh=bI!==null?bI:rI,pcs=uIv.map(iv=>(rI+iv)%12),res=[],seen=new Set();
-      function rhOrder(ord,minM=12){
-        const ns=[];let c=minM;ord.forEach((pc,i)=>{let m=pc;while(m<c)m+=12;if(i===0&&m>23)m-=12;ns.push(m);c=m+1;});
-        while(ns.length&&ns[ns.length-1]>35)for(let i=0;i<ns.length;i++)ns[i]-=12;return ns;
+      const isExt=pcs.length>4||/[9]|11|13|alt|#5|b5|#9|b9|#11|b13/.test(q);
+      function rhOrder(ord,lhArr){
+        if(!ord.length||ord.length>4)return null;
+        const maxLh=Math.max(...lhArr),minM=Math.max(12,maxLh+2),ns=[];let c=minM;
+        ord.forEach((pc,i)=>{let m=pc;while(m<c)m+=12;if(i===0&&m>minM+11)m-=12;ns.push(m);c=m+1;});
+        while(ns.length&&ns[ns.length-1]>35&&ns[0]-12>maxLh+1)for(let i=0;i<ns.length;i++)ns[i]-=12;
+        if(!ns.length||ns[ns.length-1]>35||ns[0]<=maxLh)return null;
+        const sp=ns[ns.length-1]-ns[0];
+        if(ns.length===4&&sp>11)return null;
+        if(ns.length<=3&&sp>12)return null;
+        return ns;
       }
-      function add(es,en,tEs,tEn,diff,la,ra){const k=la.join(',')+'|'+ra.join(',');if(seen.has(k)||!ra.length)return;seen.add(k);res.push({name:{es,en},tag:{es:tEs,en:tEn},diff,lh:la,rh:ra});}
-      add(bI!==null?'Fundamental c/ Bajo':'Fundamental',bI!==null?'Root w/ Bass':'Root Position','Estándar','Standard',1,[lh],rhOrder(pcs,lh+12));
-      if(pcs.length>=3)add('2ª Inversión','2nd Inversion','Muy usada en Alabanza','Worship Favorite',1,[lh],rhOrder([...pcs.slice(2),...pcs.slice(0,2)],12));
-      if(pcs.length>=2)add('1ª Inversión','1st Inversion','Enlace suave','Smooth voice-leading',1,[lh],rhOrder([...pcs.slice(1),pcs[0]],12));
-      if(bI===null&&['','m','add9','madd9','sus2','maj7','m7'].includes(q)){
-        const f=(rI+7)%12,n=(rI+2)%12,t=(rI+(q.startsWith('m')&&!q.startsWith('maj')?3:4))%12,lf=f<rI?f+12:f;
-        add('Worship Open (1-5 + 9)','Worship Open (1-5 + 9)','Sonido moderno / Pad','Modern / Pad',2,[rI,lf],rhOrder([f,rI,n,t],Math.max(12,lf+4)));
+      function add(es,en,tEs,tEn,la,ordPCs,prio=0){
+        const ra=rhOrder(ordPCs,la);if(!ra)return;
+        const k=la.join(',')+'|'+ra.join(',');if(seen.has(k))return;seen.add(k);
+        const sp=ra[ra.length-1]-ra[0];
+        let diff=1;
+        if(ra.length===4&&sp>=10)diff=3;
+        else if(ra.length===4||sp>=10||(la.length===2&&ra.length>=3)||(isExt&&ra.length>=3))diff=2;
+        if(isExt&&ra.length===4&&sp>=9)diff=3;
+        const score=diff*100+prio*10+sp+(ra.length===4?12:0);
+        res.push({name:{es,en},tag:{es:tEs,en:tEn},diff,lh:la,rh:ra,score});
       }
+
+      // 1. Opciones omitiendo en mano derecha lo que ya toca la mano izquierda (mas comodas y reales)
+      const lhPCs=[lh];
+      const noLhPCs=pcs.filter(pc=>!lhPCs.includes(pc));
+      if(noLhPCs.length>=2&&noLhPCs.length<=4){
+        add(bI!==null?'Sin repetir bajo (M. Der.)':'Sin tónica en M. Der.',bI!==null?'Omit bass in RH':'Rootless RH (LH plays root)','Muy cómoda · No repite izq.','Comfortable · Omits LH note',[lh],noLhPCs,1);
+        if(noLhPCs.length>=3){
+          add('Sin tónica (Inv. 1)','Rootless RH (Inv. 1)','Compacta en mano derecha','Compact right hand',[lh],[...noLhPCs.slice(1),noLhPCs[0]],2);
+          add('Sin tónica (Inv. 2)','Rootless RH (Inv. 2)','Suave en mano derecha','Smooth right hand',[lh],[...noLhPCs.slice(2),...noLhPCs.slice(0,2)],3);
+        }
+      }
+
+      // 2. Bajo 1-5 en mano izquierda + mano derecha omitiendo 1 y 5 (o solo color esencial)
+      if(bI===null&&pcs.length>=3){
+        const fifth=(rI+7)%12,lf=fifth<rI?fifth+12:fifth;
+        if(lf<=14){
+          const no15=pcs.filter(pc=>pc!==rI&&pc!==fifth);
+          if(no15.length>=2&&no15.length<=4){
+            add('Izq. 1-5 + Der. sin 1 ni 5','LH 1-5 + RH omits 1 & 5','Abierto y muy cómodo','Open & very comfortable',[rI,lf],no15,2);
+          }
+          if(['','m','add9','madd9','sus2','maj7','m7'].includes(q)){
+            const ninth=(rI+2)%12,third=pcs[1];
+            const worshipOrd=q.startsWith('sus')?[ninth,pcs[1]]:[ninth,third];
+            if(pcs.includes(pcs[3]))worshipOrd.push(pcs[3]);
+            if(worshipOrd.length>=2)add('Worship Open (Izq. 1-5)','Worship Open (LH 1-5)','Sonido moderno / Pad (sin tónica der.)','Modern / Pad (rootless RH)',[rI,lf],worshipOrd,3);
+          }
+        }
+      }
+
+      // 3. Acordes completos compactos (hasta 4 notas, fisicamente alcanzables)
+      const fullBase=pcs.length<=4?pcs:[pcs[0],pcs[1],pcs[3],pcs[pcs.length-1]];
+      if(fullBase.length>=3){
+        add('2ª Inversión','2nd Inversion','Muy usada en Alabanza','Worship Favorite',[lh],[...fullBase.slice(2),...fullBase.slice(0,2)],2);
+        add('1ª Inversión','1st Inversion','Enlace suave','Smooth voice-leading',[lh],[...fullBase.slice(1),fullBase[0]],3);
+      }
+      add(bI!==null?'Fundamental c/ Bajo':'Fundamental',bI!==null?'Root w/ Bass':'Root Position','Posición estándar','Standard position',[lh],fullBase,4);
+      if(fullBase.length===4)add('3ª Inversión','3rd Inversion','7ª abajo (M. Der.)','7th bottom (RH)',[lh],[...fullBase.slice(3),...fullBase.slice(0,3)],4);
+
+      // 4. Shell Gospel / Jazz para acordes extendidos (9, 11, 13 -> omite 1 y 5 en M. Der.)
       if(pcs.length>=4){
-        add('3ª Inversión','3rd Inversion','7ª abajo (M. Der.)','7th bottom (RH)',2,[lh],rhOrder([...pcs.slice(3),...pcs.slice(0,3)],12));
-        add('Shell / Gospel (Sin tónica)','Shell / Gospel (Rootless)','Avanzado / Jazz-Gospel','Advanced / Gospel',3,[lh],rhOrder(pcs.length>4?[pcs[1],pcs[2],pcs[3],(rI+2)%12]:[pcs[1],pcs[3],(rI+2)%12],12));
+        const shell=[pcs[1],pcs[3],pcs[pcs.length-1]].filter((v,i,a)=>a.indexOf(v)===i);
+        if(shell.length>=2)add('Shell / Gospel (3-7-Ext.)','Shell / Gospel (3-7-Ext.)','Solo notas clave (sin tónica)','Essential notes (rootless)',[lh],shell,2);
       }
-      return res;
+
+      if(!res.length){
+        const safe=pcs.slice(0,3);
+        res.push({name:{es:'Estándar',en:'Standard'},tag:{es:'Básica',en:'Basic'},diff:1,lh:[lh],rh:rhOrder(safe,[lh])||[12,16,19],score:100});
+      }
+      res.sort((a,b)=>a.score-b.score);return res.slice(0,7);
     }
 
     function buildPianoSvg(lh,rh){
