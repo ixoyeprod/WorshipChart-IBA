@@ -37,13 +37,13 @@
       .dynamic-inline { background: #f8fafc !important; color: #334155 !important; border-color: #cbd5e1 !important; }
     }
     .song-line { break-inside: avoid; }
-    .two-cols-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 1rem; align-items: start; }
+    .two-cols-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 0.75rem; align-items: start; }
     @media (max-width: 768px) { .two-cols-grid { grid-template-columns: minmax(0, 1fr); } }
     .chord-anchor { position: relative; display: inline; }
-    .chord-float { position: absolute; bottom: 1.08em; left: 0; white-space: nowrap; line-height: 1.1; pointer-events: none; letter-spacing: -0.02em; }
-    .chords-only-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.65em; row-gap: 0.25em; padding: 0.15em 0; }
-    .repeat-block { position: relative; border-left: 2px solid #94a3b8; padding-left: 0.65rem; margin-bottom: 0.35em; }
-    .repeat-block .repeat-block { margin-top: 0.25em; margin-bottom: 0.2em; }
+    .chord-float { position: absolute; bottom: 1.02em; left: 0; white-space: nowrap; line-height: 1.08; pointer-events: none; letter-spacing: -0.02em; }
+    .chords-only-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.65em; row-gap: 0.2em; padding: 0.1em 0; }
+    .repeat-block { position: relative; border-left: 2px solid #94a3b8; padding-left: 0.65rem; }
+    .repeat-block .repeat-block { margin-top: 0.2em; margin-bottom: 0.15em; }
     .repeat-block::before, .repeat-block::after { content: ''; position: absolute; left: 0; width: 6px; height: 2px; background: #94a3b8; }
     .repeat-block::before { top: 0; }
     .repeat-block::after { bottom: 0; }
@@ -243,11 +243,18 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <div class="flex items-center border rounded overflow-hidden text-[11px] font-semibold mr-1">
+            <div class="flex items-center border rounded overflow-hidden text-[11px] font-semibold">
               <span class="px-1.5 py-1 bg-slate-50 text-slate-500 border-r" data-i18n="chordSize">Acordes:</span>
               <button onclick="setChordScale(0.70, 'S')" id="csS" class="px-1.5 py-1 bg-white text-slate-600">S</button>
               <button onclick="setChordScale(0.82, 'M')" id="csM" class="px-1.5 py-1 bg-white text-slate-600 border-l">M</button>
               <button onclick="setChordScale(0.94, 'L')" id="csL" class="px-1.5 py-1 bg-indigo-600 text-white border-l">L</button>
+            </div>
+            <!-- CONTROL DE ESPACIO ENTRE RENGLONES -->
+            <div class="flex items-center border rounded overflow-hidden text-[11px] font-semibold" data-i18n-title="lineSpacingTitle" title="Espacio entre renglones">
+              <span class="px-1.5 py-1 bg-slate-50 text-slate-500 border-r">↕</span>
+              <button onclick="changeLineSpacing(-0.05)" class="px-1.5 py-1 bg-white hover:bg-slate-100 text-slate-700">-</button>
+              <button onclick="resetLineSpacing()" id="lineSpacingBadge" class="px-1.5 py-1 bg-white hover:bg-indigo-50 text-indigo-700 border-l min-w-[2.6rem] text-center" data-i18n-title="lineSpacingReset" title="Restablecer espaciado óptimo">100%</button>
+              <button onclick="changeLineSpacing(0.05)" class="px-1.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border-l">+</button>
             </div>
             <button onclick="toggleColumns()" id="colBtn" class="px-2.5 py-1 rounded border text-xs font-medium hover:bg-slate-100">📑 <span data-i18n="twoCols">2 Cols</span></button>
             <button onclick="toggleStageMode()" id="stageBtn" class="px-2.5 py-1 rounded border text-xs font-medium hover:bg-slate-100">🌙 <span data-i18n="stageMode">Escenario</span></button>
@@ -265,7 +272,7 @@
       </div>
 
       <div id="preview-container" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 transition-colors">
-        <div class="border-b pb-4 mb-5 flex flex-wrap justify-between items-end gap-4">
+        <div class="border-b pb-3 mb-4 flex flex-wrap justify-between items-end gap-4">
           <div><h2 id="outTitle" class="text-2xl font-extrabold tracking-tight"></h2><p id="outArtist" class="text-sm opacity-70 mt-0.5"></p></div>
           <div class="flex flex-wrap gap-2 text-xs font-semibold">
             <span id="outKeyBadge" class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800"></span>
@@ -399,6 +406,7 @@
         viewFormat: "Mostrar como:", modeStd: "Acordes (C, G/B)", modeRom: "Romanos (I, V/VII)", modeNns: "Nashville (1, 5/7)",
         minorBase: "Modo menor:", minorRel: "Relativo Mayor (vi / 6m)", minorTon: "Tónica Menor (i / 1m)",
         transpose: "Transportar:", reset: "Original", chordSize: "Acordes:", twoCols: "2 Cols", stageMode: "Escenario",
+        lineSpacingTitle: "Espacio entre renglones", lineSpacingReset: "Restablecer espaciado óptimo (100%)",
         exportPdf: "Exportar PDF / Imprimir", exportTxt: "Texto (.txt)", copyWa: "Copiar WhatsApp",
         savedSongs: "Canciones Guardadas", searchLibPh: "Buscar por título, autor o tono...",
         sortTitle: "A-Z Canción", sortArtist: "A-Z Artista y Canción", sortRecent: "Más recientes", noArtistGroup: "Sin artista",
@@ -443,6 +451,7 @@
         viewFormat: "Display as:", modeStd: "Chords (C, G/B)", modeRom: "Roman (I, V/VII)", modeNns: "Nashville (1, 5/7)",
         minorBase: "Minor key:", minorRel: "Relative Major (vi / 6m)", minorTon: "Tonic Minor (i / 1m)",
         transpose: "Transpose:", reset: "Original", chordSize: "Chords:", twoCols: "2 Cols", stageMode: "Stage",
+        lineSpacingTitle: "Line spacing", lineSpacingReset: "Reset optimal spacing (100%)",
         exportPdf: "Export PDF / Print", exportTxt: "Text (.txt)", copyWa: "Copy WhatsApp",
         savedSongs: "Saved Songs", searchLibPh: "Search by title, artist or key...",
         sortTitle: "A-Z Song", sortArtist: "A-Z Artist & Song", sortRecent: "Most recent", noArtistGroup: "No artist",
@@ -479,6 +488,7 @@
 
     let lang = 'es', activeDynTab = 'level', notationMode = 'std', builderMode = 'std';
     let builderRoot = 'C', transposeSteps = 0, twoColumns = false, stageMode = false, fontSize = 15, chordScale = 0.94;
+    let lineSpacing = parseFloat(localStorage.getItem('worshipchart_line_spacing')) || 1.0;
     let currentSongId = null, canEdit = false;
     let libSortMode = localStorage.getItem('worshipchart_lib_sort') || 'title';
 
@@ -489,7 +499,7 @@
 
     const DEFAULT_SONG = {
       id: "ejemplo_cuan_grande", title: "Cuán Grande es Dios (Ejemplo)", artist: "Ejemplo de Alabanza",
-      key: "G", bpm: "72", time: "4/4", capo: "0",
+      key: "G", bpm: "72", time: "4/4", capo: "0", ls: 1.0,
       body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)\n\n@tono: Ab\n# Coro Final (Sube ½ tono)\nCuán [Ab]grande es [Eb/G]Dios, cántale cuán [Fm7]grande es [Ab/C]Dios\nY [Dbadd9]todos lo ve[Bbm7]rán, cuán [Eb7sus4]grande es [Ab]Dios`
     };
 
@@ -716,7 +726,9 @@
     }
 
     function createKeyChangeElement(newKeyInfo, delta) {
-      const div = document.createElement('div'); div.className = 'song-line key-change-line flex items-center gap-2 flex-wrap my-2';
+      const div = document.createElement('div'); div.className = 'song-line key-change-line flex items-center gap-2 flex-wrap';
+      div.style.marginTop = (0.35 * lineSpacing).toFixed(2) + 'em';
+      div.style.marginBottom = (0.25 * lineSpacing).toFixed(2) + 'em';
       const deltaStr = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${delta} ${i18n[lang].semitonesWord})`;
       const refHint = notationMode === 'rom' ? ` · I = ${newKeyInfo.degreeRefName}` : (notationMode === 'nns' ? ` · 1 = ${newKeyInfo.degreeRefName}` : '');
       const capoHint = newKeyInfo.capo > 0 ? ` · Capo: ${newKeyInfo.effectiveKeyName}` : '';
@@ -775,14 +787,21 @@
     function createLineElement(parsed) {
       if (parsed.type === 'empty') return null;
       if (parsed.type === 'section') {
-        const div = document.createElement('div'); div.className = 'song-line section-header flex items-center gap-2 flex-wrap'; div.style.paddingBottom = '0.25em'; div.style.marginBottom = '0.15em';
+        const div = document.createElement('div'); div.className = 'song-line section-header flex items-center gap-2 flex-wrap';
+        div.style.paddingBottom = (0.16 * lineSpacing).toFixed(2) + 'em';
+        div.style.marginBottom = (0.08 * lineSpacing).toFixed(2) + 'em';
         const sec = document.createElement('span'); sec.className = `section-badge inline-block px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${stageMode ? 'bg-slate-700 text-amber-300' : 'bg-slate-200 text-slate-700'}`; sec.textContent = parsed.text; div.appendChild(sec);
         if (parsed.repeat > 1) div.appendChild(createSubtleRepeatTag(parsed.repeat, false));
         return div;
       }
-      if (parsed.type === 'dynamic') { const div = document.createElement('div'); div.className = `song-line dynamic-cue-line text-[0.82em] italic font-medium ${stageMode ? 'text-amber-300/80' : 'text-slate-500'}`; div.style.marginBottom = '0.25em'; div.textContent = `▸ ${parsed.text}`; return div; }
+      if (parsed.type === 'dynamic') {
+        const div = document.createElement('div'); div.className = `song-line dynamic-cue-line text-[0.82em] italic font-medium ${stageMode ? 'text-amber-300/80' : 'text-slate-500'}`;
+        div.style.marginBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
+        div.textContent = `▸ ${parsed.text}`; return div;
+      }
       if (parsed.chordsOnly) {
-        const row = document.createElement('div'); row.className = 'song-line chords-only-line'; row.style.marginBottom = '0.25em';
+        const row = document.createElement('div'); row.className = 'song-line chords-only-line';
+        row.style.marginBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
         parsed.segments.forEach(seg => {
           if (seg.chord) { const cEl = document.createElement('span'); cEl.className = `chord-inline font-bold ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`; cEl.style.fontSize = Math.max(chordScale, 0.88) + 'em'; renderChordHtml(cEl, seg.chord); row.appendChild(cEl); }
           if (seg.text) appendFormattedText(row, seg.text, true);
@@ -790,13 +809,24 @@
         if (parsed.repeat > 1) row.appendChild(createSubtleRepeatTag(parsed.repeat, false));
         return row;
       }
+
       const hasChords = parsed.segments.some(s => s.chord !== null), lineDiv = document.createElement('div');
-      lineDiv.className = 'song-line lyric-line whitespace-normal'; lineDiv.style.marginBottom = '0.25em';
-      if (hasChords) { lineDiv.style.lineHeight = (1.95 + chordScale * 0.45).toFixed(2); lineDiv.style.paddingTop = (chordScale * 0.72).toFixed(2) + 'em'; } else lineDiv.style.lineHeight = '1.5';
+      lineDiv.className = 'song-line lyric-line whitespace-normal';
+      lineDiv.style.marginBottom = (0.10 * lineSpacing).toFixed(2) + 'em';
+      if (hasChords) {
+        // Espaciado estético optimizado por defecto (lineSpacing = 1.0) y 100% escalable
+        lineDiv.style.lineHeight = Math.max(1.35, (1.10 + chordScale * 1.02) * lineSpacing).toFixed(2);
+        lineDiv.style.paddingTop = (chordScale * 0.48 * Math.min(lineSpacing, 1.2)).toFixed(2) + 'em';
+      } else {
+        lineDiv.style.lineHeight = Math.max(1.15, 1.35 * lineSpacing).toFixed(2);
+      }
+
       parsed.segments.forEach(seg => {
         if (!seg.chord) { appendFormattedText(lineDiv, seg.text, false); return; }
         const anchor = document.createElement('span'); anchor.className = 'chord-anchor';
-        const cSpan = document.createElement('span'); cSpan.className = `chord-float font-bold ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`; cSpan.style.fontSize = chordScale + 'em';
+        const cSpan = document.createElement('span'); cSpan.className = `chord-float font-bold ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`;
+        cSpan.style.fontSize = chordScale + 'em';
+        cSpan.style.bottom = (0.94 + Math.min(lineSpacing, 1.25) * 0.08).toFixed(2) + 'em';
         renderChordHtml(cSpan, seg.chord); anchor.appendChild(cSpan);
         if (seg.text) appendFormattedText(anchor, seg.text, false); else anchor.appendChild(document.createTextNode('\u00A0'));
         lineDiv.appendChild(anchor);
@@ -805,7 +835,12 @@
       return lineDiv;
     }
 
-    function openRepeatBlock() { const b = document.createElement('div'); b.className = `repeat-block ${stageMode ? 'stage-repeat' : ''}`; return b; }
+    function openRepeatBlock() {
+      const b = document.createElement('div');
+      b.className = `repeat-block ${stageMode ? 'stage-repeat' : ''}`;
+      b.style.marginBottom = (0.22 * lineSpacing).toFixed(2) + 'em';
+      return b;
+    }
     function closeRepeatBlock(blockEl, repeatCount) {
       if (blockEl.children.length <= 4) blockEl.classList.add('song-line');
       if (repeatCount <= 1) return;
@@ -863,7 +898,12 @@
       const pages = [[]]; let blockStack = [], pendingGap = false;
       function currentTopItems() { return pages[pages.length - 1]; }
       function currentContainer() { return blockStack.length > 0 ? blockStack[blockStack.length - 1] : currentTopItems(); }
-      function applyPendingGap(c) { if (!pendingGap) return; const prev = Array.isArray(c) ? c[c.length - 1] : c.lastElementChild; if (prev) prev.style.marginBottom = '0.95em'; pendingGap = false; }
+      function applyPendingGap(c) {
+        if (!pendingGap) return;
+        const prev = Array.isArray(c) ? c[c.length - 1] : c.lastElementChild;
+        if (prev) prev.style.marginBottom = (0.62 * lineSpacing).toFixed(2) + 'em';
+        pendingGap = false;
+      }
       function pushEl(c, el) { if (!el) return; applyPendingGap(c); if (Array.isArray(c)) c.push(el); else c.appendChild(el); }
 
       body.split('\n').forEach(line => {
@@ -1038,6 +1078,17 @@
 
     function setNotationMode(mode) { notationMode = mode; ['std','rom','nns'].forEach(m => { document.getElementById('mode' + m.charAt(0).toUpperCase() + m.slice(1)).className = m === mode ? 'px-3 py-1.5 bg-indigo-600 text-white' : 'px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50 border-l'; }); render(); }
     function setChordScale(scale, label) { chordScale = scale; ['S','M','L'].forEach(k => { document.getElementById('cs' + k).className = (k === label ? 'px-1.5 py-1 bg-indigo-600 text-white' : 'px-1.5 py-1 bg-white text-slate-600') + (k !== 'S' ? ' border-l' : ''); }); render(); }
+    function updateLineSpacingBadge() { const el = document.getElementById('lineSpacingBadge'); if (el) el.textContent = Math.round(lineSpacing * 100) + '%'; }
+    function changeLineSpacing(d) {
+      lineSpacing = Math.round(Math.max(0.70, Math.min(1.50, lineSpacing + d)) * 100) / 100;
+      localStorage.setItem('worshipchart_line_spacing', String(lineSpacing));
+      updateLineSpacingBadge(); render();
+    }
+    function resetLineSpacing() {
+      lineSpacing = 1.0;
+      localStorage.setItem('worshipchart_line_spacing', '1');
+      updateLineSpacingBadge(); render();
+    }
     function changeTranspose(d) { transposeSteps += d; render(); }
     function resetTranspose() { transposeSteps = 0; document.getElementById('inCapo').value = '0'; render(); }
     function onOriginalKeyChange() { transposeSteps = 0; renderDiatonicButtons(); render(); }
@@ -1149,33 +1200,18 @@
     function getSetlists() { return isCloudActive() ? cloudSetlists : localSetlists; }
     function updateCounts() { document.getElementById('libCount').textContent = getSongs().length; document.getElementById('setlistCount').textContent = getSetlists().length; }
 
-    function onLibSortChange() {
-      libSortMode = document.getElementById('libSortSelect').value;
-      localStorage.setItem('worshipchart_lib_sort', libSortMode);
-      renderLibraryList();
-    }
-
+    function onLibSortChange() { libSortMode = document.getElementById('libSortSelect').value; localStorage.setItem('worshipchart_lib_sort', libSortMode); renderLibraryList(); }
     function sortSongsList(songs, mode = libSortMode) {
-      const arr = [...songs];
-      const cmp = (a, b) => (a || '').localeCompare(b || '', undefined, { sensitivity: 'base', numeric: true });
-      if (mode === 'title') {
-        arr.sort((a, b) => cmp(a.title, b.title) || cmp(a.artist, b.artist));
-      } else if (mode === 'artist') {
-        arr.sort((a, b) => {
-          const aa = (a.artist || '').trim(), ba = (b.artist || '').trim();
-          if (!aa && ba) return 1;
-          if (aa && !ba) return -1;
-          return cmp(aa, ba) || cmp(a.title, b.title);
-        });
-      } else {
-        arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      }
+      const arr = [...songs], cmp = (a, b) => (a || '').localeCompare(b || '', undefined, { sensitivity: 'base', numeric: true });
+      if (mode === 'title') arr.sort((a, b) => cmp(a.title, b.title) || cmp(a.artist, b.artist));
+      else if (mode === 'artist') arr.sort((a, b) => { const aa = (a.artist || '').trim(), ba = (b.artist || '').trim(); if (!aa && ba) return 1; if (aa && !ba) return -1; return cmp(aa, ba) || cmp(a.title, b.title); });
+      else arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       return arr;
     }
 
     function getSongObject(forceNewId = false) {
       const title = document.getElementById('inTitle').value, id = (!forceNewId && currentSongId) ? currentSongId : generateUniqueId('song', title);
-      return { id, title: title || 'Sin título', artist: document.getElementById('inArtist').value, key: document.getElementById('inKey').value, bpm: document.getElementById('inBpm').value, time: document.getElementById('inTime').value, capo: document.getElementById('inCapo').value, body: document.getElementById('inBody').value, t: transposeSteps, nm: notationMode, updatedAt: Date.now() };
+      return { id, title: title || 'Sin título', artist: document.getElementById('inArtist').value, key: document.getElementById('inKey').value, bpm: document.getElementById('inBpm').value, time: document.getElementById('inTime').value, capo: document.getElementById('inCapo').value, body: document.getElementById('inBody').value, t: transposeSteps, nm: notationMode, ls: lineSpacing, updatedAt: Date.now() };
     }
     function loadSongObject(s, keepTranspose = false) {
       currentSongId = s.id || null;
@@ -1184,6 +1220,7 @@
       document.getElementById('inTime').value = s.time || ''; document.getElementById('inCapo').value = s.capo || '0';
       document.getElementById('inBody').value = s.body || '';
       if (!keepTranspose) transposeSteps = s.t || 0;
+      if (s.ls) { lineSpacing = Math.max(0.70, Math.min(1.50, parseFloat(s.ls) || 1.0)); updateLineSpacingBadge(); }
       renderDiatonicButtons(); setNotationMode(s.nm || 'std');
     }
 
@@ -1211,55 +1248,28 @@
 
     function toggleLibrary() {
       const m = document.getElementById('libraryModal'); m.classList.toggle('hidden');
-      if (!m.classList.contains('hidden')) {
-        document.getElementById('searchLibInput').value = '';
-        document.getElementById('libSortSelect').value = libSortMode;
-        renderLibraryList();
-      }
+      if (!m.classList.contains('hidden')) { document.getElementById('searchLibInput').value = ''; document.getElementById('libSortSelect').value = libSortMode; renderLibraryList(); }
     }
 
     function renderLibraryList() {
-      const lib = getSongs(), list = document.getElementById('libraryList');
-      const query = (document.getElementById('searchLibInput')?.value || '').trim().toLowerCase();
+      const lib = getSongs(), list = document.getElementById('libraryList'), query = (document.getElementById('searchLibInput')?.value || '').trim().toLowerCase();
       document.getElementById('storageModeInfo').textContent = isCloudActive() ? `☁️ ${i18n[lang].storageCloud} (${lib.length})` : `💾 ${i18n[lang].storageLocalIdb} (${lib.length})`;
       if (lib.length === 0) { list.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptyLib}</p>`; return; }
-
       const filtered = query ? lib.filter(s => (s.title || '').toLowerCase().includes(query) || (s.artist || '').toLowerCase().includes(query) || (s.key || '').toLowerCase().includes(query)) : lib;
       if (filtered.length === 0) { list.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySearch}</p>`; return; }
-
-      const sorted = sortSongsList(filtered, libSortMode);
-      let lastGroup = null;
+      const sorted = sortSongsList(filtered, libSortMode); let lastGroup = null;
       list.innerHTML = sorted.map(s => {
         let groupHeader = '';
         if (libSortMode === 'artist') {
-          const artistName = (s.artist || '').trim() || i18n[lang].noArtistGroup;
-          const groupKey = artistName.toLowerCase();
-          if (groupKey !== lastGroup) {
-            lastGroup = groupKey;
-            groupHeader = `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50/80 px-2.5 py-1 rounded mt-2 first:mt-0 border border-indigo-100">👤 ${escapeHtml(artistName)}</div>`;
-          }
+          const artistName = (s.artist || '').trim() || i18n[lang].noArtistGroup, groupKey = artistName.toLowerCase();
+          if (groupKey !== lastGroup) { lastGroup = groupKey; groupHeader = `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50/80 px-2.5 py-1 rounded mt-2 first:mt-0 border border-indigo-100">👤 ${escapeHtml(artistName)}</div>`; }
         }
-        return `${groupHeader}
-          <div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50">
-            <div class="min-w-0">
-              <p class="font-bold text-sm truncate">${escapeHtml(s.title)}</p>
-              <p class="text-xs text-slate-500 truncate">${escapeHtml(s.artist || '')} • ${i18n[lang].keyLabel}: ${escapeHtml(s.key || '')}</p>
-            </div>
-            <div class="flex gap-1.5 shrink-0">
-              <button onclick="openFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>
-              ${canEdit ? `<button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>` : ''}
-              ${canEdit ? `<button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}
-            </div>
-          </div>`;
+        return `${groupHeader}<div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50"><div class="min-w-0"><p class="font-bold text-sm truncate">${escapeHtml(s.title)}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(s.artist || '')} • ${i18n[lang].keyLabel}: ${escapeHtml(s.key || '')}</p></div><div class="flex gap-1.5 shrink-0"><button onclick="openFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>${canEdit ? `<button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>` : ''}${canEdit ? `<button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}</div></div>`;
       }).join('');
     }
 
     function openFromLib(id) { const song = getSongs().find(s => s.id === id); if (!song) return; exitSetlistMode(); loadSongObject(song); toggleLibrary(); }
-    async function duplicateFromLib(id) {
-      if (!canEdit) return; const orig = getSongs().find(s => s.id === id); if (!orig) return;
-      const copy = { ...orig, id: generateUniqueId('song', orig.title), title: `${orig.title} (${lang === 'es' ? 'Copia' : 'Copy'})`, updatedAt: Date.now() };
-      if (await persistSong(copy)) { renderLibraryList(); showToast(i18n[lang].toastCopySaved); }
-    }
+    async function duplicateFromLib(id) { if (!canEdit) return; const orig = getSongs().find(s => s.id === id); if (!orig) return; const copy = { ...orig, id: generateUniqueId('song', orig.title), title: `${orig.title} (${lang === 'es' ? 'Copia' : 'Copy'})`, updatedAt: Date.now() }; if (await persistSong(copy)) { renderLibraryList(); showToast(i18n[lang].toastCopySaved); } }
     async function deleteFromLib(id) {
       if (!canEdit || !confirm(i18n[lang].confirmDel)) return;
       try {
@@ -1355,6 +1365,7 @@
     function applyLanguage() {
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (i18n[lang][k]) el.placeholder = i18n[lang][k]; });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { const k = el.getAttribute('data-i18n-title'); if (i18n[lang][k]) el.title = i18n[lang][k]; });
       document.getElementById('langLabel').textContent = lang === 'es' ? 'ES / EN' : 'EN / ES';
       document.getElementById('sectionButtons').innerHTML = i18n[lang].sections.map(s => `<button type="button" onclick="insertAtCursor('\\n# ${s}\\n')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-mono border"># ${s}</button>`).join('');
       renderBuilderControls(); renderDynamicsPanel();
@@ -1367,6 +1378,7 @@
 
     async function bootApp() {
       document.getElementById('libSortSelect').value = libSortMode;
+      updateLineSpacingBadge();
       applyLanguage();
       if (!loadFromUrlHash()) loadSongObject(DEFAULT_SONG);
       applyEditPermissionUI();
