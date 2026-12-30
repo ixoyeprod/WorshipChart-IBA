@@ -99,9 +99,12 @@
         <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded bg-indigo-900 hover:bg-indigo-800 text-xs font-semibold border border-indigo-700">🌐 <span id="langLabel">ES / EN</span></button>
         <button onclick="toggleSetlists()" class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-xs font-semibold">📅 <span data-i18n="setlists">Listas</span> (<span id="setlistCount">0</span>)</button>
         <button onclick="toggleLibrary()" class="px-3 py-1.5 rounded bg-indigo-900 hover:bg-indigo-800 text-xs font-semibold">📚 <span data-i18n="library">Biblioteca</span> (<span id="libCount">0</span>)</button>
-        <button onclick="saveToLibrary()" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold">💾 <span data-i18n="save">Guardar</span></button>
-        <button onclick="saveAsNewToLibrary()" class="px-3 py-1.5 rounded bg-teal-600 hover:bg-teal-500 text-xs font-semibold" title="Guardar como nuevo proyecto">📑 <span data-i18n="saveCopy">Copia</span></button>
+        <button id="btnSave" onclick="saveToLibrary()" class="hidden px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold">💾 <span data-i18n="save">Guardar</span></button>
+        <button id="btnSaveCopy" onclick="saveAsNewToLibrary()" class="hidden px-3 py-1.5 rounded bg-teal-600 hover:bg-teal-500 text-xs font-semibold" title="Guardar como nuevo proyecto">📑 <span data-i18n="saveCopy">Copia</span></button>
         <button onclick="copyShareLink()" class="px-3 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-xs font-semibold">🔗 <span data-i18n="shareLink">Link</span></button>
+        <button id="btnToggleEditor" onclick="onEditorLockClick()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600">
+          🔒 <span id="editorLockLabel" data-i18n="unlockEditor">Editar</span>
+        </button>
       </div>
     </div>
   </header>
@@ -109,8 +112,8 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main class="max-w-7xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    <!-- PANEL IZQUIERDO: EDITOR -->
-    <section class="no-print lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col gap-3.5 h-fit">
+    <!-- PANEL IZQUIERDO: EDITOR (OCULTO HASTA TENER PERMISO DE EDITOR) -->
+    <section id="editor-section" class="no-print hidden lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col gap-3.5 h-fit">
       <div class="flex items-center justify-between border-b pb-2">
         <h2 class="font-bold text-slate-700" data-i18n="editorTitle">Editor de Canción</h2>
         <button onclick="newSong()" class="text-xs text-indigo-600 hover:underline font-medium" data-i18n="newSong">+ Nueva canción</button>
@@ -242,8 +245,8 @@
       </div>
     </section>
 
-    <!-- PANEL DERECHO: VISUALIZACIÓN Y EXPORTACIÓN -->
-    <section id="preview-section" class="lg:col-span-7 flex flex-col gap-3">
+    <!-- PANEL DERECHO: VISUALIZACIÓN Y EXPORTACIÓN (OCUPA TODO EL ANCHO EN MODO LECTURA) -->
+    <section id="preview-section" class="lg:col-span-12 max-w-5xl mx-auto w-full flex flex-col gap-3">
 
       <!-- Barra de Modo Servicio (Setlist en vivo) -->
       <div id="setlistBar" class="no-print hidden bg-amber-900 text-white rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
@@ -349,7 +352,7 @@
       <div class="flex flex-wrap gap-2 items-center">
         <input id="searchLibInput" type="text" oninput="renderLibraryList()" class="flex-1 min-w-[160px] border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" data-i18n-placeholder="searchLibPh" placeholder="Buscar por título, autor o tono..." />
         <button onclick="exportBackupJson()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold border" data-i18n="exportBackup">⬇ Backup</button>
-        <label class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold border border-indigo-200 cursor-pointer">
+        <label id="importBackupLabel" class="hidden px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold border border-indigo-200 cursor-pointer">
           ⬆ <span data-i18n="importBackup">Importar</span>
           <input id="importBackupInput" type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
         </label>
@@ -365,7 +368,7 @@
         <h3 class="font-bold text-lg" data-i18n="setlistsTitle">Listas de Servicio (Setlists)</h3>
         <button onclick="toggleSetlists()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
       </div>
-      <div class="flex gap-2">
+      <div id="setlistCreateBar" class="hidden flex gap-2">
         <input id="newSetlistName" type="text" class="flex-1 border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-amber-500" data-i18n-placeholder="setlistPh" placeholder="Ej. Domingo 18 Mayo - Mañana" />
         <button onclick="createSetlist()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold" data-i18n="createSetlist">+ Crear</button>
       </div>
@@ -395,6 +398,31 @@
     </div>
   </div>
 
+  <!-- MODAL ACCESO DE EDITOR -->
+  <div id="authModal" class="no-print hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="font-bold text-lg" data-i18n="authTitle">Acceso de Editor</h3>
+        <button onclick="toggleAuthModal()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed" data-i18n="authHint">Ingresa tu correo y contraseña autorizados para editar canciones y listas.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="emailLabel">Correo electrónico</label>
+          <input id="inAuthEmail" type="email" autocomplete="email" onkeydown="if(event.key==='Enter')loginAsEditor()" class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" placeholder="lider@tuiglesia.com" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="passwordLabel">Contraseña</label>
+          <input id="inAuthPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAsEditor()" class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="toggleAuthModal()" class="px-3 py-1.5 rounded-lg border text-xs font-semibold text-slate-600 hover:bg-slate-50" data-i18n="cancelBtn">Cancelar</button>
+        <button onclick="loginAsEditor()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold" data-i18n="signInBtn">Desbloquear Editor</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="no-print hidden fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-sm z-50"></div>
 
   <script>
@@ -407,6 +435,11 @@
       messagingSenderId: "688933700530",
       appId: "1:688933700530:web:fce5daaf0f18597a06daab"
     };
+
+    // Lista de correos con permiso para editar (pon los mismos que en Firestore Rules)
+    const ALLOWED_EDITORS = [
+      "tu-correo@gmail.com"
+    ];
 
     const DYNAMICS_CATALOG = {
       es: [
@@ -427,6 +460,11 @@
       es: {
         appTitle: "WorshipChart Pro", appSubtitle: "Cifrados, Setlists y Nube para tu iglesia",
         setlists: "Listas", library: "Biblioteca", save: "Guardar", saveCopy: "Copia", shareLink: "Link",
+        unlockEditor: "Editar", lockEditor: "Solo Lectura",
+        authTitle: "Acceso de Editor", authHint: "Ingresa tu correo y contraseña autorizados para editar canciones y listas.",
+        emailLabel: "Correo electrónico", passwordLabel: "Contraseña", cancelBtn: "Cancelar", signInBtn: "Desbloquear Editor",
+        toastEditorUnlocked: "¡Modo Editor desbloqueado!", toastEditorLocked: "Modo solo lectura activado",
+        toastNoPermission: "Tu cuenta no tiene permiso de editor.", toastAuthErr: "Correo o contraseña incorrectos.",
         editorTitle: "Editor de Canción", newSong: "+ Nueva canción",
         songTitle: "Título de la canción", artist: "Autor / Ministerio", key: "Tono", timeSig: "Compás",
         chordBuilder: "Constructor de Acordes", chordQuality: "Tipo / Extensión", bassNote: "Bajo / Inversión (/)",
@@ -442,12 +480,12 @@
         exportPdf: "Exportar PDF / Imprimir", exportTxt: "Texto (.txt)", copyWa: "Copiar WhatsApp",
         savedSongs: "Canciones Guardadas", searchLibPh: "Buscar por título, autor o tono...",
         exportBackup: "Backup", importBackup: "Importar",
-        storageLocalIdb: "Almacenamiento ilimitado (IndexedDB) en este dispositivo",
+        storageLocalIdb: "Almacenamiento local (IndexedDB) en este dispositivo",
         storageCloud: "Sincronizado en la nube de tu iglesia",
         keyLabel: "Tono", capoLabel: "Capo traste",
         romBadge: "Números Romanos", nnsBadge: "Sistema Nashville",
         setlistsTitle: "Listas de Servicio (Setlists)", setlistPh: "Ej. Domingo 18 Mayo - Mañana", createSetlist: "+ Crear",
-        addSongToSet: "Agregar canción", openLive: "Modo Servicio", backLists: "← Volver a listas",
+        addSongToSet: "Agregar canción", openLive: "Modo Servicio", backLists: "← Volver a listas", viewSetlist: "Ver",
         prev: "Anterior", next: "Siguiente", exitSetlist: "Salir",
         cloudTitle: "Sincronización en la Nube (Gratis)",
         cloudHint: "Ingresa el código secreto de tu iglesia para compartir canciones y listas en tiempo real con todo tu equipo.",
@@ -456,9 +494,9 @@
         toastSaved: "¡Canción guardada!", toastCopySaved: "¡Copia guardada como nuevo proyecto!",
         toastBackupOk: "Backup importado correctamente", toastBackupErr: "Archivo de backup inválido",
         toastLink: "¡Enlace copiado!", toastWa: "¡Cifrado copiado para WhatsApp!",
-        toastCloudOk: "Conectado a la nube de tu iglesia", toastCloudErr: "Error de conexión o permisos en Firebase.",
+        toastCloudOk: "Conectado a la nube de tu iglesia", toastCloudErr: "Sin permiso o error de conexión en Firebase.",
         emptyLib: "No hay canciones guardadas aún.", emptySearch: "No se encontraron canciones con esa búsqueda.",
-        emptySetlists: "No hay listas creadas aún. Crea una para el domingo.",
+        emptySetlists: "No hay listas creadas aún.",
         confirmDel: "¿Eliminar este elemento permanentemente?",
         load: "Abrir", dup: "Duplicar", del: "Eliminar",
         sections: ["Intro", "Verso 1", "Pre-Coro", "Coro", "Verso 2", "Puente", "Instrumental", "Final"]
@@ -466,6 +504,11 @@
       en: {
         appTitle: "WorshipChart Pro", appSubtitle: "Chords, Setlists & Cloud for your church",
         setlists: "Setlists", library: "Library", save: "Save", saveCopy: "Copy", shareLink: "Link",
+        unlockEditor: "Edit", lockEditor: "View Only",
+        authTitle: "Editor Access", authHint: "Sign in with an authorized email and password to edit songs and setlists.",
+        emailLabel: "Email", passwordLabel: "Password", cancelBtn: "Cancel", signInBtn: "Unlock Editor",
+        toastEditorUnlocked: "Editor Mode unlocked!", toastEditorLocked: "Read-only mode enabled",
+        toastNoPermission: "Your account does not have editor permission.", toastAuthErr: "Invalid email or password.",
         editorTitle: "Song Editor", newSong: "+ New song",
         songTitle: "Song Title", artist: "Artist / Ministry", key: "Key", timeSig: "Time",
         chordBuilder: "Chord Builder", chordQuality: "Quality / Extension", bassNote: "Bass / Slash (/)",
@@ -481,12 +524,12 @@
         exportPdf: "Export PDF / Print", exportTxt: "Text (.txt)", copyWa: "Copy WhatsApp",
         savedSongs: "Saved Songs", searchLibPh: "Search by title, artist or key...",
         exportBackup: "Backup", importBackup: "Import",
-        storageLocalIdb: "Unlimited local storage (IndexedDB) on this device",
+        storageLocalIdb: "Local storage (IndexedDB) on this device",
         storageCloud: "Synced to your church cloud",
         keyLabel: "Key", capoLabel: "Capo fret",
         romBadge: "Roman Numerals", nnsBadge: "Nashville System",
         setlistsTitle: "Service Setlists", setlistPh: "e.g. Sunday May 18 - Morning", createSetlist: "+ Create",
-        addSongToSet: "Add song", openLive: "Live Mode", backLists: "← Back to setlists",
+        addSongToSet: "Add song", openLive: "Live Mode", backLists: "← Back to setlists", viewSetlist: "View",
         prev: "Prev", next: "Next", exitSetlist: "Exit",
         cloudTitle: "Free Cloud Sync",
         cloudHint: "Enter your church secret code to share songs and setlists in real time with your team.",
@@ -495,9 +538,9 @@
         toastSaved: "Song saved!", toastCopySaved: "Saved as a new copy!",
         toastBackupOk: "Backup imported successfully", toastBackupErr: "Invalid backup file",
         toastLink: "Link copied!", toastWa: "Chart copied for WhatsApp!",
-        toastCloudOk: "Connected to your church cloud", toastCloudErr: "Firebase connection or permissions error.",
+        toastCloudOk: "Connected to your church cloud", toastCloudErr: "Permission denied or Firebase connection error.",
         emptyLib: "No saved songs yet.", emptySearch: "No songs match your search.",
-        emptySetlists: "No setlists yet. Create one for Sunday.",
+        emptySetlists: "No setlists yet.",
         confirmDel: "Permanently delete this item?",
         load: "Open", dup: "Clone", del: "Delete",
         sections: ["Intro", "Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Bridge", "Instrumental", "Outro"]
@@ -515,7 +558,7 @@
 
     let lang = 'es', activeDynTab = 'level', notationMode = 'std', builderMode = 'std';
     let builderRoot = 'C', transposeSteps = 0, twoColumns = false, stageMode = false, fontSize = 15, chordScale = 0.94;
-    let currentSongId = null;
+    let currentSongId = null, canEdit = false;
 
     let fbDb = null, fbAuth = null, churchCode = localStorage.getItem('worshipchart_church_code') || '';
     let localSongs = [], localSetlists = [], idb = null;
@@ -528,6 +571,108 @@
       key: "G", bpm: "72", time: "4/4", capo: "0",
       body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)`
     };
+
+    // ================= PERMISOS DE EDITOR / MODO LECTURA =================
+    function isEmailAllowedEditor(email) {
+      if (!email) return false;
+      const cleanList = ALLOWED_EDITORS.map(e => e.trim().toLowerCase()).filter(Boolean);
+      if (cleanList.length === 0) return true;
+      return cleanList.includes(email.trim().toLowerCase());
+    }
+
+    function applyEditPermissionUI() {
+      const editorSec = document.getElementById('editor-section');
+      const previewSec = document.getElementById('preview-section');
+      const btnSave = document.getElementById('btnSave');
+      const btnSaveCopy = document.getElementById('btnSaveCopy');
+      const importLabel = document.getElementById('importBackupLabel');
+      const setlistCreate = document.getElementById('setlistCreateBar');
+      const lockBtn = document.getElementById('btnToggleEditor');
+      const lockLabel = document.getElementById('editorLockLabel');
+
+      if (canEdit) {
+        editorSec.classList.remove('hidden');
+        previewSec.className = 'lg:col-span-7 flex flex-col gap-3';
+        btnSave.classList.remove('hidden');
+        btnSaveCopy.classList.remove('hidden');
+        importLabel.classList.remove('hidden');
+        setlistCreate.classList.remove('hidden');
+        lockBtn.innerHTML = `🔓 <span id="editorLockLabel">${i18n[lang].lockEditor}</span>`;
+        lockBtn.className = 'px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold border border-emerald-500';
+      } else {
+        editorSec.classList.add('hidden');
+        previewSec.className = 'lg:col-span-12 max-w-5xl mx-auto w-full flex flex-col gap-3';
+        btnSave.classList.add('hidden');
+        btnSaveCopy.classList.add('hidden');
+        importLabel.classList.add('hidden');
+        setlistCreate.classList.add('hidden');
+        lockBtn.innerHTML = `🔒 <span id="editorLockLabel">${i18n[lang].unlockEditor}</span>`;
+        lockBtn.className = 'px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600';
+      }
+
+      if (!document.getElementById('libraryModal').classList.contains('hidden')) renderLibraryList();
+      if (!document.getElementById('setlistModal').classList.contains('hidden')) renderSetlistsModal();
+      render();
+    }
+
+    function toggleAuthModal() {
+      const m = document.getElementById('authModal');
+      m.classList.toggle('hidden');
+      if (!m.classList.contains('hidden')) {
+        document.getElementById('inAuthPass').value = '';
+        setTimeout(() => document.getElementById('inAuthEmail').focus(), 50);
+      }
+    }
+
+    function onEditorLockClick() {
+      if (canEdit) {
+        lockEditorMode();
+      } else {
+        toggleAuthModal();
+      }
+    }
+
+    async function loginAsEditor() {
+      if (!isFirebaseReady()) {
+        showToast(i18n[lang].cloudNoConfig);
+        return;
+      }
+      const email = document.getElementById('inAuthEmail').value.trim();
+      const pass = document.getElementById('inAuthPass').value;
+      if (!email || !pass) return;
+
+      try {
+        const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
+        if (!isEmailAllowedEditor(cred.user.email)) {
+          await fbAuth.signOut();
+          await fbAuth.signInAnonymously();
+          canEdit = false;
+          applyEditPermissionUI();
+          showToast(i18n[lang].toastNoPermission);
+          return;
+        }
+        canEdit = true;
+        applyEditPermissionUI();
+        toggleAuthModal();
+        if (isCloudActive()) await syncLocalToCloud();
+        showToast(i18n[lang].toastEditorUnlocked);
+      } catch (e) {
+        console.error(e);
+        showToast(i18n[lang].toastAuthErr);
+      }
+    }
+
+    async function lockEditorMode() {
+      canEdit = false;
+      applyEditPermissionUI();
+      if (fbAuth && fbAuth.currentUser && !fbAuth.currentUser.isAnonymous) {
+        try {
+          await fbAuth.signOut();
+          await fbAuth.signInAnonymously();
+        } catch (e) { console.error(e); }
+      }
+      showToast(i18n[lang].toastEditorLocked);
+    }
 
     // ================= INDEXEDDB PARA PROYECTOS ILIMITADOS =================
     function openWorshipIDB() {
@@ -1238,6 +1383,15 @@
     function isFirebaseReady() { return typeof firebase !== 'undefined' && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId; }
     function isCloudActive() { return Boolean(fbDb && churchCode); }
 
+    function waitForInitialAuth() {
+      return new Promise(resolve => {
+        const unsub = fbAuth.onAuthStateChanged(user => {
+          unsub();
+          resolve(user);
+        });
+      });
+    }
+
     function initFirebaseIfConfigured() {
       const urlChurch = new URLSearchParams(location.search).get('church');
       if (urlChurch) {
@@ -1251,6 +1405,12 @@
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
         fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+        fbAuth.onAuthStateChanged(user => {
+          canEdit = Boolean(user && !user.isAnonymous && isEmailAllowedEditor(user.email));
+          applyEditPermissionUI();
+        });
+
         if (churchCode) connectChurch(churchCode, true);
       } catch (e) { console.error(e); }
     }
@@ -1270,7 +1430,7 @@
     }
 
     async function syncLocalToCloud() {
-      if (!isCloudActive() || (localSongs.length === 0 && localSetlists.length === 0)) return;
+      if (!isCloudActive() || !canEdit || (localSongs.length === 0 && localSetlists.length === 0)) return;
       const ref = fbDb.collection('churches').doc(churchCode);
       const [cloudSongSnap, cloudSetSnap] = await Promise.all([
         ref.collection('songs').get(),
@@ -1306,10 +1466,15 @@
         return;
       }
       try {
-        if (!fbAuth.currentUser) await fbAuth.signInAnonymously();
+        const existingUser = fbAuth.currentUser || await waitForInitialAuth();
+        if (!existingUser) await fbAuth.signInAnonymously();
         if (unsubSongs) unsubSongs(); if (unsubSetlists) unsubSetlists();
 
-        await syncLocalToCloud();
+        const currentUser = fbAuth.currentUser;
+        canEdit = Boolean(currentUser && !currentUser.isAnonymous && isEmailAllowedEditor(currentUser.email));
+        applyEditPermissionUI();
+
+        if (canEdit) await syncLocalToCloud();
 
         const ref = fbDb.collection('churches').doc(churchCode);
         unsubSongs = ref.collection('songs').orderBy('updatedAt', 'desc').onSnapshot(snap => {
@@ -1371,6 +1536,7 @@
     }
 
     async function persistSong(song) {
+      if (!canEdit) { showToast(i18n[lang].toastNoPermission); return false; }
       try {
         if (isCloudActive()) {
           await fbDb.collection('churches').doc(churchCode).collection('songs').doc(song.id).set(song);
@@ -1391,12 +1557,14 @@
     }
 
     async function saveToLibrary() {
+      if (!canEdit) return;
       const song = getSongObject(false);
       currentSongId = song.id;
       if (await persistSong(song)) showToast(i18n[lang].toastSaved);
     }
 
     async function saveAsNewToLibrary() {
+      if (!canEdit) return;
       const song = getSongObject(true);
       if (!song.title.includes('(Copia)') && !song.title.includes('(Copy)')) {
         song.title = `${song.title} (${lang === 'es' ? 'Copia' : 'Copy'})`;
@@ -1439,8 +1607,8 @@
           </div>
           <div class="flex gap-1.5 shrink-0">
             <button onclick="openFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>
-            <button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>
-            <button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>
+            ${canEdit ? `<button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>` : ''}
+            ${canEdit ? `<button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}
           </div>
         </div>`).join('');
     }
@@ -1452,6 +1620,7 @@
     }
 
     async function duplicateFromLib(id) {
+      if (!canEdit) return;
       const orig = getSongs().find(s => s.id === id);
       if (!orig) return;
       const copy = { ...orig, id: generateUniqueId('song', orig.title), title: `${orig.title} (${lang === 'es' ? 'Copia' : 'Copy'})`, updatedAt: Date.now() };
@@ -1462,6 +1631,7 @@
     }
 
     async function deleteFromLib(id) {
+      if (!canEdit) return;
       if (!confirm(i18n[lang].confirmDel)) return;
       try {
         if (isCloudActive()) {
@@ -1482,6 +1652,7 @@
     }
 
     async function importBackupJson(event) {
+      if (!canEdit) return;
       const file = event.target.files?.[0];
       if (!file) return;
       try {
@@ -1511,6 +1682,7 @@
     // ================= SETLISTS (LISTAS DEL DOMINGO) =================
     function toggleSetlists() { const m = document.getElementById('setlistModal'); m.classList.toggle('hidden'); if (!m.classList.contains('hidden')) renderSetlistsModal(); }
     async function saveSetlistObj(setObj) {
+      if (!canEdit) { showToast(i18n[lang].toastNoPermission); return; }
       setObj.updatedAt = Date.now();
       try {
         if (isCloudActive()) { await fbDb.collection('churches').doc(churchCode).collection('setlists').doc(setObj.id).set(setObj); }
@@ -1526,6 +1698,7 @@
       } catch (e) { console.error(e); showToast(i18n[lang].toastCloudErr); }
     }
     async function createSetlist() {
+      if (!canEdit) return;
       const inp = document.getElementById('newSetlistName'), name = inp.value.trim();
       if (!name) return;
       const newSet = { id: 'set_' + Date.now(), name, items: [] };
@@ -1533,6 +1706,7 @@
       await saveSetlistObj(newSet);
     }
     async function deleteSetlist(id) {
+      if (!canEdit) return;
       if (!confirm(i18n[lang].confirmDel)) return;
       try {
         if (isCloudActive()) { await fbDb.collection('churches').doc(churchCode).collection('setlists').doc(id).delete(); }
@@ -1558,6 +1732,7 @@
             <span class="font-bold text-sm text-amber-950">${escapeHtml(setObj.name)}</span>
             <button onclick="startSetlist('${setObj.id}')" class="px-3 py-1 bg-emerald-600 text-white rounded text-xs font-bold ${setObj.items.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${setObj.items.length === 0 ? 'disabled' : ''}>🎸 ${i18n[lang].openLive}</button>
           </div>
+          ${canEdit ? `
           <div class="flex flex-wrap gap-2 items-center bg-slate-50 p-2.5 rounded-lg border">
             <select id="slSongSelect" onchange="syncSetlistDefaultKey()" class="flex-1 min-w-[140px] border rounded px-2 py-1 text-xs bg-white">
               ${songs.length === 0 ? `<option value="">-- ${i18n[lang].emptyLib} --</option>` : songs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)} (${escapeHtml(s.key)})</option>`).join('')}
@@ -1566,7 +1741,7 @@
               ${keyOpts.map(k => `<option value="${k}">${k}</option>`).join('')}
             </select>
             <button onclick="addSongToEditingSetlist()" class="px-3 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${songs.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${songs.length === 0 ? 'disabled' : ''}>+ ${i18n[lang].addSongToSet}</button>
-          </div>
+          </div>` : ''}
           <div class="space-y-1.5">
             ${setObj.items.map((it, i) => `
               <div class="flex items-center justify-between p-2 rounded border bg-white text-sm">
@@ -1576,14 +1751,18 @@
                   <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(it.key)}</span>
                 </div>
                 <div class="flex gap-1">
-                  <button onclick="moveSetlistItem(${i}, -1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↑</button>
-                  <button onclick="moveSetlistItem(${i}, 1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↓</button>
-                  <button onclick="removeSetlistItem(${i})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-xs">&times;</button>
+                  ${canEdit ? `
+                    <button onclick="moveSetlistItem(${i}, -1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↑</button>
+                    <button onclick="moveSetlistItem(${i}, 1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↓</button>
+                    <button onclick="removeSetlistItem(${i})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-xs">&times;</button>
+                  ` : `
+                    <button onclick="startSetlistAt('${setObj.id}', ${i})" class="px-2 py-0.5 bg-indigo-600 text-white rounded text-xs font-medium">${i18n[lang].load}</button>
+                  `}
                 </div>
               </div>
             `).join('')}
           </div>`;
-        syncSetlistDefaultKey();
+        if (canEdit) syncSetlistDefaultKey();
         return;
       }
       if (sets.length === 0) { view.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySetlists}</p>`; return; }
@@ -1595,8 +1774,8 @@
           </div>
           <div class="flex gap-1.5">
             <button onclick="startSetlist('${s.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold">🎸 ${i18n[lang].openLive}</button>
-            <button onclick="editingSetlistId='${s.id}';renderSetlistsModal()" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-medium">${i18n[lang].load}</button>
-            <button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>
+            <button onclick="editingSetlistId='${s.id}';renderSetlistsModal()" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-medium">${canEdit ? i18n[lang].load : i18n[lang].viewSetlist}</button>
+            ${canEdit ? `<button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}
           </div>
         </div>`).join('');
     }
@@ -1608,6 +1787,7 @@
       if (song) kSel.value = song.key;
     }
     async function addSongToEditingSetlist() {
+      if (!canEdit) return;
       const setObj = getSetlists().find(s => s.id === editingSetlistId);
       const song = getSongs().find(s => s.id === document.getElementById('slSongSelect').value);
       if (!setObj || !song) return;
@@ -1615,23 +1795,26 @@
       await saveSetlistObj(setObj);
     }
     async function moveSetlistItem(idx, dir) {
+      if (!canEdit) return;
       const setObj = getSetlists().find(s => s.id === editingSetlistId);
       if (!setObj || idx + dir < 0 || idx + dir >= setObj.items.length) return;
       const [item] = setObj.items.splice(idx, 1); setObj.items.splice(idx + dir, 0, item);
       await saveSetlistObj(setObj);
     }
     async function removeSetlistItem(idx) {
+      if (!canEdit) return;
       const setObj = getSetlists().find(s => s.id === editingSetlistId);
       if (!setObj) return; setObj.items.splice(idx, 1);
       await saveSetlistObj(setObj);
     }
 
-    function startSetlist(id) {
+    function startSetlist(id) { startSetlistAt(id, 0); }
+    function startSetlistAt(id, index) {
       const setObj = getSetlists().find(s => s.id === id);
       if (!setObj || setObj.items.length === 0) return;
-      activeLiveSetlist = setObj; activeLiveIndex = 0;
+      activeLiveSetlist = setObj; activeLiveIndex = index;
       document.getElementById('setlistModal').classList.add('hidden');
-      loadSetlistSongAt(0);
+      loadSetlistSongAt(index);
     }
     function loadSetlistSongAt(idx) {
       if (!activeLiveSetlist || idx < 0 || idx >= activeLiveSetlist.items.length) return;
@@ -1672,7 +1855,7 @@
       return false;
     }
     function newSong() { exitSetlistMode(); currentSongId = null; loadSongObject({ id: '', title: '', artist: '', key: 'G', bpm: '', time: '4/4', capo: '0', body: '# Verso 1\n' }); }
-    function toggleLanguage() { lang = lang === 'es' ? 'en' : 'es'; applyLanguage(); render(); }
+    function toggleLanguage() { lang = lang === 'es' ? 'en' : 'es'; applyLanguage(); applyEditPermissionUI(); }
     function applyLanguage() {
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (i18n[lang][k]) el.placeholder = i18n[lang][k]; });
@@ -1698,6 +1881,7 @@
     async function bootApp() {
       applyLanguage();
       if (!loadFromUrlHash()) loadSongObject(DEFAULT_SONG);
+      applyEditPermissionUI();
       await initLocalDB();
       initFirebaseIfConfigured();
       updateCounts();
