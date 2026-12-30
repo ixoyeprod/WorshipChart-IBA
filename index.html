@@ -59,6 +59,7 @@
       .two-cols-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
       .chord-float, .chord-inline { color: #1e40af !important; }
       .section-badge { background: #f3f4f6 !important; color: #111827 !important; border: 1px solid #d1d5db !important; }
+      .key-change-badge { background: #eef2ff !important; color: #3730a3 !important; border: 1px solid #a5b4fc !important; }
       .repeat-block { border-left-color: #64748b !important; }
       .repeat-block::before, .repeat-block::after { background: #64748b !important; }
       .repeat-tag, .inline-repeat-marker { color: #475569 !important; border-color: #cbd5e1 !important; }
@@ -194,7 +195,10 @@
       <!-- Acordes Diatónicos y Secciones + Salto de página -->
       <div class="space-y-2">
         <div>
-          <span class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="diatonicQuick">Acordes rápidos del tono (1 clic):</span>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-semibold text-slate-500" data-i18n="diatonicQuick">Acordes rápidos del tono (1 clic):</span>
+            <span id="cursorKeyHint" class="text-[10.5px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">G</span>
+          </div>
           <div id="diatonicButtons" class="flex flex-wrap gap-1"></div>
         </div>
         <div>
@@ -205,6 +209,28 @@
             </button>
           </div>
           <div id="sectionButtons" class="flex flex-wrap gap-1"></div>
+        </div>
+      </div>
+
+      <!-- PANEL DE CAMBIO DE TONO (MODULACIÓN) -->
+      <div class="bg-indigo-50/70 border border-indigo-200 rounded-lg p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-indigo-950" data-i18n="keyChangeBox">Cambio de tono (Modulación):</span>
+          <span class="text-[10px] text-indigo-600" data-i18n="keyChangeHint">Si seleccionas texto, también transporta los acordes</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="applyKeyChangeStep(-1)" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 rounded text-xs font-bold border border-indigo-200">-½</button>
+          <button type="button" onclick="applyKeyChangeStep(1)" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 rounded text-xs font-bold border border-indigo-200">+½</button>
+          <button type="button" onclick="applyKeyChangeStep(2)" class="px-2 py-1 bg-white hover:bg-indigo-100 text-indigo-900 rounded text-xs font-bold border border-indigo-200">+1</button>
+          <select id="modTargetKey" class="border border-indigo-300 rounded px-2 py-1 text-xs bg-white font-bold text-indigo-900">
+            <optgroup label="Mayor / Major">
+              <option value="C">C</option><option value="C#">C#</option><option value="Db">Db</option><option value="D">D</option><option value="Eb">Eb</option><option value="E">E</option><option value="F">F</option><option value="F#">F#</option><option value="G">G</option><option value="Ab">Ab</option><option value="A">A</option><option value="Bb">Bb</option><option value="B">B</option>
+            </optgroup>
+            <optgroup label="Menor / Minor">
+              <option value="Am">Am</option><option value="Bbm">Bbm</option><option value="Bm">Bm</option><option value="Cm">Cm</option><option value="C#m">C#m</option><option value="Dm">Dm</option><option value="Ebm">Ebm</option><option value="Em">Em</option><option value="Fm">Fm</option><option value="F#m">F#m</option><option value="Gm">Gm</option><option value="G#m">G#m</option>
+            </optgroup>
+          </select>
+          <button type="button" onclick="applyKeyChangeSelected()" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-semibold" data-i18n="insertKeyChange">Insertar</button>
         </div>
       </div>
 
@@ -240,8 +266,8 @@
 
       <!-- Área de texto -->
       <div>
-        <textarea id="inBody" rows="12" oninput="render()" class="w-full border rounded-lg p-3 font-mono text-sm leading-relaxed focus:ring-2 focus:ring-indigo-500 outline-none bg-slate-50"></textarea>
-        <p class="text-[11px] text-slate-400 mt-1" data-i18n="editorTip">Tip: Usa "---" en una línea para salto de página, "||: ... :|| (x3)" para repetir y "> Suave" o "((■ Corte))" para dinámicas.</p>
+        <textarea id="inBody" rows="12" oninput="onBodyInput()" onclick="renderDiatonicButtons()" onkeyup="renderDiatonicButtons()" class="w-full border rounded-lg p-3 font-mono text-sm leading-relaxed focus:ring-2 focus:ring-indigo-500 outline-none bg-slate-50"></textarea>
+        <p class="text-[11px] text-slate-400 mt-1" data-i18n="editorTip">Tip: Usa "@tono: Ab" para modular, "---" para salto de página, "||: ... :|| (x3)" para repetir y "> Suave" o "((■ Corte))" para dinámicas.</p>
       </div>
     </section>
 
@@ -436,7 +462,8 @@
       appId: "1:688933700530:web:fce5daaf0f18597a06daab"
     };
 
-    // Lista de correos con permiso para editar (pon los mismos que en Firestore Rules)
+    // Opcional: si lo dejas vacío [], permite en la app a cualquier usuario Email/Password creado por ti en Firebase.
+    // La seguridad real la aplican las Firestore Rules en el servidor.
     const ALLOWED_EDITORS = [];
 
     const DYNAMICS_CATALOG = {
@@ -462,16 +489,18 @@
         authTitle: "Acceso de Editor", authHint: "Ingresa tu correo y contraseña autorizados para editar canciones y listas.",
         emailLabel: "Correo electrónico", passwordLabel: "Contraseña", cancelBtn: "Cancelar", signInBtn: "Desbloquear Editor",
         toastEditorUnlocked: "¡Modo Editor desbloqueado!", toastEditorLocked: "Modo solo lectura activado",
-        toastNoPermission: "Tu cuenta no tiene permiso de editor.", toastAuthErr: "Correo o contraseña incorrectos.",
+        toastNoPermission: "Tu correo no está en ALLOWED_EDITORS.", toastAuthErr: "Correo o contraseña incorrectos.",
         editorTitle: "Editor de Canción", newSong: "+ Nueva canción",
         songTitle: "Título de la canción", artist: "Autor / Ministerio", key: "Tono", timeSig: "Compás",
         chordBuilder: "Constructor de Acordes", chordQuality: "Tipo / Extensión", bassNote: "Bajo / Inversión (/)",
         insertChord: "Insertar acorde:", noBass: "Sin bajo extra",
         diatonicQuick: "Acordes rápidos del tono (1 clic):", sectionsQuick: "Secciones:", insertPageBreak: "Salto de página",
         pageBreakLabel: "Salto de página", pageWord: "Página",
+        keyChangeBox: "Cambio de tono (Modulación):", keyChangeHint: "Si seleccionas texto, también transporta los acordes",
+        insertKeyChange: "Insertar", keyChangeLabel: "Cambio de tono", semitonesWord: "st", keyChangeDirective: "@tono",
         dynamicsTitle: "Dinámicas e Indicaciones (Banda):", customDynPh: "Otra indicación (ej. Solo Guitarra)...", addDyn: "Añadir",
         repeatQuick: "Repetir (sección, línea o rango, incluso anidado):", repeatOff: "1x (Quitar)", applyRepeat: "Aplicar",
-        editorTip: 'Tip: Usa "---" en una línea para salto de página, "||: ... :|| (x3)" para repetir y "> Suave" o "((■ Corte))" para dinámicas.',
+        editorTip: 'Tip: Usa "@tono: Ab" para modular, "---" para salto de página, "||: ... :|| (x3)" para repetir y "> Suave" o "((■ Corte))" para dinámicas.',
         viewFormat: "Mostrar como:", modeStd: "Acordes (C, G/B)", modeRom: "Romanos (I, V/VII)", modeNns: "Nashville (1, 5/7)",
         minorBase: "Modo menor:", minorRel: "Relativo Mayor (vi / 6m)", minorTon: "Tónica Menor (i / 1m)",
         transpose: "Transportar:", reset: "Original", chordSize: "Acordes:", twoCols: "2 Cols", stageMode: "Escenario",
@@ -492,7 +521,7 @@
         toastSaved: "¡Canción guardada!", toastCopySaved: "¡Copia guardada como nuevo proyecto!",
         toastBackupOk: "Backup importado correctamente", toastBackupErr: "Archivo de backup inválido",
         toastLink: "¡Enlace copiado!", toastWa: "¡Cifrado copiado para WhatsApp!",
-        toastCloudOk: "Conectado a la nube de tu iglesia", toastCloudErr: "Sin permiso o error de conexión en Firebase.",
+        toastCloudOk: "Conectado a la nube de tu iglesia", toastCloudErr: "Firestore rechazó permisos (revisa Rules) o hay error de red.",
         emptyLib: "No hay canciones guardadas aún.", emptySearch: "No se encontraron canciones con esa búsqueda.",
         emptySetlists: "No hay listas creadas aún.",
         confirmDel: "¿Eliminar este elemento permanentemente?",
@@ -506,16 +535,18 @@
         authTitle: "Editor Access", authHint: "Sign in with an authorized email and password to edit songs and setlists.",
         emailLabel: "Email", passwordLabel: "Password", cancelBtn: "Cancel", signInBtn: "Unlock Editor",
         toastEditorUnlocked: "Editor Mode unlocked!", toastEditorLocked: "Read-only mode enabled",
-        toastNoPermission: "Your account does not have editor permission.", toastAuthErr: "Invalid email or password.",
+        toastNoPermission: "Your email is not in ALLOWED_EDITORS.", toastAuthErr: "Invalid email or password.",
         editorTitle: "Song Editor", newSong: "+ New song",
         songTitle: "Song Title", artist: "Artist / Ministry", key: "Key", timeSig: "Time",
         chordBuilder: "Chord Builder", chordQuality: "Quality / Extension", bassNote: "Bass / Slash (/)",
         insertChord: "Insert chord:", noBass: "No slash bass",
         diatonicQuick: "Quick diatonic chords (1-click):", sectionsQuick: "Sections:", insertPageBreak: "Page break",
         pageBreakLabel: "Page Break", pageWord: "Page",
+        keyChangeBox: "Key Change (Modulation):", keyChangeHint: "If text is selected, it also transposes chords",
+        insertKeyChange: "Insert", keyChangeLabel: "Key Change", semitonesWord: "st", keyChangeDirective: "@key",
         dynamicsTitle: "Dynamics & Band Cues:", customDynPh: "Custom cue (e.g. Electric Guitar Solo)...", addDyn: "Add",
         repeatQuick: "Repeat (section, line, or range, even nested):", repeatOff: "1x (Remove)", applyRepeat: "Apply",
-        editorTip: 'Tip: Use "---" on its own line for a page break, "||: ... :|| (x3)" for repeats, and "> Soft" or "((■ Break))" for cues.',
+        editorTip: 'Tip: Use "@key: Ab" to modulate, "---" for a page break, "||: ... :|| (x3)" for repeats, and "> Soft" or "((■ Break))" for cues.',
         viewFormat: "Display as:", modeStd: "Chords (C, G/B)", modeRom: "Roman (I, V/VII)", modeNns: "Nashville (1, 5/7)",
         minorBase: "Minor key:", minorRel: "Relative Major (vi / 6m)", minorTon: "Tonic Minor (i / 1m)",
         transpose: "Transpose:", reset: "Original", chordSize: "Chords:", twoCols: "2 Cols", stageMode: "Stage",
@@ -536,7 +567,7 @@
         toastSaved: "Song saved!", toastCopySaved: "Saved as a new copy!",
         toastBackupOk: "Backup imported successfully", toastBackupErr: "Invalid backup file",
         toastLink: "Link copied!", toastWa: "Chart copied for WhatsApp!",
-        toastCloudOk: "Connected to your church cloud", toastCloudErr: "Permission denied or Firebase connection error.",
+        toastCloudOk: "Connected to your church cloud", toastCloudErr: "Firestore permission denied (check Rules) or network error.",
         emptyLib: "No saved songs yet.", emptySearch: "No songs match your search.",
         emptySetlists: "No setlists yet.",
         confirmDel: "Permanently delete this item?",
@@ -548,6 +579,7 @@
     const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const FLATS  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
     const NEUTRAL_MAP = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const NICE_KEY_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
     const FLAT_KEYS = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Dm', 'Gm', 'Cm', 'Fm', 'Bbm', 'Ebm'];
     const SHARP_KEYS = ['G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'Em', 'Bm', 'F#m', 'C#m', 'G#m'];
     const ROMAN_DEGREES = ['I', 'bII', 'II', 'bIII', 'III', 'IV', '#IV', 'V', 'bVI', 'VI', 'bVII', 'VII'];
@@ -567,7 +599,7 @@
       id: "ejemplo_cuan_grande",
       title: "Cuán Grande es Dios (Ejemplo)", artist: "Ejemplo de Alabanza",
       key: "G", bpm: "72", time: "4/4", capo: "0",
-      body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)`
+      body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)\n\n@tono: Ab\n# Coro Final (Sube ½ tono)\nCuán [Ab]grande es [Eb/G]Dios, cántale cuán [Fm7]grande es [Ab/C]Dios\nY [Dbadd9]todos lo ve[Bbm7]rán, cuán [Eb7sus4]grande es [Ab]Dios`
     };
 
     // ================= PERMISOS DE EDITOR / MODO LECTURA =================
@@ -586,7 +618,6 @@
       const importLabel = document.getElementById('importBackupLabel');
       const setlistCreate = document.getElementById('setlistCreateBar');
       const lockBtn = document.getElementById('btnToggleEditor');
-      const lockLabel = document.getElementById('editorLockLabel');
 
       if (canEdit) {
         editorSec.classList.remove('hidden');
@@ -623,40 +654,41 @@
     }
 
     function onEditorLockClick() {
-      if (canEdit) {
-        lockEditorMode();
-      } else {
-        toggleAuthModal();
-      }
+      if (canEdit) lockEditorMode();
+      else toggleAuthModal();
     }
 
     async function loginAsEditor() {
-      if (!isFirebaseReady()) {
-        showToast(i18n[lang].cloudNoConfig);
-        return;
-      }
+      if (!isFirebaseReady()) { showToast(i18n[lang].cloudNoConfig); return; }
       const email = document.getElementById('inAuthEmail').value.trim();
       const pass = document.getElementById('inAuthPass').value;
       if (!email || !pass) return;
 
+      let cred;
       try {
-        const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
-        if (!isEmailAllowedEditor(cred.user.email)) {
-          await fbAuth.signOut();
-          await fbAuth.signInAnonymously();
-          canEdit = false;
-          applyEditPermissionUI();
-          showToast(i18n[lang].toastNoPermission);
-          return;
-        }
-        canEdit = true;
-        applyEditPermissionUI();
-        toggleAuthModal();
-        if (isCloudActive()) await syncLocalToCloud();
-        showToast(i18n[lang].toastEditorUnlocked);
+        cred = await fbAuth.signInWithEmailAndPassword(email, pass);
       } catch (e) {
-        console.error(e);
+        console.error('Auth error:', e);
         showToast(i18n[lang].toastAuthErr);
+        return;
+      }
+
+      if (!isEmailAllowedEditor(cred.user.email)) {
+        try { await fbAuth.signOut(); await fbAuth.signInAnonymously(); } catch (_) {}
+        canEdit = false;
+        applyEditPermissionUI();
+        showToast(i18n[lang].toastNoPermission);
+        return;
+      }
+
+      canEdit = true;
+      applyEditPermissionUI();
+      toggleAuthModal();
+      showToast(i18n[lang].toastEditorUnlocked);
+
+      if (isCloudActive()) {
+        try { await syncLocalToCloud(); }
+        catch (e) { console.error('Sync error:', e); showToast(i18n[lang].toastCloudErr); }
       }
     }
 
@@ -752,23 +784,38 @@
       return `${slug}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     }
 
-    // ================= LÓGICA MUSICAL =================
+    // ================= LÓGICA MUSICAL Y MODULACIONES =================
     function noteToIndex(note) { let i = SHARPS.indexOf(note); return i !== -1 ? i : FLATS.indexOf(note); }
     function getScaleArrayForKey(k) { return FLAT_KEYS.includes(k) ? FLATS : (SHARP_KEYS.includes(k) ? SHARPS : NEUTRAL_MAP); }
     function indexToNote(idx, k) { return getScaleArrayForKey(k)[((idx % 12) + 12) % 12]; }
     function getKeyInfo(keyStr) { const m = keyStr.endsWith('m'), r = m ? keyStr.slice(0, -1) : keyStr; return { root: r, isMinor: m, rootIdx: noteToIndex(r) }; }
+    function normalizeKeyName(raw) {
+      const m = raw.trim().match(/^([a-gA-G])([#b]?)(m?)$/);
+      return m ? m[1].toUpperCase() + m[2] + m[3].toLowerCase() : raw.trim();
+    }
 
-    function getTargetKeyInfo() {
-      const origStr = document.getElementById('inKey').value, orig = getKeyInfo(origStr);
+    function buildKeyInfoForKey(origKeyStr) {
+      const orig = getKeyInfo(origKeyStr);
       const capo = parseInt(document.getElementById('inCapo').value || '0', 10), netSteps = transposeSteps - capo;
-      const niceNames = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
       const displayIdx = ((orig.rootIdx + transposeSteps) % 12 + 12) % 12;
-      const targetKeyName = niceNames[displayIdx] + (orig.isMinor ? 'm' : '');
+      const targetKeyName = transposeSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[displayIdx] + (orig.isMinor ? 'm' : ''));
       const effectiveIdx = ((orig.rootIdx + netSteps) % 12 + 12) % 12;
-      const effectiveKeyName = niceNames[effectiveIdx] + (orig.isMinor ? 'm' : '');
+      const effectiveKeyName = netSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[effectiveIdx] + (orig.isMinor ? 'm' : ''));
       const minorMode = document.getElementById('minorMode').value;
       const degreeRefIdx = (orig.isMinor && minorMode === 'rel') ? (effectiveIdx + 3) % 12 : effectiveIdx;
-      return { origStr, isMinor: orig.isMinor, targetKeyName, effectiveKeyName, degreeRefIdx, netSteps };
+      const degreeRefName = NICE_KEY_NAMES[degreeRefIdx];
+      return { origStr: origKeyStr, rootIdx: orig.rootIdx, isMinor: orig.isMinor, targetKeyName, effectiveKeyName, degreeRefIdx, degreeRefName, netSteps, capo };
+    }
+
+    function getTargetKeyInfo() {
+      return buildKeyInfoForKey(document.getElementById('inKey').value);
+    }
+
+    function computeSemitoneDelta(fromOrigStr, toOrigStr) {
+      const a = getKeyInfo(fromOrigStr).rootIdx, b = getKeyInfo(toOrigStr).rootIdx;
+      let d = ((b - a) % 12 + 12) % 12;
+      if (d > 6) d -= 12;
+      return d;
     }
 
     function parseChordToken(token) {
@@ -822,8 +869,9 @@
     }
     function chordObjToString(obj) { return `${obj.main}${obj.sup}${obj.slash}`; }
 
-    // ================= PARSER Y RENDER (CON SALTOS DE PÁGINA) =================
+    // ================= PARSER Y RENDER (CON SALTOS DE PÁGINA Y CAMBIOS DE TONO) =================
     const PAGE_BREAK_REGEX = /^(?:-{3,}|={3,}|\{(?:new_page|np|pagebreak)\}|#pagebreak|\[pagebreak\])$/i;
+    const KEY_CHANGE_REGEX = /^(?:@(?:key|tono)\s*:\s*|(?:\{)?(?:key|tono)\s*:\s*|\[\s*(?:key|tono)\s*:\s*)([A-G][#b]?m?)\s*(?:\}|\])?$/i;
     const SECTION_REPEAT_REGEX = /^(.*?)\s*(?:\(\s*[x×]\s*(\d+)\s*\)|\(\s*(\d+)\s*[x×]\s*\)|[x×]\s*(\d+)|(\d+)\s*[x×])\s*$/i;
     const LINE_REPEAT_REGEX = /\s*\(\s*(?:[x×]\s*(\d+)|(\d+)\s*[x×])\s*\)\s*$/i;
     const BLOCK_START_ONLY_REGEX = /^\|\|:\s*$/;
@@ -834,6 +882,10 @@
     const INLINE_COMBINED_REGEX = /(\|\|:|:\|\|(?:\s*(?:\(\s*[x×]\s*\d+\s*\)|\(\s*\d+\s*[x×]\s*\)|[x×]\s*\d+|\d+\s*[x×]))?|\(\([^)]+\)\))/gi;
 
     function isPageBreakLine(trimmed) { return PAGE_BREAK_REGEX.test(trimmed); }
+    function extractKeyChange(trimmed) {
+      const m = trimmed.match(KEY_CHANGE_REGEX);
+      return m ? normalizeKeyName(m[1]) : null;
+    }
 
     function extractSectionRepeat(raw) {
       const m = raw.match(SECTION_REPEAT_REGEX);
@@ -884,6 +936,22 @@
       span.className = `repeat-tag inline-block font-bold text-[0.75em] px-1.5 py-0 rounded border align-baseline ${withMargin ? 'ml-2' : ''} ${stageMode ? 'text-slate-300 border-slate-600' : 'text-slate-500 border-slate-300'}`;
       span.textContent = `x${count}`;
       return span;
+    }
+
+    function createKeyChangeElement(newKeyInfo, delta) {
+      const div = document.createElement('div');
+      div.className = 'song-line key-change-line flex items-center gap-2 flex-wrap my-2';
+      const deltaStr = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${delta} ${i18n[lang].semitonesWord})`;
+      let refHint = '';
+      if (notationMode === 'rom') refHint = ` · I = ${newKeyInfo.degreeRefName}`;
+      else if (notationMode === 'nns') refHint = ` · 1 = ${newKeyInfo.degreeRefName}`;
+      const capoHint = newKeyInfo.capo > 0 ? ` · Capo: ${newKeyInfo.effectiveKeyName}` : '';
+
+      const badge = document.createElement('span');
+      badge.className = `key-change-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold border ${stageMode ? 'bg-indigo-950/90 text-amber-300 border-indigo-700' : 'bg-indigo-50 text-indigo-800 border-indigo-200'}`;
+      badge.textContent = `🎵 ${i18n[lang].keyChangeLabel}: ${newKeyInfo.targetKeyName}${deltaStr}${refHint}${capoHint}`;
+      div.appendChild(badge);
+      return div;
     }
 
     function appendFormattedText(parentEl, text, compactMode = false) {
@@ -1019,6 +1087,7 @@
     }
     function estimateElementWeight(el) {
       if (el.classList.contains('section-header')) return 1.5;
+      if (el.classList.contains('key-change-line')) return 1.3;
       if (el.classList.contains('dynamic-cue-line')) return 0.9;
       if (el.classList.contains('chords-only-line')) return 1.1;
       if (el.classList.contains('repeat-block')) { let s = 0; Array.from(el.children).forEach(ch => s += estimateElementWeight(ch)); return Math.max(1.5, s); }
@@ -1036,9 +1105,9 @@
         for (let i = 1; i < items.length; i++) {
           acc += weights[i - 1];
           const prevEl = items[i - 1];
-          if (prevEl.classList.contains('section-header') || prevEl.classList.contains('dynamic-cue-line')) continue;
+          if (prevEl.classList.contains('section-header') || prevEl.classList.contains('dynamic-cue-line') || prevEl.classList.contains('key-change-line')) continue;
           let score = Math.abs(acc - halfW);
-          if (items[i].classList.contains('section-header')) score *= 0.55;
+          if (items[i].classList.contains('section-header') || items[i].classList.contains('key-change-line')) score *= 0.55;
           if (score < bestScore) { bestScore = score; bestIdx = i; }
         }
         const col1 = document.createElement('div'), col2 = document.createElement('div');
@@ -1058,12 +1127,15 @@
       const bpm = document.getElementById('inBpm').value, time = document.getElementById('inTime').value;
       const capo = parseInt(document.getElementById('inCapo').value || '0', 10), body = document.getElementById('inBody').value;
 
-      const keyInfo = getTargetKeyInfo();
-      document.getElementById('minorRefWrap').classList.toggle('hidden', !keyInfo.isMinor);
-      document.getElementById('currentKeyBadge').textContent = keyInfo.targetKeyName;
+      const baseKeyInfo = getTargetKeyInfo();
+      let activeKeyInfo = baseKeyInfo;
+      let prevOrigKeyStr = baseKeyInfo.origStr;
+
+      document.getElementById('minorRefWrap').classList.toggle('hidden', !baseKeyInfo.isMinor && !/@(?:key|tono)\s*:/i.test(body));
+      document.getElementById('currentKeyBadge').textContent = baseKeyInfo.targetKeyName;
       document.getElementById('outTitle').textContent = title || 'Sin título';
       document.getElementById('outArtist').textContent = artist;
-      document.getElementById('outKeyBadge').textContent = `${i18n[lang].keyLabel}: ${keyInfo.targetKeyName}`;
+      document.getElementById('outKeyBadge').textContent = `${i18n[lang].keyLabel}: ${baseKeyInfo.targetKeyName}`;
 
       const notBadge = document.getElementById('outNotationBadge');
       if (notationMode === 'rom') { notBadge.textContent = i18n[lang].romBadge; notBadge.classList.remove('hidden'); }
@@ -1071,7 +1143,7 @@
       else notBadge.classList.add('hidden');
 
       const capoBadge = document.getElementById('outCapoBadge');
-      if (capo > 0) { capoBadge.textContent = `${i18n[lang].capoLabel} ${capo} (${keyInfo.effectiveKeyName})`; capoBadge.classList.remove('hidden'); }
+      if (capo > 0) { capoBadge.textContent = `${i18n[lang].capoLabel} ${capo} (${baseKeyInfo.effectiveKeyName})`; capoBadge.classList.remove('hidden'); }
       else capoBadge.classList.add('hidden');
 
       document.getElementById('outBpmBadge').textContent = bpm ? `${bpm} BPM` : '';
@@ -1095,6 +1167,15 @@
       body.split('\n').forEach(line => {
         const trimmed = line.trim();
 
+        const newKeyStr = extractKeyChange(trimmed);
+        if (newKeyStr) {
+          const delta = computeSemitoneDelta(prevOrigKeyStr, newKeyStr);
+          prevOrigKeyStr = newKeyStr;
+          activeKeyInfo = buildKeyInfoForKey(newKeyStr);
+          pushEl(currentContainer(), createKeyChangeElement(activeKeyInfo, delta));
+          return;
+        }
+
         if (isPageBreakLine(trimmed)) {
           while (blockStack.length > 0) { const f = blockStack.pop(); closeRepeatBlock(f, 1); pushEl(currentContainer(), f); }
           pendingGap = false;
@@ -1107,27 +1188,27 @@
         if (eom) {
           const cnt = parseInt(eom[1] || eom[2] || eom[3] || eom[4] || '1', 10);
           if (blockStack.length > 0) { pendingGap = false; const f = blockStack.pop(); closeRepeatBlock(f, cnt); pushEl(currentContainer(), f); }
-          else pushEl(currentTopItems(), createLineElement(parseLine(line, keyInfo)));
+          else pushEl(currentTopItems(), createLineElement(parseLine(line, activeKeyInfo)));
           return;
         }
         if (/\|\|:/.test(line) && !/:\|\|/.test(line)) {
           const idx = line.indexOf('||:'), before = line.slice(0, idx), after = line.slice(idx + 3).replace(/^\s+/, '');
-          if (before.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(before, keyInfo)));
+          if (before.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(before, activeKeyInfo)));
           applyPendingGap(currentContainer()); const nb = openRepeatBlock(); blockStack.push(nb);
-          if (after.trim() !== '') pushEl(nb, createLineElement(parseLine(after, keyInfo)));
+          if (after.trim() !== '') pushEl(nb, createLineElement(parseLine(after, activeKeyInfo)));
           return;
         }
         if (blockStack.length > 0 && /:\|\|/.test(line) && !/\|\|:/.test(line)) {
           const m = line.match(BLOCK_END_EXTRACT_REGEX);
           if (m) {
             const before = m[1] || '', cnt = parseInt(m[2] || m[3] || m[4] || m[5] || '1', 10), after = m[6] || '';
-            if (before.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(before, keyInfo)));
+            if (before.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(before, activeKeyInfo)));
             pendingGap = false; const f = blockStack.pop(); closeRepeatBlock(f, cnt); pushEl(currentContainer(), f);
-            if (after.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(after, keyInfo)));
+            if (after.trim() !== '') pushEl(currentContainer(), createLineElement(parseLine(after, activeKeyInfo)));
             return;
           }
         }
-        const parsed = parseLine(line, keyInfo);
+        const parsed = parseLine(line, activeKeyInfo);
         if (parsed.type === 'empty') { pendingGap = true; return; }
         pushEl(currentContainer(), createLineElement(parsed));
       });
@@ -1165,6 +1246,77 @@
       const ta = document.getElementById('inBody'), pos = ta.selectionStart, val = ta.value;
       const prefix = pos > 0 && val[pos - 1] !== '\n' ? '\n\n---\n\n' : (pos > 1 && val[pos - 2] !== '\n' ? '\n---\n\n' : '---\n\n');
       insertAtCursor(prefix);
+    }
+
+    function onBodyInput() {
+      renderDiatonicButtons();
+      render();
+    }
+
+    // ================= MODULACIÓN EN EL EDITOR =================
+    function getActiveOrigKeyAtPos(pos) {
+      const baseKey = document.getElementById('inKey').value;
+      const ta = document.getElementById('inBody');
+      const lines = ta.value.slice(0, pos).split('\n');
+      let currentKey = baseKey;
+      for (const line of lines) {
+        const k = extractKeyChange(line.trim());
+        if (k) currentKey = k;
+      }
+      return currentKey;
+    }
+
+    function transposeChordsInText(text, semitones, targetKeyStr) {
+      if (semitones === 0) return text;
+      return text.replace(/\[([^\]]+)\]/g, (full, token) => {
+        const parsed = parseChordToken(token);
+        if (parsed.kind !== 'std') return full;
+        const newRoot = indexToNote(parsed.rootIdx + semitones, targetKeyStr);
+        const newBass = parsed.bassIdx !== null ? '/' + indexToNote(parsed.bassIdx + semitones, targetKeyStr) : '';
+        return `[${newRoot}${parsed.quality}${newBass}]`;
+      });
+    }
+
+    function applyKeyChangeToEditor(targetKeyStr) {
+      const ta = document.getElementById('inBody'), val = ta.value;
+      let start = ta.selectionStart, end = ta.selectionEnd;
+      const directive = `${i18n[lang].keyChangeDirective}: ${targetKeyStr}`;
+      const activeKey = getActiveOrigKeyAtPos(start);
+
+      if (start !== end) {
+        const sn = snapSelectionOutOfChords(val, start, end);
+        start = sn.start; end = sn.end;
+        const delta = computeSemitoneDelta(activeKey, targetKeyStr);
+        const transposedSelection = transposeChordsInText(val.slice(start, end), delta, targetKeyStr);
+        const needsLeadingNl = start > 0 && val[start - 1] !== '\n' ? '\n' : '';
+        const replacement = `${needsLeadingNl}${directive}\n${transposedSelection}`;
+        ta.value = val.slice(0, start) + replacement + val.slice(end);
+        ta.selectionStart = start;
+        ta.selectionEnd = start + replacement.length;
+      } else {
+        const prefix = start > 0 && val[start - 1] !== '\n' ? '\n' : '';
+        const suffix = start < val.length && val[start] !== '\n' ? '\n' : '\n';
+        const snippet = `${prefix}${directive}${suffix}`;
+        ta.value = val.slice(0, start) + snippet + val.slice(end);
+        ta.selectionStart = ta.selectionEnd = start + snippet.length;
+      }
+      ta.focus();
+      renderDiatonicButtons();
+      render();
+    }
+
+    function applyKeyChangeStep(semitones) {
+      const ta = document.getElementById('inBody');
+      const activeKey = getActiveOrigKeyAtPos(ta.selectionStart);
+      const info = getKeyInfo(activeKey);
+      const newIdx = ((info.rootIdx + semitones) % 12 + 12) % 12;
+      const newKey = NICE_KEY_NAMES[newIdx] + (info.isMinor ? 'm' : '');
+      document.getElementById('modTargetKey').value = newKey;
+      applyKeyChangeToEditor(newKey);
+    }
+
+    function applyKeyChangeSelected() {
+      applyKeyChangeToEditor(document.getElementById('modTargetKey').value);
     }
 
     // ================= PANEL DE DINÁMICAS =================
@@ -1301,7 +1453,11 @@
     function updateBuilderPreview() { document.getElementById('builderPreview').textContent = `[${getBuiltChordString()}]`; }
     function insertBuiltChord() { insertAtCursor(`[${getBuiltChordString()}]`); }
     function renderDiatonicButtons() {
-      const origStr = document.getElementById('inKey').value, info = getKeyInfo(origStr), scaleIdx = info.isMinor ? (info.rootIdx + 3) % 12 : info.rootIdx;
+      const ta = document.getElementById('inBody');
+      const origStr = ta ? getActiveOrigKeyAtPos(ta.selectionStart || 0) : document.getElementById('inKey').value;
+      const hintEl = document.getElementById('cursorKeyHint');
+      if (hintEl) hintEl.textContent = origStr;
+      const info = getKeyInfo(origStr), scaleIdx = info.isMinor ? (info.rootIdx + 3) % 12 : info.rootIdx;
       const patterns = [{semi:0,q:''},{semi:2,q:'m7'},{semi:4,q:'m7'},{semi:5,q:''},{semi:7,q:''},{semi:9,q:'m7'},{semi:11,q:'m7b5'},{semi:0,q:'',bass:4},{semi:7,q:'',bass:11},{semi:5,q:'',bass:7},{semi:7,q:'sus4'},{semi:5,q:'maj7'}];
       document.getElementById('diatonicButtons').innerHTML = patterns.map(p => {
         const chord = `${indexToNote(scaleIdx + p.semi, origStr)}${p.q}${p.bass !== undefined ? '/' + indexToNote(scaleIdx + p.bass, origStr) : ''}`;
@@ -1333,21 +1489,35 @@
     }
     function changeFontSize(d) { fontSize = Math.max(11, Math.min(26, fontSize + d)); render(); }
 
-    // ================= EXPORTACIÓN =================
+    // ================= EXPORTACIÓN (COMPATIBLE CON MODULACIONES) =================
     function formatInlineForPlainText(str) { return str.replace(/\(\(([^)]+)\)\)/g, (_, d) => `[${d.trim()}]`); }
     function getPlainTextChart() {
       const title = document.getElementById('inTitle').value, artist = document.getElementById('inArtist').value;
-      const capo = parseInt(document.getElementById('inCapo').value || '0', 10), keyInfo = getTargetKeyInfo();
-      let out = `${title.toUpperCase()}\n${artist ? artist + '\n' : ''}${i18n[lang].keyLabel}: ${keyInfo.targetKeyName}`;
+      const capo = parseInt(document.getElementById('inCapo').value || '0', 10);
+      const baseKeyInfo = getTargetKeyInfo();
+      let activeKeyInfo = baseKeyInfo, prevOrigKeyStr = baseKeyInfo.origStr;
+
+      let out = `${title.toUpperCase()}\n${artist ? artist + '\n' : ''}${i18n[lang].keyLabel}: ${baseKeyInfo.targetKeyName}`;
       if (notationMode === 'rom') out += ` (${i18n[lang].romBadge})`;
       if (notationMode === 'nns') out += ` (${i18n[lang].nnsBadge})`;
       if (capo > 0) out += ` | Capo: ${capo}`;
       out += `\n${'='.repeat(34)}\n\n`;
+
       document.getElementById('inBody').value.split('\n').forEach(line => {
         const trimmed = line.trim();
+        const newKeyStr = extractKeyChange(trimmed);
+        if (newKeyStr) {
+          const delta = computeSemitoneDelta(prevOrigKeyStr, newKeyStr);
+          prevOrigKeyStr = newKeyStr;
+          activeKeyInfo = buildKeyInfoForKey(newKeyStr);
+          const deltaStr = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${delta} ${i18n[lang].semitonesWord})`;
+          const refStr = notationMode === 'rom' ? ` · I = ${activeKeyInfo.degreeRefName}` : (notationMode === 'nns' ? ` · 1 = ${activeKeyInfo.degreeRefName}` : '');
+          out += `\n>>> ${i18n[lang].keyChangeLabel.toUpperCase()}: ${activeKeyInfo.targetKeyName}${deltaStr}${refStr} <<<\n`;
+          return;
+        }
         if (isPageBreakLine(trimmed)) { out += `\n--- [${i18n[lang].pageBreakLabel.toUpperCase()}] ---\n\n`; return; }
         if (BLOCK_START_ONLY_REGEX.test(trimmed) || BLOCK_END_ONLY_REGEX.test(trimmed)) { out += trimmed + '\n'; return; }
-        const parsed = parseLine(line, keyInfo);
+        const parsed = parseLine(line, activeKeyInfo);
         if (parsed.type === 'empty') out += '\n';
         else if (parsed.type === 'section') out += `[${parsed.text.toUpperCase()}${parsed.repeat > 1 ? ` (x${parsed.repeat})` : ''}]\n`;
         else if (parsed.type === 'dynamic') out += `  ▸ ${parsed.text}\n`;
@@ -1364,14 +1534,21 @@
     function exportTxt() { downloadFile((document.getElementById('inTitle').value || 'cifrado').replace(/\s+/g, '_') + '.txt', getPlainTextChart(), 'text/plain;charset=utf-8'); }
     function copyWhatsApp() { navigator.clipboard.writeText('```\n' + getPlainTextChart() + '\n```'); showToast(i18n[lang].toastWa); }
     function exportChordPro() {
-      const title = document.getElementById('inTitle').value, artist = document.getElementById('inArtist').value, bpm = document.getElementById('inBpm').value, time = document.getElementById('inTime').value, capo = parseInt(document.getElementById('inCapo').value || '0', 10), keyInfo = getTargetKeyInfo();
-      let cho = `{title: ${title}}\n${artist ? `{artist: ${artist}}\n` : ''}{key: ${keyInfo.targetKeyName}}\n${bpm ? `{tempo: ${bpm}}\n` : ''}${time ? `{time: ${time}}\n` : ''}${capo > 0 ? `{capo: ${capo}}\n` : ''}\n`;
+      const title = document.getElementById('inTitle').value, artist = document.getElementById('inArtist').value, bpm = document.getElementById('inBpm').value, time = document.getElementById('inTime').value, capo = parseInt(document.getElementById('inCapo').value || '0', 10);
+      let activeKeyInfo = getTargetKeyInfo();
+      let cho = `{title: ${title}}\n${artist ? `{artist: ${artist}}\n` : ''}{key: ${activeKeyInfo.targetKeyName}}\n${bpm ? `{tempo: ${bpm}}\n` : ''}${time ? `{time: ${time}}\n` : ''}${capo > 0 ? `{capo: ${capo}}\n` : ''}\n`;
       document.getElementById('inBody').value.split('\n').forEach(line => {
         const t = line.trim();
+        const newKeyStr = extractKeyChange(t);
+        if (newKeyStr) {
+          activeKeyInfo = buildKeyInfoForKey(newKeyStr);
+          cho += `{key: ${activeKeyInfo.targetKeyName}}\n`;
+          return;
+        }
         if (isPageBreakLine(t)) cho += `{new_page}\n`;
         else if (t.startsWith('#') || t.startsWith('>')) cho += `{comment: ${t.substring(1).trim()}}\n`;
         else if (BLOCK_START_ONLY_REGEX.test(t) || BLOCK_END_ONLY_REGEX.test(t)) cho += `{comment: ${t}}\n`;
-        else cho += formatInlineForPlainText(line).replace(/\[([^\]]+)\]/g, (_, c) => parseChordToken(c).kind === 'unknown' ? `[${c}]` : `[${chordObjToString(formatChord(c, keyInfo, 'std'))}]`) + '\n';
+        else cho += formatInlineForPlainText(line).replace(/\[([^\]]+)\]/g, (_, c) => parseChordToken(c).kind === 'unknown' ? `[${c}]` : `[${chordObjToString(formatChord(c, activeKeyInfo, 'std'))}]`) + '\n';
       });
       downloadFile((title || 'song').replace(/\s+/g, '_') + '.cho', cho, 'text/plain;charset=utf-8');
     }
@@ -1472,7 +1649,9 @@
         canEdit = Boolean(currentUser && !currentUser.isAnonymous && isEmailAllowedEditor(currentUser.email));
         applyEditPermissionUI();
 
-        if (canEdit) await syncLocalToCloud();
+        if (canEdit) {
+          try { await syncLocalToCloud(); } catch (syncErr) { console.error('Sync warning:', syncErr); }
+        }
 
         const ref = fbDb.collection('churches').doc(churchCode);
         unsubSongs = ref.collection('songs').orderBy('updatedAt', 'desc').onSnapshot(snap => {
@@ -1867,9 +2046,9 @@
       const ta = document.getElementById('inBody'), s = ta.selectionStart, e = ta.selectionEnd;
       ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
       ta.selectionStart = ta.selectionEnd = s + text.length;
-      ta.focus(); render();
+      ta.focus(); renderDiatonicButtons(); render();
     }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2800); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 3200); }
     function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
