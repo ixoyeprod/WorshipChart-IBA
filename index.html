@@ -295,9 +295,9 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <div class="flex items-center border rounded overflow-hidden text-[11px] font-semibold mr-1">
               <span class="px-1.5 py-1 bg-slate-50 text-slate-500 border-r" data-i18n="chordSize">Acordes:</span>
-              <button onclick="setChordScale(0.70, 'S')" id="csS" class="px-1.5 py-1 bg-indigo-600 text-white">S</button>
+              <button onclick="setChordScale(0.70, 'S')" id="csS" class="px-1.5 py-1 bg-white text-slate-600">S</button>
               <button onclick="setChordScale(0.82, 'M')" id="csM" class="px-1.5 py-1 bg-white text-slate-600 border-l">M</button>
-              <button onclick="setChordScale(0.94, 'L')" id="csL" class="px-1.5 py-1 bg-white text-slate-600 border-l">L</button>
+              <button onclick="setChordScale(0.94, 'L')" id="csL" class="px-1.5 py-1 bg-indigo-600 text-white border-l">L</button>
             </div>
             <button onclick="toggleColumns()" id="colBtn" class="px-2.5 py-1 rounded border text-xs font-medium hover:bg-slate-100">📑 <span data-i18n="twoCols">2 Cols</span></button>
             <button onclick="toggleStageMode()" id="stageBtn" class="px-2.5 py-1 rounded border text-xs font-medium hover:bg-slate-100">🌙 <span data-i18n="stageMode">Escenario</span></button>
@@ -514,7 +514,7 @@
     const ROMAN_TO_SEMITONE = { 'I':0,'II':2,'III':4,'IV':5,'V':7,'VI':9,'VII':11,'1':0,'2':2,'3':4,'4':5,'5':7,'6':9,'7':11 };
 
     let lang = 'es', activeDynTab = 'level', notationMode = 'std', builderMode = 'std';
-    let builderRoot = 'C', transposeSteps = 0, twoColumns = false, stageMode = false, fontSize = 15, chordScale = 0.72;
+    let builderRoot = 'C', transposeSteps = 0, twoColumns = false, stageMode = false, fontSize = 15, chordScale = 0.94;
     let currentSongId = null;
 
     let fbDb = null, fbAuth = null, churchCode = localStorage.getItem('worshipchart_church_code') || '';
