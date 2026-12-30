@@ -442,11 +442,11 @@
 
   <!-- MODAL SETLISTS -->
   <div id="setlistModal" class="no-print hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this)toggleSetlists()">
-    <div class="bg-white rounded-xl max-w-xl w-full p-5 shadow-xl max-h-[85vh] flex flex-col gap-3">
+    <div class="bg-white rounded-xl max-w-xl w-full p-5 shadow-xl max-h-[88vh] flex flex-col gap-3">
       <div class="flex justify-between items-center border-b pb-3"><h3 class="font-bold text-lg" data-i18n="setlistsTitle">Listas de Servicio</h3><button onclick="toggleSetlists()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button></div>
       <div id="setlistCreateBar" class="hidden flex flex-wrap gap-2">
-        <input id="newSetlistName" type="text" class="flex-1 min-w-[160px] border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-amber-500" data-i18n-placeholder="setlistPh" placeholder="Ej. Domingo 18 Mayo" />
-        <input id="newSetlistDate" type="date" class="border rounded-lg px-2 py-1.5 text-xs bg-white outline-none focus:ring-2 focus:ring-amber-500" />
+        <input id="newSetlistName" type="text" oninput="onNewSetlistNameInput()" onkeydown="if(event.key==='Enter')createSetlist()" class="flex-1 min-w-[160px] border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-amber-500" data-i18n-placeholder="setlistPh" placeholder="Ej. Domingo 3 de Enero de 2027" />
+        <input id="newSetlistDate" type="date" onchange="onNewSetlistDateChange()" oninput="onNewSetlistDateChange()" class="border rounded-lg px-2 py-1.5 text-xs bg-white outline-none focus:ring-2 focus:ring-amber-500" />
         <button onclick="createSetlist()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold" data-i18n="createSetlist">+ Crear</button>
       </div>
       <div id="setlistView" class="overflow-y-auto space-y-3 flex-1"></div>
@@ -544,8 +544,8 @@
     };
 
     const i18n = {
-      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil para ver cómo aprovechar WorshipChart Pro",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar Canción",autoFillSub:"Busca letra (LRCLIB) y BPM (Deezer). Los campos ya llenos manualmente están protegidos.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes del tono:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: "@tono: Ab", "---" salto, "||: ... :|| (x3)" repetir, "> Suave" o "((Corte))".',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 18 Mayo",createSetlist:"+ Crear",addSongToSet:"Agregar",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
-      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role to learn how to use WorshipChart Pro",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill Song",autoFillSub:"Searches lyrics (LRCLIB) & BPM (Deezer). Manually populated fields are protected.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: "@key: Ab", "---" page break, "||: ... :|| (x3)" repeat, "> Soft" or "((Break))".',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday May 18",createSetlist:"+ Create",addSongToSet:"Add",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
+      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil para ver cómo aprovechar WorshipChart Pro",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar Canción",autoFillSub:"Busca letra (LRCLIB) y BPM (Deezer). Los campos ya llenos manualmente están protegidos.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes del tono:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: "@tono: Ab", "---" salto, "||: ... :|| (x3)" repetir, "> Suave" o "((Corte))".',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 3 de Enero de 2027",createSetlist:"+ Crear",addSongToSet:"Agregar",slSelectSongHint:"Selecciona una canción arriba o pulsa +",slSelectedKey:"Tono para esta lista:",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
+      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role to learn how to use WorshipChart Pro",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill Song",autoFillSub:"Searches lyrics (LRCLIB) & BPM (Deezer). Manually populated fields are protected.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: "@key: Ab", "---" page break, "||: ... :|| (x3)" repeat, "> Soft" or "((Break))".',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday, January 3, 2027",createSetlist:"+ Create",addSongToSet:"Add",slSelectSongHint:"Select a song above or click +",slSelectedKey:"Key for setlist:",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
     };
 
     const TUTORIAL_CONTENT = {
@@ -612,13 +612,15 @@
     const FLAT_K=['F','Bb','Eb','Ab','Db','Gb','Dm','Gm','Cm','Fm','Bbm','Ebm'], SHARP_K=['G','D','A','E','B','F#','C#','Em','Bm','F#m','C#m','G#m'];
     const ROM_DEG=['I','bII','II','bIII','III','IV','#IV','V','bVI','VI','bVII','VII'], NNS_DEG=['1','b2','2','b3','3','4','#4','5','b6','6','b7','7'];
     const ROM_SEMI={I:0,II:2,III:4,IV:5,V:7,VI:9,VII:11,1:0,2:2,3:4,4:5,5:7,6:9,7:11};
+    const CAL_DAYS={es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+    const CAL_MONTHS={es:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 
     // PREFERENCIAS LOCALES
     const savePref=(k,v)=>{try{localStorage.setItem('worshipchart_'+k,String(v));}catch{}};
     const loadPref=(k,fb=null)=>{try{const v=localStorage.getItem('worshipchart_'+k);return v!==null?v:fb;}catch{return fb;}};
     const loadJsonPref=(k,fb)=>{try{const v=localStorage.getItem('worshipchart_'+k);return v?JSON.parse(v):fb;}catch{return fb;}};
 
-    let lang=loadPref('lang','es'), activeDynTab='level', activeTutTab=loadPref('tut_tab','new');
+    let lang=loadPref('lang','es'), activeDynTab='level', activeTutTab=loadPref('tut_tab','new'), KEY_OPTIONS_HTML='';
     let notationMode=loadPref('notation','std'), builderMode='std', builderRoot='C', transposeSteps=0;
     let twoColumns=loadPref('two_cols','0')==='1', stageMode=loadPref('stage_mode','0')==='1', focusScrollEnabled=loadPref('focus_scroll','0')==='1';
     let isFocusBodyActive=false, lastScrollY=0, maxFocusScrollY=0, ignoreScrollUntil=0;
@@ -630,6 +632,7 @@
     let manualFields={title:false,artist:false,key:false,bpm:false,time:false,body:false}, afResultsData=[], songDateIdx=null, collisionRaf=0, deferredInstallPrompt=null;
     let diagramInst=loadPref('diag_inst','off'), diagramGlobalPref=loadPref('diag_pref','auto'), diagramOrder=loadPref('diag_order','degree'), diagramOverrides=loadJsonPref('diag_overrides',{});
     let libSortMode=loadPref('lib_sort','title'), artistDefaultOpen=loadPref('artist_open','0')==='1', artistToggled=new Set();
+    let slSortMode=loadPref('sl_sort',libSortMode), slArtistDefaultOpen=loadPref('sl_artist_open','0')==='1', slArtistToggled=new Set(), slSearchQuery='', slSelectedSongId=null, newSetlistNameManual=false;
     let fbDb=null, fbAuth=null, churchCode=loadPref('church_code','');
     let localSongs=[], localSetlists=[], idb=null, cloudSongs=[], cloudSetlists=[], unsubSongs=null, unsubSetlists=null;
     let editingSetlistId=null, activeLiveSetlist=null, activeLiveIndex=0, setlistViewMode='single', setlistGlobalTranspose=0;
@@ -642,8 +645,8 @@
 
     const $=id=>document.getElementById(id);
     function initSelects(){
-      const kh=`<optgroup label="Mayor / Major">${MAJ_KEYS.map(k=>`<option value="${k}">${k}</option>`).join('')}</optgroup><optgroup label="Menor / Minor">${MIN_KEYS.map(k=>`<option value="${k}">${k}</option>`).join('')}</optgroup>`;
-      $('inKey').innerHTML=kh; $('modTargetKey').innerHTML=kh;
+      KEY_OPTIONS_HTML=`<optgroup label="Mayor / Major">${MAJ_KEYS.map(k=>`<option value="${k}">${k}</option>`).join('')}</optgroup><optgroup label="Menor / Minor">${MIN_KEYS.map(k=>`<option value="${k}">${k}</option>`).join('')}</optgroup>`;
+      $('inKey').innerHTML=KEY_OPTIONS_HTML; $('modTargetKey').innerHTML=KEY_OPTIONS_HTML;
       const qs=[['Básicos',[['','Mayor'],['m','m'],['5','5'],['sus2','sus2'],['sus4','sus4'],['dim','dim'],['aug','aug']]],['7 / 6',[['7','7'],['maj7','maj7'],['m7','m7'],['m(maj7)','m(maj7)'],['6','6'],['m6','m6'],['7sus4','7sus4'],['dim7','dim7'],['m7b5','m7b5']]],['9 / 11 / 13',[['add9','add9'],['madd9','madd9'],['9','9'],['maj9','maj9'],['m9','m9'],['6/9','6/9'],['9sus4','9sus4'],['11','11'],['m11','m11'],['13','13'],['maj13','maj13'],['m13','m13']]],['Alterados',[['7b5','7b5'],['7#5','7#5'],['7b9','7b9'],['7#9','7#9'],['7#11','7#11'],['7b13','7b13'],['7alt','7alt'],['maj7#11','maj7#11'],['13b9','13b9']]]];
       $('builderQuality').innerHTML=qs.map(([g,o])=>`<optgroup label="${g}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('');
     }
@@ -661,65 +664,41 @@
     }
 
     // MODO SOLO CUERPO AL HACER DOWN SCROLLING
-    function getFocusAnchorEl(){
-      return(activeLiveSetlist&&setlistViewMode==='all')?$('setlist-print-sheet'):$('outBody');
-    }
+    const getFocusAnchorEl=()=>(activeLiveSetlist&&setlistViewMode==='all')?$('setlist-print-sheet'):$('outBody');
     function enterFocusBodyMode(){
       if(isFocusBodyActive)return;
       const anchor=getFocusAnchorEl();if(!anchor)return;
       const beforeTop=anchor.getBoundingClientRect().top,curY=window.scrollY;
-      isFocusBodyActive=true;
-      document.body.classList.add('focus-body-active');
-      $('focusExitPill').classList.remove('hidden');
-      const afterTop=anchor.getBoundingClientRect().top;
-      const targetY=Math.max(0,curY+(afterTop-beforeTop));
-      ignoreScrollUntil=performance.now()+220;
-      lastScrollY=targetY;maxFocusScrollY=targetY;
-      window.scrollTo({top:targetY,behavior:'instant'});
-      scheduleCollisionPass();
+      isFocusBodyActive=true;document.body.classList.add('focus-body-active');$('focusExitPill').classList.remove('hidden');
+      const targetY=Math.max(0,curY+(anchor.getBoundingClientRect().top-beforeTop));
+      ignoreScrollUntil=performance.now()+220;lastScrollY=targetY;maxFocusScrollY=targetY;
+      window.scrollTo({top:targetY,behavior:'instant'});scheduleCollisionPass();
     }
     function exitFocusBodyMode(scrollTop=false){
       if(!isFocusBodyActive){if(scrollTop)window.scrollTo({top:0,behavior:'smooth'});return;}
-      const anchor=getFocusAnchorEl();
-      const beforeTop=anchor?anchor.getBoundingClientRect().top:0,curY=window.scrollY;
-      isFocusBodyActive=false;
-      document.body.classList.remove('focus-body-active');
-      $('focusExitPill').classList.add('hidden');
+      const anchor=getFocusAnchorEl(),beforeTop=anchor?anchor.getBoundingClientRect().top:0,curY=window.scrollY;
+      isFocusBodyActive=false;document.body.classList.remove('focus-body-active');$('focusExitPill').classList.add('hidden');
       ignoreScrollUntil=performance.now()+250;
-      if(scrollTop){
-        lastScrollY=0;maxFocusScrollY=0;
-        window.scrollTo({top:0,behavior:'smooth'});
-      }else if(anchor){
-        const afterTop=anchor.getBoundingClientRect().top;
-        const targetY=Math.max(0,curY+(afterTop-beforeTop));
-        lastScrollY=targetY;
-        window.scrollTo({top:targetY,behavior:'instant'});
-      }
+      if(scrollTop){lastScrollY=0;maxFocusScrollY=0;window.scrollTo({top:0,behavior:'smooth'});}
+      else if(anchor){const targetY=Math.max(0,curY+(anchor.getBoundingClientRect().top-beforeTop));lastScrollY=targetY;window.scrollTo({top:targetY,behavior:'instant'});}
       scheduleCollisionPass();
     }
     function toggleFocusScroll(){
-      focusScrollEnabled=!focusScrollEnabled;
-      savePref('focus_scroll',focusScrollEnabled?'1':'0');
-      applyRestoredPrefsUI();
-      if(!focusScrollEnabled)exitFocusBodyMode(false);
+      focusScrollEnabled=!focusScrollEnabled;savePref('focus_scroll',focusScrollEnabled?'1':'0');
+      applyRestoredPrefsUI();if(!focusScrollEnabled)exitFocusBodyMode(false);
     }
     window.addEventListener('scroll',()=>{
       if(!focusScrollEnabled)return;
       const now=performance.now(),y=window.scrollY;
       if(now<ignoreScrollUntil){lastScrollY=y;return;}
       const dy=y-lastScrollY;
-      const anyModalOpen=document.querySelector('.fixed.inset-0:not(.hidden)');
-      const typing=document.activeElement&&(document.activeElement.tagName==='TEXTAREA'||document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='SELECT');
       if(!isFocusBodyActive){
-        const scrollable=document.documentElement.scrollHeight-window.innerHeight;
-        if(!anyModalOpen&&!typing&&scrollable>120&&dy>4&&y>110){
-          enterFocusBodyMode();return;
-        }
+        const anyModalOpen=document.querySelector('.fixed.inset-0:not(.hidden)');
+        const typing=document.activeElement&&/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName);
+        if(!anyModalOpen&&!typing&&(document.documentElement.scrollHeight-window.innerHeight)>120&&dy>4&&y>110)return enterFocusBodyMode();
       }else{
         if(y>maxFocusScrollY)maxFocusScrollY=y;
-        if(y<=2&&maxFocusScrollY>24&&dy<0){
-          exitFocusBodyMode(false);return;
-        }
+        if(y<=2&&maxFocusScrollY>24&&dy<0)return exitFocusBodyMode(false);
       }
       lastScrollY=y;
     },{passive:true});
@@ -1253,7 +1232,7 @@
         if(lf<=14){
           const no15=pcs.filter(pc=>pc!==rI&&pc!==fifth);
           if(no15.length>=2&&no15.length<=4)add('worship','Izq. 1-5 + Der. sin 1 ni 5','LH 1-5 + RH omits 1 & 5','Abierto y muy cómodo','Open & comfortable',[rI,lf],no15,2);
-          if(['','m','add9','madd9','sus2','maj7','m7'].includes(q)){const wO=q.startsWith('sus')?[(rI+2)%12,pcs[1]]:[(rI+2)%12,pcs[1]];if(pcs.includes(pcs[3]))wO.push(pcs[3]);if(wO.length>=2)add('worship','Worship Open (Izq. 1-5)','Worship Open (LH 1-5)','Sonido moderno / Pad','Modern / Pad',[rI,lf],wO,3);}
+          if(['','m','add9','madd9','sus2','maj7','m7'].includes(q)){const wO=[(rI+2)%12,pcs[1]];if(pcs.includes(pcs[3]))wO.push(pcs[3]);if(wO.length>=2)add('worship','Worship Open (Izq. 1-5)','Worship Open (LH 1-5)','Sonido moderno / Pad','Modern / Pad',[rI,lf],wO,3);}
         }
       }
       const fb=pcs.length<=4?pcs:[pcs[0],pcs[1],pcs[3],pcs[pcs.length-1]];
@@ -1301,7 +1280,7 @@
     }
     const closeChordGuide=()=>{stopAudio();$('chordGuideModal').classList.add('hidden');};
 
-    // DIAGRAMAS ARRIBA DEL DOCUMENTO (ORGANIZADOS POR GRADOS / TIPO / APARICIÓN)
+    // DIAGRAMAS ARRIBA DEL DOCUMENTO
     function updateDiagControlsUI(){
       ['off','guitar','piano'].forEach(k=>{$('diag'+k[0].toUpperCase()+k.slice(1)+'Btn').className=(k===diagramInst?'px-2.5 py-1 bg-indigo-600 text-white':'px-2.5 py-1 bg-white text-slate-700 hover:bg-slate-50')+(k!=='off'?' border-l':'');});
       const wrap=$('diagPrefWrap'),sel=$('diagGlobalPref'),rst=$('diagResetOvBtn'),ordSel=$('diagOrderSelect');
@@ -1452,10 +1431,13 @@
     }
 
     function resolveChordCollisions(){
+      if(notationMode==='lyr')return;
       const mg=Math.max(6,Math.round(fontSize*Math.max(.36,chordScale*.44)));
       document.querySelectorAll('#preview-container .lyric-line').forEach(l=>{
         l.querySelectorAll('.auto-chord-wrap').forEach(br=>br.remove());
-        const anc=Array.from(l.querySelectorAll('.chord-anchor')),mrk=Array.from(l.querySelectorAll('.inline-repeat-marker,.repeat-tag,.dynamic-inline'));
+        const anc=Array.from(l.querySelectorAll('.chord-anchor'));
+        if(!anc.length)return;
+        const mrk=Array.from(l.querySelectorAll('.inline-repeat-marker,.repeat-tag,.dynamic-inline'));
         anc.forEach(a=>a.style.marginLeft='');mrk.forEach(m=>m.style.marginLeft='');
         for(let i=1;i<anc.length;i++){
           const pf=anc[i-1].querySelector('.chord-float'),cf=anc[i].querySelector('.chord-float');if(!pf||!cf)continue;
@@ -1465,7 +1447,7 @@
             if(Math.abs(cf.getBoundingClientRect().top-pr.top)>=10){anc[i].style.marginLeft='';const br=document.createElement('br');br.className='auto-chord-wrap';anc[i].parentNode.insertBefore(br,anc[i]);}
           }
         }
-        anc.forEach(a=>{
+        if(mrk.length)anc.forEach(a=>{
           const f=a.querySelector('.chord-float');if(!f)return;const fr=f.getBoundingClientRect(),ar=a.getBoundingClientRect();
           mrk.forEach(m=>{if(a.compareDocumentPosition(m)&Node.DOCUMENT_POSITION_FOLLOWING){const mr=m.getBoundingClientRect();if(Math.abs(mr.top-ar.top)<10&&mr.left<fr.right+mg){m.style.marginLeft=Math.ceil(fr.right+mg-mr.left)+'px';if(Math.abs(m.getBoundingClientRect().top-ar.top)>=10)m.style.marginLeft='';}}});
         });
@@ -1508,8 +1490,10 @@
         let acc=0,bi=Math.ceil(items.length/2),bs=Infinity;
         for(let i=1;i<items.length;i++){acc+=ws[i-1];const pe=items[i-1];if(pe.classList.contains('section-header')||pe.classList.contains('dynamic-cue-line')||pe.classList.contains('key-change-line'))continue;let sc=Math.abs(acc-hw);if(items[i].classList.contains('section-header')||items[i].classList.contains('key-change-line'))sc*=.55;if(sc<bs){bs=sc;bi=i;}}
         const c1=document.createElement('div'),c2=document.createElement('div');c1.className='min-w-0';c2.className='min-w-0';
-        items.slice(0,bi).forEach(e=>c1.appendChild(e));items.slice(bi).forEach(e=>c2.appendChild(e));gd.appendChild(c1);gd.appendChild(c2);pd.appendChild(gd);
-      }else items.forEach(e=>pd.appendChild(e));
+        const f1=document.createDocumentFragment(),f2=document.createDocumentFragment();
+        items.slice(0,bi).forEach(e=>f1.appendChild(e));items.slice(bi).forEach(e=>f2.appendChild(e));
+        c1.appendChild(f1);c2.appendChild(f2);gd.appendChild(c1);gd.appendChild(c2);pd.appendChild(gd);
+      }else{const fr=document.createDocumentFragment();items.forEach(e=>fr.appendChild(e));pd.appendChild(fr);}
       return pd;
     }
 
@@ -1531,11 +1515,12 @@
       });
       while(stk.length){const f=stk.pop();closeRepBlk(f,1);push(cur(),f);}
       const nep=pages.filter((p,i)=>p.length>0||(pages.length===1&&i===0));
-      target.innerHTML='';target.className='';target.style.fontSize=fontSize+'px';
+      const frag=document.createDocumentFragment();
       nep.forEach((pi,i)=>{
-        if(i>0){const dv=document.createElement('div');dv.className='page-break-divider no-print my-6 flex items-center gap-3 select-none';dv.innerHTML=`<div class="flex-1 border-t-2 border-dashed ${stageMode?'border-slate-700':'border-rose-300'}"></div><span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${stageMode?'bg-slate-800 text-rose-300 border border-slate-700':'bg-rose-50 text-rose-600 border border-rose-200'}">✂️ ${i18n[lang].pageBreakLabel} · ${i18n[lang].pageWord} ${i+1}</span><div class="flex-1 border-t-2 border-dashed ${stageMode?'border-slate-700':'border-rose-300'}"></div>`;target.appendChild(dv);}
-        target.appendChild(buildPage(pi));
+        if(i>0){const dv=document.createElement('div');dv.className='page-break-divider no-print my-6 flex items-center gap-3 select-none';dv.innerHTML=`<div class="flex-1 border-t-2 border-dashed ${stageMode?'border-slate-700':'border-rose-300'}"></div><span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${stageMode?'bg-slate-800 text-rose-300 border border-slate-700':'bg-rose-50 text-rose-600 border border-rose-200'}">✂️ ${i18n[lang].pageBreakLabel} · ${i18n[lang].pageWord} ${i+1}</span><div class="flex-1 border-t-2 border-dashed ${stageMode?'border-slate-700':'border-rose-300'}"></div>`;frag.appendChild(dv);}
+        frag.appendChild(buildPage(pi));
       });
+      target.innerHTML='';target.className='';target.style.fontSize=fontSize+'px';target.appendChild(frag);
     }
 
     function render(){
@@ -1566,7 +1551,7 @@
       const ban=document.createElement('div');
       ban.className=`setlist-banner-bar mb-5 pb-3 border-b ${stageMode?'border-slate-700':'border-slate-300'} flex flex-wrap items-center justify-between gap-2 text-xs`;
       ban.innerHTML=`<div><span class="font-extrabold uppercase tracking-wide ${stageMode?'text-amber-300':'text-indigo-900'}">${esc(setObj.name)}</span>${setObj.date?` <span class="${stageMode?'text-slate-400':'text-slate-500'}">(${fmtDate(setObj.date)})</span>`:''}</div><div class="${stageMode?'text-slate-300':'text-slate-600'} font-medium">${setObj.items.map((it,i)=>`${i+1}. ${esc(it.title)} (${esc(it.key)})`).join('  •  ')}</div>`;
-      sheet.appendChild(ban);
+      const frag=document.createDocumentFragment();frag.appendChild(ban);
       const sMap=buildSongMap();
       setObj.items.forEach((it,idx)=>{
         const song=findSongInMap(sMap,it.songId,it.title);if(!song)return;
@@ -1578,9 +1563,9 @@
         hd.innerHTML=`<div><div class="flex items-center gap-2"><span class="text-xs font-extrabold px-2 py-0.5 rounded ${stageMode?'bg-slate-800 text-amber-300':'bg-slate-100 text-slate-500'}">#${idx+1}</span><h2 class="text-xl font-extrabold tracking-tight">${esc(song.title)}</h2></div>${song.artist?`<p class="text-xs opacity-70 mt-0.5">${esc(song.artist)}</p>`:''}</div><div class="flex flex-wrap gap-1.5 text-xs font-semibold items-center justify-end">${refs?`<div class="no-print flex flex-wrap gap-1">${refs}</div>`:''}${notationMode!=='lyr'?`<span class="px-2 py-0.5 rounded ${stageMode?'bg-indigo-950 text-amber-300 border border-indigo-800':'bg-indigo-100 text-indigo-800'}">${i18n[lang].keyLabel}: ${esc(ski.targetKeyName)}</span>`:''}${ski.capo>0&&notationMode!=='lyr'?`<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">${i18n[lang].capoLabel} ${ski.capo} (${esc(ski.effectiveKeyName)})</span>`:''}${song.bpm?`<span class="px-2 py-0.5 rounded ${stageMode?'bg-slate-800 text-slate-300':'bg-slate-100 text-slate-700'}">${esc(song.bpm)} BPM</span>`:''}${song.time?`<span class="px-2 py-0.5 rounded ${stageMode?'bg-slate-800 text-slate-300':'bg-slate-100 text-slate-700'}">${esc(song.time)}</span>`:''}</div>`;
         const dg=document.createElement('div');renderDiagramsInto(song.body||'',ski,dg,'setlist-diagrams-wrap');
         const bd=document.createElement('div');renderSongBodyInto(song.body||'',ski,bd);
-        pw.appendChild(hd);if(!dg.classList.contains('hidden'))pw.appendChild(dg);pw.appendChild(bd);sheet.appendChild(pw);
+        pw.appendChild(hd);if(!dg.classList.contains('hidden'))pw.appendChild(dg);pw.appendChild(bd);frag.appendChild(pw);
       });
-      single.classList.add('hidden');sheet.classList.remove('hidden');scheduleCollisionPass();
+      sheet.appendChild(frag);single.classList.add('hidden');sheet.classList.remove('hidden');scheduleCollisionPass();
     }
 
     function printFullSetlist(id){
@@ -1628,6 +1613,13 @@
     const onBodyInput=()=>{const b=$('inBody').value.trim();manualFields.body=Boolean(b&&b!=='# Verso 1'&&b!=='# Verse 1');renderDiatonicButtons();render();};
     const stampEditorDate=id=>$(id).value=new Date().toISOString().slice(0,10);
     const fmtDate=iso=>{if(!iso)return'';const p=iso.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0].slice(2)}`:iso;};
+    function formatSetlistDateTitle(iso,targetLang=lang){
+      if(!iso)return'';
+      const d=new Date(iso+'T12:00:00');
+      if(isNaN(d.getTime()))return'';
+      const dayName=CAL_DAYS[targetLang][d.getDay()],monthName=CAL_MONTHS[targetLang][d.getMonth()],dayNum=d.getDate(),yr=d.getFullYear();
+      return targetLang==='es'?`${dayName} ${dayNum} de ${monthName} de ${yr}`:`${dayName}, ${monthName} ${dayNum}, ${yr}`;
+    }
 
     function activeOrigKeyAt(pos){let ck=$('inKey').value;for(const l of $('inBody').value.slice(0,pos).split('\n')){const k=getKeyChg(l.trim());if(k)ck=k;}return ck;}
     const transposeTxt=(tx,st,tk)=>st===0?tx:tx.replace(/\[([^\]]+)\]/g,(f,t)=>{const p=parseChordToken(t);return p.kind!=='std'?f:`[${idxToNote(p.rootIdx+st,tk)}${p.quality}${p.bassIdx!==null?'/'+idxToNote(p.bassIdx+st,tk):''}]`;});
@@ -1781,7 +1773,7 @@
         unsubSongs?.();unsubSetlists?.();const cu=fbAuth.currentUser;canEdit=Boolean(cu&&!cu.isAnonymous&&isEmailAllowedEditor(cu.email));applyEditPermissionUI();
         if(canEdit){try{await syncLocalToCloud();}catch{}}
         const r=fbDb.collection('churches').doc(churchCode);
-        unsubSongs=r.collection('songs').orderBy('updatedAt','desc').onSnapshot(s=>{cloudSongs=s.docs.map(d=>d.data());updateCounts();if(!$('libraryModal').classList.contains('hidden'))renderLibraryList();},()=>showToast(i18n[lang].toastCloudErr));
+        unsubSongs=r.collection('songs').orderBy('updatedAt','desc').onSnapshot(s=>{cloudSongs=s.docs.map(d=>d.data());updateCounts();if(!$('libraryModal').classList.contains('hidden'))renderLibraryList();if(!$('setlistModal').classList.contains('hidden')&&editingSetlistId)renderSlPickerList();},()=>showToast(i18n[lang].toastCloudErr));
         unsubSetlists=r.collection('setlists').orderBy('updatedAt','desc').onSnapshot(s=>{cloudSetlists=s.docs.map(d=>d.data());invalidateDateIdx();updateCounts();if(!$('setlistModal').classList.contains('hidden'))renderSetlistsModal();if(!$('libraryModal').classList.contains('hidden'))renderLibraryList();});
         $('cloudStatusLabel').textContent=`☁️ ${churchCode}`;if(!silent)showToast(`${i18n[lang].toastCloudOk} (${churchCode})`);
       }catch{if(!silent)showToast(i18n[lang].toastCloudErr);}
@@ -1835,10 +1827,10 @@
     const isArtistOpen=(gk,hasQ)=>hasQ?true:(artistDefaultOpen?!artistToggled.has(gk):artistToggled.has(gk));
     const toggleArtistGroup=gk=>{if(artistToggled.has(gk))artistToggled.delete(gk);else artistToggled.add(gk);renderLibraryList();};
     const toggleAllArtistGroups=()=>{artistDefaultOpen=!artistDefaultOpen;savePref('artist_open',artistDefaultOpen?'1':'0');artistToggled.clear();renderLibraryList();};
-    function updateArtistToggleAllBtn(hasSongs){
-      const b=$('libArtistToggleAllBtn');if(!b)return;
-      const show=libSortMode==='artist'&&hasSongs;b.classList.toggle('hidden',!show);
-      if(show)b.textContent=artistDefaultOpen?`📁 ${i18n[lang].collapseAllArtists}`:`📂 ${i18n[lang].expandAllArtists}`;
+    function updateArtistToggleAllBtn(btnId,mode,defOpen,hasSongs){
+      const b=$(btnId);if(!b)return;
+      const show=mode==='artist'&&hasSongs;b.classList.toggle('hidden',!show);
+      if(show)b.textContent=defOpen?`📁 ${i18n[lang].collapseAllArtists}`:`📂 ${i18n[lang].expandAllArtists}`;
     }
 
     function sortSongsList(songs,mode=libSortMode){
@@ -1851,6 +1843,20 @@
       }
       else a.sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0));
       return a;
+    }
+    function filterAndSortSongs(songs,q,mode){
+      const ql=(q||'').trim().toLowerCase();
+      const fl=ql?songs.filter(s=>(s.title||'').toLowerCase().includes(ql)||(s.artist||'').toLowerCase().includes(ql)||(s.key||'').toLowerCase().includes(ql)):songs;
+      return sortSongsList(fl,mode);
+    }
+    function groupSongsByArtist(sorted){
+      const groups=[],gMap=new Map();
+      sorted.forEach(s=>{const an=(s.artist||'').trim()||i18n[lang].noArtistGroup,gk=an.toLowerCase();if(!gMap.has(gk)){const g={gk,name:an,songs:[]};gMap.set(gk,g);groups.push(g);}gMap.get(gk).songs.push(s);});
+      return groups;
+    }
+    function dateBadgesHtml(s){
+      const ed=effDates(s),sb=ed.lastSunday?`<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-semibold">${i18n[lang].sunShort}: ${fmtDate(ed.lastSunday)}</span>`:'',tb=ed.lastThursday?`<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">${i18n[lang].thuShort}: ${fmtDate(ed.lastThursday)}</span>`:'';
+      return sb+tb;
     }
 
     function getSongObject(forceNew=false){
@@ -1882,20 +1888,18 @@
 
     function toggleLibrary(){const m=$('libraryModal');m.classList.toggle('hidden');if(!m.classList.contains('hidden')){$('searchLibInput').value='';$('libSortSelect').value=libSortMode;renderLibraryList();}}
     function songCardHtml(s){
-      const ed=effDates(s),sb=ed.lastSunday?`<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-semibold">${i18n[lang].sunShort}: ${fmtDate(ed.lastSunday)}</span>`:'',tb=ed.lastThursday?`<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">${i18n[lang].thuShort}: ${fmtDate(ed.lastThursday)}</span>`:'',rb=refHtml(normRefs(s),true);
-      return`<div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50"><div class="min-w-0"><p class="font-bold text-sm truncate">${esc(s.title)}</p><p class="text-xs text-slate-500 truncate">${esc(s.artist||'')} • ${i18n[lang].keyLabel}: ${esc(s.key||'')}</p>${sb||tb||rb?`<div class="flex flex-wrap gap-1 mt-1 items-center">${sb}${tb}${rb}</div>`:''}</div><div class="flex gap-1.5 shrink-0 items-center"><button onclick="openFromLib('${esc(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>${canEdit?`<button onclick="dupLib('${esc(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200">📑</button><button onclick="delLib('${esc(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>`:''}</div></div>`;
+      const db=dateBadgesHtml(s),rb=refHtml(normRefs(s),true);
+      return`<div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50"><div class="min-w-0"><p class="font-bold text-sm truncate">${esc(s.title)}</p><p class="text-xs text-slate-500 truncate">${esc(s.artist||'')} • ${i18n[lang].keyLabel}: ${esc(s.key||'')}</p>${db||rb?`<div class="flex flex-wrap gap-1 mt-1 items-center">${db}${rb}</div>`:''}</div><div class="flex gap-1.5 shrink-0 items-center"><button onclick="openFromLib('${esc(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>${canEdit?`<button onclick="dupLib('${esc(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200">📑</button><button onclick="delLib('${esc(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>`:''}</div></div>`;
     }
     function renderLibraryList(){
-      const lib=getSongs(),list=$('libraryList'),q=($('searchLibInput')?.value||'').trim().toLowerCase(),prevScroll=list.scrollTop;
+      const lib=getSongs(),list=$('libraryList'),q=($('searchLibInput')?.value||'').trim(),prevScroll=list.scrollTop;
       $('storageModeInfo').textContent=isCloudActive()?`☁️ ${i18n[lang].storageCloud} (${lib.length})`:`💾 ${i18n[lang].storageLocalIdb} (${lib.length})`;
-      if(!lib.length){updateArtistToggleAllBtn(false);return list.innerHTML=`<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptyLib}</p>`;}
-      const fl=q?lib.filter(s=>(s.title||'').toLowerCase().includes(q)||(s.artist||'').toLowerCase().includes(q)||(s.key||'').toLowerCase().includes(q)):lib;
-      if(!fl.length){updateArtistToggleAllBtn(false);return list.innerHTML=`<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySearch}</p>`;}
-      const sorted=sortSongsList(fl,libSortMode);updateArtistToggleAllBtn(sorted.length>0);
+      if(!lib.length){updateArtistToggleAllBtn('libArtistToggleAllBtn',libSortMode,artistDefaultOpen,false);return list.innerHTML=`<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptyLib}</p>`;}
+      const sorted=filterAndSortSongs(lib,q,libSortMode);
+      if(!sorted.length){updateArtistToggleAllBtn('libArtistToggleAllBtn',libSortMode,artistDefaultOpen,false);return list.innerHTML=`<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySearch}</p>`;}
+      updateArtistToggleAllBtn('libArtistToggleAllBtn',libSortMode,artistDefaultOpen,true);
       if(libSortMode==='artist'){
-        const groups=[],gMap=new Map();
-        sorted.forEach(s=>{const an=(s.artist||'').trim()||i18n[lang].noArtistGroup,gk=an.toLowerCase();if(!gMap.has(gk)){const g={gk,name:an,songs:[]};gMap.set(gk,g);groups.push(g);}gMap.get(gk).songs.push(s);});
-        list.innerHTML=groups.map(g=>{
+        list.innerHTML=groupSongsByArtist(sorted).map(g=>{
           const open=isArtistOpen(g.gk,Boolean(q));
           return`<div class="rounded-lg border border-indigo-100 overflow-hidden bg-white"><button type="button" data-artist-key="${esc(g.gk)}" onclick="toggleArtistGroup(this.dataset.artistKey)" class="w-full flex items-center justify-between gap-2 px-3 py-2 text-left bg-indigo-50/80 hover:bg-indigo-100/80 transition-colors"><span class="flex items-center gap-2 min-w-0 text-xs font-bold uppercase tracking-wider text-indigo-800"><span class="text-[11px] w-3 text-center">${open?'▾':'▸'}</span><span class="truncate">👤 ${esc(g.name)}</span></span><span class="px-2 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[11px] font-bold shrink-0">${g.songs.length}</span></button>${open?`<div class="p-2 space-y-2 border-t border-indigo-100 bg-slate-50/40">${g.songs.map(songCardHtml).join('')}</div>`:''}</div>`;
         }).join('');
@@ -1908,8 +1912,30 @@
     const exportBackupJson=()=>dlFile(`worshipchart_backup_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({app:'WorshipChart Pro',exportedAt:new Date().toISOString(),songs:getSongs(),setlists:getSetlists()},null,2),'application/json;charset=utf-8');
     async function importBackupJson(e){if(!canEdit)return;const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text()),ss=Array.isArray(d.songs)?d.songs:(Array.isArray(d)?d:[]),st=Array.isArray(d.setlists)?d.setlists:[];if(!ss.length&&!st.length)throw 0;for(const s of ss){if(!s.id)s.id=genId('song',s.title);s.updatedAt=s.updatedAt||Date.now();await persistSong(s);}for(const x of st){if(!x.id)x.id=genId('set',x.name);await saveSetlistObj(x);}renderLibraryList();showToast(`${i18n[lang].toastBackupOk} (${ss.length})`);}catch{showToast(i18n[lang].toastBackupErr);}finally{e.target.value='';}}
 
-    // SETLISTS
-    function toggleSetlists(){const m=$('setlistModal');m.classList.toggle('hidden');if(!m.classList.contains('hidden')){const nd=$('newSetlistDate');if(nd&&!nd.value)nd.value=new Date().toISOString().slice(0,10);renderSetlistsModal();}}
+    // SETLISTS + AUTO-NOMBRE POR FECHA + SELECTOR ORGANIZADO COMO BIBLIOTECA
+    function syncNewSetlistNameFromDate(force=false){
+      const nd=$('newSetlistDate'),nn=$('newSetlistName');
+      if(!nd||!nn)return;
+      if(!nd.value)nd.value=new Date().toISOString().slice(0,10);
+      if(force||!newSetlistNameManual||!nn.value.trim()){
+        nn.value=formatSetlistDateTitle(nd.value,lang);
+        newSetlistNameManual=false;
+      }
+    }
+    function onNewSetlistNameInput(){
+      const v=$('newSetlistName').value.trim(),auto=formatSetlistDateTitle($('newSetlistDate')?.value,lang);
+      newSetlistNameManual=Boolean(v&&v!==auto);
+    }
+    const onNewSetlistDateChange=()=>syncNewSetlistNameFromDate(false);
+
+    function toggleSetlists(){
+      const m=$('setlistModal');m.classList.toggle('hidden');
+      if(!m.classList.contains('hidden')){
+        const nd=$('newSetlistDate');if(nd&&!nd.value)nd.value=new Date().toISOString().slice(0,10);
+        syncNewSetlistNameFromDate(false);
+        renderSetlistsModal();
+      }
+    }
     async function saveSetlistObj(so){
       if(!canEdit)return showToast(i18n[lang].toastNoPermission);so.updatedAt=Date.now();
       try{
@@ -1918,30 +1944,102 @@
         invalidateDateIdx();updateCounts();
       }catch{showToast(i18n[lang].toastCloudErr);}
     }
-    const createSetlist=async()=>{if(!canEdit)return;const inp=$('newSetlistName'),n=inp.value.trim();if(!n)return;const ns={id:'set_'+Date.now(),name:n,date:$('newSetlistDate')?.value||new Date().toISOString().slice(0,10),items:[]};inp.value='';editingSetlistId=ns.id;await saveSetlistObj(ns);};
-    const updateSetlistDate=async(id,nd)=>{if(!canEdit||!nd)return;const so=getSetlists().find(s=>s.id===id);if(!so)return;const od=so.date||'';so.date=nd;await saveSetlistObj(so);await syncSetDates(so,[],od);};
+    const createSetlist=async()=>{
+      if(!canEdit)return;
+      const inp=$('newSetlistName'),dateVal=$('newSetlistDate')?.value||new Date().toISOString().slice(0,10),n=inp.value.trim()||formatSetlistDateTitle(dateVal,lang);
+      if(!n)return;
+      const ns={id:'set_'+Date.now(),name:n,date:dateVal,items:[]};
+      newSetlistNameManual=false;editingSetlistId=ns.id;slSearchQuery='';slSelectedSongId=null;
+      await saveSetlistObj(ns);syncNewSetlistNameFromDate(true);
+    };
+    const updateSetlistDate=async(id,nd)=>{
+      if(!canEdit||!nd)return;const so=getSetlists().find(s=>s.id===id);if(!so)return;const od=so.date||'';
+      if(od&&(so.name===formatSetlistDateTitle(od,'es')||so.name===formatSetlistDateTitle(od,'en')))so.name=formatSetlistDateTitle(nd,lang);
+      so.date=nd;await saveSetlistObj(so);await syncSetDates(so,[],od);
+    };
     const deleteSetlist=async id=>{if(!canEdit||!confirm(i18n[lang].confirmDel))return;const so=getSetlists().find(s=>s.id===id),od=so?.date||'',aff=(so?.items||[]).map(i=>i.songId).filter(Boolean);try{if(isCloudActive())await fbDb.collection('churches').doc(churchCode).collection('setlists').doc(id).delete();else{if(idb)await idbDel('setlists',id);localSetlists=localSetlists.filter(s=>s.id!==id);if(!idb)localStorage.setItem('worshipchart_pro_sets',JSON.stringify(localSetlists));renderSetlistsModal();}invalidateDateIdx();updateCounts();if(aff.length)await syncSetDates({items:[]},aff,od);}catch{showToast(i18n[lang].toastCloudErr);}};
     async function markSetlistPlayedOn(id,dt){
       if(!canEdit)return;const so=getSetlists().find(s=>s.id===id);if(!so)return;const ds=$('slDateInput')?.value||so.date||new Date().toISOString().slice(0,10);so.date=ds;await saveSetlistObj(so);
       const sMap=buildSongMap();for(const it of so.items){const sg=findSongInMap(sMap,it.songId,it.title);if(!sg)continue;const u={...sg,updatedAt:Date.now()};if(dt==='sun')u.lastSunday=ds;else u.lastThursday=ds;await persistSong(u);if(currentSongId===u.id){if(dt==='sun')$('inLastSun').value=ds;else $('inLastThu').value=ds;}}
       showToast(`${i18n[lang].toastMarkedDay} (${fmtDate(ds)})`);
     }
+
+    const isSlArtistOpen=(gk,hasQ)=>hasQ?true:(slArtistDefaultOpen?!slArtistToggled.has(gk):slArtistToggled.has(gk));
+    const toggleSlArtistGroup=gk=>{if(slArtistToggled.has(gk))slArtistToggled.delete(gk);else slArtistToggled.add(gk);renderSlPickerList();};
+    const toggleAllSlArtistGroups=()=>{slArtistDefaultOpen=!slArtistDefaultOpen;savePref('sl_artist_open',slArtistDefaultOpen?'1':'0');slArtistToggled.clear();renderSlPickerList();};
+    const onSlSortChange=()=>{slSortMode=$('slSortSelect').value;savePref('sl_sort',slSortMode);renderSlPickerList();};
+
+    function slPickerRowHtml(s){
+      const sel=s.id===slSelectedSongId,db=dateBadgesHtml(s);
+      return`<div data-song-id="${esc(s.id)}" onclick="selectSlPickerSong(this.dataset.songId)" class="flex items-center justify-between gap-2 p-2 rounded-lg border cursor-pointer transition-colors ${sel?'bg-indigo-50 border-indigo-400 ring-1 ring-indigo-300':'bg-white hover:bg-slate-50 border-slate-200'}"><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5"><span class="font-bold text-xs text-slate-800 truncate">${esc(s.title)}</span><span class="px-1.5 py-0 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold shrink-0">${esc(s.key||'G')}</span></div><div class="flex flex-wrap items-center gap-1 mt-0.5">${s.artist?`<span class="text-[11px] text-slate-500 truncate max-w-[160px]">${esc(s.artist)}</span>`:''}${db}</div></div><button type="button" data-song-id="${esc(s.id)}" onclick="event.stopPropagation();quickAddSongSl(this.dataset.songId)" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0" title="${esc(i18n[lang].addSongToSet)}">+</button></div>`;
+    }
+    function renderSlPickerList(){
+      const box=$('slPickerList');if(!box)return;
+      const lib=getSongs(),q=slSearchQuery.trim(),prev=box.scrollTop;
+      if(!lib.length){updateArtistToggleAllBtn('slArtistToggleAllBtn',slSortMode,slArtistDefaultOpen,false);box.innerHTML=`<p class="text-xs text-slate-400 text-center py-4">${esc(i18n[lang].emptyLib)}</p>`;return updateSlSelectedBar();}
+      const sorted=filterAndSortSongs(lib,q,slSortMode);
+      if(!sorted.length){updateArtistToggleAllBtn('slArtistToggleAllBtn',slSortMode,slArtistDefaultOpen,false);box.innerHTML=`<p class="text-xs text-slate-400 text-center py-4">${esc(i18n[lang].emptySearch)}</p>`;return updateSlSelectedBar();}
+      if(!slSelectedSongId||!lib.some(s=>s.id===slSelectedSongId)){slSelectedSongId=sorted[0].id;}
+      updateArtistToggleAllBtn('slArtistToggleAllBtn',slSortMode,slArtistDefaultOpen,true);
+      if(slSortMode==='artist'){
+        box.innerHTML=groupSongsByArtist(sorted).map(g=>{
+          const open=isSlArtistOpen(g.gk,Boolean(q));
+          return`<div class="rounded-lg border border-indigo-100 overflow-hidden bg-white"><button type="button" data-artist-key="${esc(g.gk)}" onclick="toggleSlArtistGroup(this.dataset.artistKey)" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-left bg-indigo-50/80 hover:bg-indigo-100/80 transition-colors"><span class="flex items-center gap-1.5 min-w-0 text-[11px] font-bold uppercase tracking-wider text-indigo-800"><span class="text-[10px] w-3 text-center">${open?'▾':'▸'}</span><span class="truncate">👤 ${esc(g.name)}</span></span><span class="px-1.5 py-0 rounded-full bg-white text-indigo-700 border border-indigo-200 text-[10px] font-bold shrink-0">${g.songs.length}</span></button>${open?`<div class="p-1.5 space-y-1.5 border-t border-indigo-100 bg-slate-50/40">${g.songs.map(slPickerRowHtml).join('')}</div>`:''}</div>`;
+        }).join('');
+      }else box.innerHTML=sorted.map(slPickerRowHtml).join('');
+      box.scrollTop=prev;
+      updateSlSelectedBar();
+    }
+    function updateSlSelectedBar(){
+      const sg=slSelectedSongId?getSongs().find(x=>x.id===slSelectedSongId):null;
+      const lbl=$('slSelectedTitle'),ks=$('slKeySelect'),btn=$('slAddSelectedBtn');
+      if(!lbl||!ks||!btn)return;
+      if(!sg){lbl.textContent=i18n[lang].slSelectSongHint;btn.disabled=true;btn.classList.add('opacity-40');return;}
+      lbl.textContent=sg.title;ks.value=sg.key||'G';btn.disabled=false;btn.classList.remove('opacity-40');
+    }
+    function selectSlPickerSong(id){slSelectedSongId=id;renderSlPickerList();}
+    async function quickAddSongSl(id){
+      if(!canEdit)return;
+      const so=getSetlists().find(s=>s.id===editingSetlistId),sg=getSongs().find(x=>x.id===id);
+      if(!so||!sg)return;
+      so.items.push({songId:sg.id,title:sg.title,key:sg.key||'G'});
+      await saveSetlistObj(so);await syncSetDates(so,[sg.id]);
+    }
+
     function renderSetlistsModal(){
       const v=$('setlistView'),sets=getSetlists();
       if(editingSetlistId){
         const so=sets.find(s=>s.id===editingSetlistId);if(!so){editingSetlistId=null;return renderSetlistsModal();}
-        const songs=sortSongsList(getSongs(),libSortMode==='artist'?'artist':'title'),sMap=buildSongMap(),kos=[...MAJ_KEYS,...MIN_KEYS];
-        const dd=so.date||new Date().toISOString().slice(0,10),dt=dayType(dd),dh=dt==='sun'?i18n[lang].autoSyncSun:(dt==='thu'?i18n[lang].autoSyncThu:i18n[lang].autoSyncOther),dc=dt==='sun'?'bg-sky-100 text-sky-800 border-sky-200':(dt==='thu'?'bg-amber-100 text-amber-900 border-amber-200':'bg-slate-100 text-slate-600 border-slate-200');
+        const sMap=buildSongMap(),dd=so.date||new Date().toISOString().slice(0,10),dt=dayType(dd);
+        const dh=dt==='sun'?i18n[lang].autoSyncSun:(dt==='thu'?i18n[lang].autoSyncThu:i18n[lang].autoSyncOther);
+        const dc=dt==='sun'?'bg-sky-100 text-sky-800 border-sky-200':(dt==='thu'?'bg-amber-100 text-amber-900 border-amber-200':'bg-slate-100 text-slate-600 border-slate-200');
+        const sortOpts=[['title','sortTitle'],['artist','sortArtist'],['recent','sortRecent'],['least_sun','sortLeastSun'],['least_thu','sortLeastThu']].map(([val,k])=>`<option value="${val}" ${slSortMode===val?'selected':''}>${esc(i18n[lang][k])}</option>`).join('');
+
         v.innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-lg border border-amber-200"><button onclick="editingSetlistId=null;renderSetlistsModal()" class="text-xs font-bold text-amber-800 hover:underline">${i18n[lang].backLists}</button><span class="font-bold text-sm text-amber-950">${esc(so.name)}</span><div class="flex flex-wrap gap-1.5"><button onclick="printFullSetlist('${so.id}')" class="px-2 py-1 bg-rose-600 text-white rounded text-xs font-bold ${!so.items.length?'opacity-40':''}" ${!so.items.length?'disabled':''}>📄 PDF</button><button onclick="startSetlistAll('${so.id}')" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${!so.items.length?'opacity-40':''}" ${!so.items.length?'disabled':''}>📜 ${i18n[lang].viewAllBtn}</button><button onclick="startSetlist('${so.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold ${!so.items.length?'opacity-40':''}" ${!so.items.length?'disabled':''}>🎸 ${i18n[lang].openLive}</button></div></div>
-        ${canEdit?`<div class="flex flex-wrap gap-2 items-center bg-slate-50 p-2.5 rounded-lg border"><select id="slSongSelect" onchange="syncSlKey()" class="flex-1 min-w-[140px] border rounded px-2 py-1 text-xs bg-white">${!songs.length?`<option value="">-- ${i18n[lang].emptyLib} --</option>`:songs.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}${s.artist?` — ${esc(s.artist)}`:''} (${esc(s.key)})</option>`).join('')}</select><select id="slKeySelect" class="border rounded px-2 py-1 text-xs bg-white font-bold">${kos.map(k=>`<option value="${k}">${k}</option>`).join('')}</select><button onclick="addSongSl()" class="px-3 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${!songs.length?'opacity-40':''}" ${!songs.length?'disabled':''}>+ ${i18n[lang].addSongToSet}</button></div><div class="flex flex-wrap gap-1.5 items-center justify-between bg-sky-50/70 p-2 rounded-lg border border-sky-200 text-xs"><div class="flex items-center gap-1.5 flex-wrap"><input id="slDateInput" type="date" value="${esc(dd)}" onchange="updateSetlistDate('${so.id}',this.value)" class="border rounded px-2 py-1 bg-white text-xs" /><span class="px-2 py-0.5 rounded border text-[10.5px] font-semibold ${dc}">${dh}</span></div><div class="flex gap-1.5"><button onclick="markSetlistPlayedOn('${so.id}','sun')" class="px-2 py-1 bg-sky-600 text-white rounded font-semibold text-[11px]">${i18n[lang].markSunBtn}</button><button onclick="markSetlistPlayedOn('${so.id}','thu')" class="px-2 py-1 bg-amber-600 text-white rounded font-semibold text-[11px]">${i18n[lang].markThuBtn}</button></div></div>`:''}
+        ${canEdit?`<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <input id="slSongSearch" type="text" value="${esc(slSearchQuery)}" oninput="slSearchQuery=this.value;renderSlPickerList();" class="flex-1 min-w-[130px] border rounded-lg px-2.5 py-1 text-xs bg-white outline-none focus:ring-2 focus:ring-indigo-500" placeholder="${esc(i18n[lang].searchLibPh)}" />
+            <select id="slSortSelect" onchange="onSlSortChange()" class="border rounded-lg px-2 py-1 text-xs font-semibold bg-white text-slate-700 outline-none">${sortOpts}</select>
+            <button id="slArtistToggleAllBtn" type="button" onclick="toggleAllSlArtistGroups()" class="hidden px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-[11px] font-semibold border border-indigo-200"></button>
+          </div>
+          <div id="slPickerList" class="max-h-48 overflow-y-auto space-y-1.5 pr-0.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200 text-xs">
+            <div class="min-w-0 flex-1 flex items-center gap-1.5"><span class="text-slate-500 font-semibold shrink-0">${esc(i18n[lang].slSelectedKey)}</span><span id="slSelectedTitle" class="font-bold text-indigo-900 truncate"></span></div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select id="slKeySelect" class="border rounded-lg px-2 py-1 text-xs bg-white font-bold">${KEY_OPTIONS_HTML}</select>
+              <button id="slAddSelectedBtn" type="button" onclick="addSongSl()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold">+ ${esc(i18n[lang].addSongToSet)}</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 items-center justify-between bg-sky-50/70 p-2 rounded-lg border border-sky-200 text-xs"><div class="flex items-center gap-1.5 flex-wrap"><input id="slDateInput" type="date" value="${esc(dd)}" onchange="updateSetlistDate('${so.id}',this.value)" class="border rounded px-2 py-1 bg-white text-xs" /><span class="px-2 py-0.5 rounded border text-[10.5px] font-semibold ${dc}">${dh}</span></div><div class="flex gap-1.5"><button onclick="markSetlistPlayedOn('${so.id}','sun')" class="px-2 py-1 bg-sky-600 text-white rounded font-semibold text-[11px]">${i18n[lang].markSunBtn}</button><button onclick="markSetlistPlayedOn('${so.id}','thu')" class="px-2 py-1 bg-amber-600 text-white rounded font-semibold text-[11px]">${i18n[lang].markThuBtn}</button></div></div>`:''}
         <div class="space-y-1.5">${so.items.map((it,i)=>{const sg=findSongInMap(sMap,it.songId,it.title),rh=sg?refHtml(normRefs(sg),true):'';return`<div class="flex items-center justify-between p-2 rounded border bg-white text-sm gap-2"><div class="flex items-center gap-2 min-w-0 flex-wrap"><span class="text-xs font-bold text-slate-400 w-5">${i+1}.</span><span class="font-bold truncate">${esc(it.title)}</span><span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">${esc(it.key)}</span>${rh}</div><div class="flex gap-1 shrink-0">${canEdit?`<button onclick="moveSl(${i},-1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↑</button><button onclick="moveSl(${i},1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↓</button><button onclick="remSl(${i})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-xs">&times;</button>`:`<button onclick="startSetlistAt('${so.id}',${i})" class="px-2 py-0.5 bg-indigo-600 text-white rounded text-xs font-medium">${i18n[lang].load}</button>`}</div></div>`;}).join('')}</div>`;
-        if(canEdit)syncSlKey();return;
+        if(canEdit)renderSlPickerList();
+        return;
       }
       if(!sets.length)return v.innerHTML=`<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySetlists}</p>`;
-      v.innerHTML=sets.map(s=>`<div class="flex flex-wrap items-center justify-between p-3 rounded-lg border hover:bg-slate-50 gap-2"><div><p class="font-bold text-sm">${esc(s.name)}</p><p class="text-xs text-slate-500">${s.items.length} ${i18n[lang].songsWord}${s.date?` • ${fmtDate(s.date)}`:''}</p></div><div class="flex flex-wrap gap-1.5"><button onclick="printFullSetlist('${s.id}')" class="px-2 py-1 bg-rose-600 text-white rounded text-xs font-bold ${!s.items.length?'opacity-40':''}" ${!s.items.length?'disabled':''}>📄 PDF</button><button onclick="startSetlistAll('${s.id}')" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${!s.items.length?'opacity-40':''}" ${!s.items.length?'disabled':''}>📜 ${i18n[lang].viewAllBtn}</button><button onclick="startSetlist('${s.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold">🎸 ${i18n[lang].openLive}</button><button onclick="editingSetlistId='${s.id}';renderSetlistsModal()" class="px-2.5 py-1 bg-slate-700 text-white rounded text-xs font-medium">${canEdit?i18n[lang].load:i18n[lang].viewSetlist}</button>${canEdit?`<button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>`:''}</div></div>`).join('');
+      v.innerHTML=sets.map(s=>`<div class="flex flex-wrap items-center justify-between p-3 rounded-lg border hover:bg-slate-50 gap-2"><div><p class="font-bold text-sm">${esc(s.name)}</p><p class="text-xs text-slate-500">${s.items.length} ${i18n[lang].songsWord}${s.date?` • ${fmtDate(s.date)}`:''}</p></div><div class="flex flex-wrap gap-1.5"><button onclick="printFullSetlist('${s.id}')" class="px-2 py-1 bg-rose-600 text-white rounded text-xs font-bold ${!s.items.length?'opacity-40':''}" ${!s.items.length?'disabled':''}>📄 PDF</button><button onclick="startSetlistAll('${s.id}')" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${!s.items.length?'opacity-40':''}" ${!s.items.length?'disabled':''}>📜 ${i18n[lang].viewAllBtn}</button><button onclick="startSetlist('${s.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold">🎸 ${i18n[lang].openLive}</button><button onclick="editingSetlistId='${s.id}';slSearchQuery='';renderSetlistsModal()" class="px-2.5 py-1 bg-slate-700 text-white rounded text-xs font-medium">${canEdit?i18n[lang].load:i18n[lang].viewSetlist}</button>${canEdit?`<button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>`:''}</div></div>`).join('');
     }
-    const syncSlKey=()=>{const s=$('slSongSelect'),k=$('slKeySelect');if(!s||!k||!s.value)return;const sg=getSongs().find(x=>x.id===s.value);if(sg)k.value=sg.key;};
-    const addSongSl=async()=>{if(!canEdit)return;const so=getSetlists().find(s=>s.id===editingSetlistId),sg=getSongs().find(s=>s.id===$('slSongSelect').value);if(!so||!sg)return;so.items.push({songId:sg.id,title:sg.title,key:$('slKeySelect').value});await saveSetlistObj(so);await syncSetDates(so,[sg.id]);};
+    const addSongSl=async()=>{if(!canEdit||!slSelectedSongId)return;const so=getSetlists().find(s=>s.id===editingSetlistId),sg=getSongs().find(x=>x.id===slSelectedSongId);if(!so||!sg)return;so.items.push({songId:sg.id,title:sg.title,key:$('slKeySelect').value||sg.key||'G'});await saveSetlistObj(so);await syncSetDates(so,[sg.id]);};
     const moveSl=async(i,d)=>{if(!canEdit)return;const so=getSetlists().find(s=>s.id===editingSetlistId);if(!so||i+d<0||i+d>=so.items.length)return;const[it]=so.items.splice(i,1);so.items.splice(i+d,0,it);await saveSetlistObj(so);};
     const remSl=async i=>{if(!canEdit)return;const so=getSetlists().find(s=>s.id===editingSetlistId);if(!so)return;const[rm]=so.items.splice(i,1);await saveSetlistObj(so);if(rm?.songId)await syncSetDates(so,[rm.songId],so.date||null);};
 
@@ -1984,6 +2082,7 @@
       $('sectionButtons').innerHTML=i18n[lang].sections.map(s=>`<button type="button" onclick="insertAtCursor('\\n# ${s}\\n')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-mono border"># ${s}</button>`).join('');
       updateDiagControlsUI();renderBuilderControls();renderDynamicsPanel();renderEditorRefLinks();
       if(!$('libraryModal').classList.contains('hidden'))renderLibraryList();
+      if(!$('setlistModal').classList.contains('hidden')){syncNewSetlistNameFromDate(false);renderSetlistsModal();}
       if(!$('tutorialModal').classList.contains('hidden'))renderTutorialModal();
       if(!$('installModal').classList.contains('hidden')){updateInstallLinkUI();renderInstallDeviceUI();}
       if(!$('sheetsModal').classList.contains('hidden')&&shHeaders.length)renderSheetsMapper();
