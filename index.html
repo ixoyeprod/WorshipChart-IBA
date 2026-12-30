@@ -23,8 +23,8 @@
       html, body, main, #preview-section { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: white !important; color: #0f172a !important; }
       #preview-container { display: block !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; background: white !important; color: #0f172a !important; }
       #preview-container * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .chart-page { display: block !important; }
-      .chart-page:not(:last-child) { break-after: page; page-break-after: always; }
+      .chart-page, .setlist-song-page { display: block !important; }
+      .chart-page:not(:last-child), .setlist-song-page:not(:last-child) { break-after: page; page-break-after: always; }
       .page-break-divider { display: none !important; }
       .two-cols-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
       .chord-float, .chord-inline { color: #1e40af !important; }
@@ -40,8 +40,9 @@
     .two-cols-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.25rem; row-gap: 0.75rem; align-items: start; }
     @media (max-width: 768px) { .two-cols-grid { grid-template-columns: minmax(0, 1fr); } }
     .chord-anchor { position: relative; display: inline; }
-    .chord-float { position: absolute; bottom: 1.02em; left: 0; font-weight: 700; white-space: nowrap; line-height: 1.08; pointer-events: none; letter-spacing: -0.02em; }
-    .chord-inline { font-weight: 700; }
+    .chord-float { position: absolute; bottom: 1.02em; left: 0; font-weight: 700; white-space: nowrap; line-height: 1.08; letter-spacing: -0.02em; cursor: pointer; }
+    .chord-inline { font-weight: 700; cursor: pointer; }
+    .chord-float:hover, .chord-inline:hover { text-decoration: underline; opacity: 0.8; }
     .chords-only-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.65em; row-gap: 0.2em; padding: 0.1em 0; }
     .repeat-block { position: relative; border-left: 2px solid #94a3b8; padding-left: 0.65rem; }
     .repeat-block .repeat-block { margin-top: 0.2em; margin-bottom: 0.15em; }
@@ -79,13 +80,13 @@
   <main class="max-w-7xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
     <!-- PANEL IZQUIERDO: EDITOR -->
-    <section id="editor-section" class="no-print hidden lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col gap-3.5 h-fit">
+    <section id="editor-section" class="no-print hidden lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col gap-3 h-fit">
       <div class="flex items-center justify-between border-b pb-2">
         <h2 class="font-bold text-slate-700" data-i18n="editorTitle">Editor de Canción</h2>
         <button onclick="newSong()" class="text-xs text-indigo-600 hover:underline font-medium" data-i18n="newSong">+ Nueva canción</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 text-sm">
+      <div class="grid grid-cols-2 gap-2.5 text-sm">
         <div class="col-span-2">
           <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="songTitle">Título de la canción</label>
           <input id="inTitle" type="text" oninput="render()" class="w-full border rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 outline-none" />
@@ -104,6 +105,19 @@
           </div>
           <div><label class="block text-xs font-semibold text-slate-500 mb-1">BPM</label><input id="inBpm" type="number" oninput="render()" class="w-full border rounded-lg px-2 py-1.5 text-xs" placeholder="72" /></div>
           <div><label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="timeSig">Compás</label><input id="inTime" type="text" oninput="render()" class="w-full border rounded-lg px-2 py-1.5 text-xs" placeholder="4/4" /></div>
+        </div>
+        <!-- LINK DE REFERENCIA Y HISTORIAL DOMINGO / JUEVES -->
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="refLinkLabel">Link de referencia (YouTube / Spotify)</label>
+          <input id="inRefUrl" type="url" oninput="render()" class="w-full border rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="https://youtube.com/... o https://open.spotify.com/..." />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="lastSunLbl">Último Domingo</label>
+          <div class="flex gap-1"><input id="inLastSun" type="date" class="flex-1 min-w-0 border rounded-lg px-2 py-1 text-xs bg-white" /><button type="button" onclick="stampEditorDate('inLastSun')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold border border-indigo-200" data-i18n="todayBtn">Hoy</button></div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1" data-i18n="lastThuLbl">Último Jueves</label>
+          <div class="flex gap-1"><input id="inLastThu" type="date" class="flex-1 min-w-0 border rounded-lg px-2 py-1 text-xs bg-white" /><button type="button" onclick="stampEditorDate('inLastThu')" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded text-[11px] font-bold border border-indigo-200" data-i18n="todayBtn">Hoy</button></div>
         </div>
       </div>
 
@@ -201,12 +215,15 @@
     <!-- PANEL DERECHO: VISUALIZACIÓN -->
     <section id="preview-section" class="lg:col-span-12 max-w-5xl mx-auto w-full flex flex-col gap-3">
       <div id="setlistBar" class="no-print hidden bg-amber-900 text-white rounded-xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <button onclick="prevSetlistSong()" class="px-3 py-1 rounded bg-amber-800 hover:bg-amber-700 text-xs font-bold">← <span data-i18n="prev">Anterior</span></button>
           <span id="setlistPosLabel" class="text-xs font-bold px-2"></span>
           <button onclick="nextSetlistSong()" class="px-3 py-1 rounded bg-amber-800 hover:bg-amber-700 text-xs font-bold"><span data-i18n="next">Siguiente</span> →</button>
         </div>
-        <button onclick="exitSetlistMode()" class="px-2.5 py-1 rounded bg-amber-950/70 hover:bg-amber-950 text-xs">✕ <span data-i18n="exitSetlist">Salir</span></button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="printFullSetlist(activeLiveSetlist.id)" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-500 text-xs font-bold">📄 <span data-i18n="pdfFullSetlist">PDF Todo</span></button>
+          <button onclick="exitSetlistMode()" class="px-2.5 py-1 rounded bg-amber-950/70 hover:bg-amber-950 text-xs">✕ <span data-i18n="exitSetlist">Salir</span></button>
+        </div>
       </div>
 
       <div class="no-print bg-white rounded-xl shadow-sm border border-slate-200 p-3 space-y-3">
@@ -217,6 +234,7 @@
               <button onclick="setNotationMode('std')" id="modeStd" class="px-3 py-1.5 bg-indigo-600 text-white"><span data-i18n="modeStd">Acordes (C, G/B)</span></button>
               <button onclick="setNotationMode('rom')" id="modeRom" class="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50 border-l"><span data-i18n="modeRom">Romanos (I, V/VII)</span></button>
               <button onclick="setNotationMode('nns')" id="modeNns" class="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50 border-l"><span data-i18n="modeNns">Nashville (1, 5/7)</span></button>
+              <button onclick="setNotationMode('lyr')" id="modeLyr" class="px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50 border-l"><span data-i18n="modeLyr">Solo Letra</span></button>
             </div>
           </div>
           <div id="minorRefWrap" class="hidden flex items-center gap-1.5 text-xs">
@@ -265,6 +283,7 @@
       </div>
 
       <div class="no-print flex flex-wrap items-center gap-2 justify-end">
+        <button onclick="openProjectorModal()" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold shadow-sm">📽️ <span data-i18n="projectorBtn">Proyector / Letras</span></button>
         <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm">📄 <span data-i18n="exportPdf">Exportar PDF / Imprimir</span></button>
         <button onclick="exportChordPro()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm">🎵 ChordPro (.cho)</button>
         <button onclick="exportTxt()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold shadow-sm">📝 <span data-i18n="exportTxt">Texto (.txt)</span></button>
@@ -272,17 +291,24 @@
       </div>
 
       <div id="preview-container" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 transition-colors">
-        <div class="border-b pb-3 mb-4 flex flex-wrap justify-between items-end gap-4">
-          <div><h2 id="outTitle" class="text-2xl font-extrabold tracking-tight"></h2><p id="outArtist" class="text-sm opacity-70 mt-0.5"></p></div>
-          <div class="flex flex-wrap gap-2 text-xs font-semibold">
-            <span id="outKeyBadge" class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800"></span>
-            <span id="outNotationBadge" class="hidden px-2.5 py-1 rounded bg-purple-100 text-purple-800"></span>
-            <span id="outCapoBadge" class="hidden px-2.5 py-1 rounded bg-amber-100 text-amber-800"></span>
-            <span id="outBpmBadge" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700"></span>
-            <span id="outTimeBadge" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700"></span>
+        <div id="single-song-sheet">
+          <div class="border-b pb-3 mb-4 flex flex-wrap justify-between items-end gap-4">
+            <div>
+              <h2 id="outTitle" class="text-2xl font-extrabold tracking-tight"></h2>
+              <p id="outArtist" class="text-sm opacity-70 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold items-center">
+              <a id="outRefBtn" href="#" target="_blank" rel="noopener noreferrer" class="no-print hidden px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">🎧 <span data-i18n="listenRef">Escuchar versión</span></a>
+              <span id="outKeyBadge" class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800"></span>
+              <span id="outNotationBadge" class="hidden px-2.5 py-1 rounded bg-purple-100 text-purple-800"></span>
+              <span id="outCapoBadge" class="hidden px-2.5 py-1 rounded bg-amber-100 text-amber-800"></span>
+              <span id="outBpmBadge" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700"></span>
+              <span id="outTimeBadge" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700"></span>
+            </div>
           </div>
+          <div id="outBody"></div>
         </div>
-        <div id="outBody"></div>
+        <div id="setlist-print-sheet" class="hidden"></div>
       </div>
     </section>
   </main>
@@ -298,11 +324,13 @@
         <button onclick="toggleLibrary()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
       </div>
       <div class="flex flex-wrap gap-2 items-center">
-        <input id="searchLibInput" type="text" oninput="renderLibraryList()" class="flex-1 min-w-[150px] border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" data-i18n-placeholder="searchLibPh" placeholder="Buscar por título, autor o tono..." />
+        <input id="searchLibInput" type="text" oninput="renderLibraryList()" class="flex-1 min-w-[140px] border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" data-i18n-placeholder="searchLibPh" placeholder="Buscar por título, autor o tono..." />
         <select id="libSortSelect" onchange="onLibSortChange()" class="border rounded-lg px-2 py-1.5 text-xs font-semibold bg-white text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500">
           <option value="title" data-i18n="sortTitle">A-Z Canción</option>
           <option value="artist" data-i18n="sortArtist">A-Z Artista y Canción</option>
           <option value="recent" data-i18n="sortRecent">Más recientes</option>
+          <option value="least_sun" data-i18n="sortLeastSun">Menos tocadas (Dom)</option>
+          <option value="least_thu" data-i18n="sortLeastThu">Menos tocadas (Jue)</option>
         </select>
         <button onclick="exportBackupJson()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold border" data-i18n="exportBackup">⬇ Backup</button>
         <label id="importBackupLabel" class="hidden px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold border border-indigo-200 cursor-pointer">
@@ -320,6 +348,48 @@
       <div class="flex justify-between items-center border-b pb-3"><h3 class="font-bold text-lg" data-i18n="setlistsTitle">Listas de Servicio (Setlists)</h3><button onclick="toggleSetlists()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button></div>
       <div id="setlistCreateBar" class="hidden flex gap-2"><input id="newSetlistName" type="text" class="flex-1 border rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-amber-500" data-i18n-placeholder="setlistPh" placeholder="Ej. Domingo 18 Mayo - Mañana" /><button onclick="createSetlist()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-bold" data-i18n="createSetlist">+ Crear</button></div>
       <div id="setlistView" class="overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GUÍA VISUAL DE ACORDES (GUITARRA + PIANO) -->
+  <div id="chordGuideModal" class="no-print hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this)closeChordGuide()">
+    <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <div>
+          <h3 id="cgTitle" class="font-extrabold text-xl text-indigo-800">G</h3>
+          <p id="cgNotes" class="text-xs text-slate-500 font-medium"></p>
+        </div>
+        <button onclick="closeChordGuide()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <div class="flex flex-col items-center bg-slate-50 rounded-lg p-3 border">
+          <span class="text-[11px] font-bold uppercase text-slate-500 mb-1" data-i18n="guitarLabel">🎸 Guitarra</span>
+          <div id="cgGuitarSvg"></div>
+        </div>
+        <div class="flex flex-col items-center bg-slate-50 rounded-lg p-3 border">
+          <span class="text-[11px] font-bold uppercase text-slate-500 mb-2" data-i18n="pianoLabel">🎹 Piano</span>
+          <div id="cgPianoSvg" class="w-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTOR / SOLO LETRAS -->
+  <div id="lyricsModal" class="no-print hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this)closeProjectorModal()">
+    <div class="bg-white rounded-xl max-w-lg w-full p-5 shadow-xl max-h-[85vh] flex flex-col gap-3">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-lg" data-i18n="projectorTitle">📽️ Letras para Proyector</h3>
+        <button onclick="closeProjectorModal()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-700">
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="projSecChk" type="checkbox" checked onchange="renderProjectorText()" /> <span data-i18n="projIncSec">Incluir títulos (Verso, Coro)</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="projCleanRepChk" type="checkbox" checked onchange="renderProjectorText()" /> <span data-i18n="projHideRep">Ocultar marcas (x2)</span></label>
+      </div>
+      <textarea id="projTextArea" rows="13" readonly class="w-full border rounded-lg p-3 text-sm bg-slate-50 font-sans leading-relaxed outline-none"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="downloadProjectorTxt()" class="px-3 py-1.5 rounded-lg border text-xs font-semibold hover:bg-slate-50">⬇ <span data-i18n="exportTxt">Texto (.txt)</span></button>
+        <button onclick="copyProjectorText()" class="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">📋 <span data-i18n="copyProjBtn">Copiar Letras</span></button>
+      </div>
     </div>
   </div>
 
@@ -394,6 +464,9 @@
         toastNoPermission: "Tu correo no está en ALLOWED_EDITORS.", toastAuthErr: "Correo o contraseña incorrectos.",
         editorTitle: "Editor de Canción", newSong: "+ Nueva canción",
         songTitle: "Título de la canción", artist: "Autor / Ministerio", key: "Tono", timeSig: "Compás",
+        refLinkLabel: "Link de referencia (YouTube / Spotify)", listenRef: "Escuchar versión",
+        lastSunLbl: "Último Domingo", lastThuLbl: "Último Jueves", todayBtn: "Hoy", sunShort: "Dom", thuShort: "Jue",
+        markSunBtn: "✅ Tocada Domingo", markThuBtn: "✅ Tocada Jueves", toastMarkedDay: "Historial actualizado para toda la lista",
         chordBuilder: "Constructor de Acordes", chordQuality: "Tipo / Extensión", bassNote: "Bajo / Inversión (/)",
         insertChord: "Insertar acorde:", noBass: "Sin bajo extra",
         diatonicQuick: "Acordes rápidos del tono (1 clic):", sectionsQuick: "Secciones:", insertPageBreak: "Salto de página",
@@ -403,17 +476,18 @@
         dynamicsTitle: "Dinámicas e Indicaciones (Banda):", customDynPh: "Otra indicación (ej. Solo Guitarra)...", addDyn: "Añadir",
         repeatQuick: "Repetir (sección, línea o rango, incluso anidado):", repeatOff: "1x (Quitar)", applyRepeat: "Aplicar",
         editorTip: 'Tip: Usa "@tono: Ab" para modular, "---" para salto de página, "||: ... :|| (x3)" para repetir y "> Suave" o "((■ Corte))" para dinámicas.',
-        viewFormat: "Mostrar como:", modeStd: "Acordes (C, G/B)", modeRom: "Romanos (I, V/VII)", modeNns: "Nashville (1, 5/7)",
+        viewFormat: "Mostrar como:", modeStd: "Acordes (C, G/B)", modeRom: "Romanos (I, V/VII)", modeNns: "Nashville (1, 5/7)", modeLyr: "Solo Letra",
         minorBase: "Modo menor:", minorRel: "Relativo Mayor (vi / 6m)", minorTon: "Tónica Menor (i / 1m)",
         transpose: "Transportar:", reset: "Original", chordSize: "Acordes:", twoCols: "2 Cols", stageMode: "Escenario",
         lineSpacingTitle: "Espacio entre renglones", lineSpacingReset: "Restablecer espaciado óptimo (100%)",
-        exportPdf: "Exportar PDF / Imprimir", exportTxt: "Texto (.txt)", copyWa: "Copiar WhatsApp",
+        projectorBtn: "Proyector / Letras", projectorTitle: "📽️ Letras para Proyector", projIncSec: "Incluir títulos (Verso, Coro)", projHideRep: "Ocultar marcas (x2)", copyProjBtn: "Copiar Letras", toastProjCopied: "¡Letras copiadas para proyector!",
+        exportPdf: "Exportar PDF / Imprimir", exportTxt: "Texto (.txt)", copyWa: "Copiar WhatsApp", pdfFullSetlist: "PDF Todo",
         savedSongs: "Canciones Guardadas", searchLibPh: "Buscar por título, autor o tono...",
-        sortTitle: "A-Z Canción", sortArtist: "A-Z Artista y Canción", sortRecent: "Más recientes", noArtistGroup: "Sin artista",
+        sortTitle: "A-Z Canción", sortArtist: "A-Z Artista y Canción", sortRecent: "Más recientes", sortLeastSun: "Menos tocadas (Dom)", sortLeastThu: "Menos tocadas (Jue)", noArtistGroup: "Sin artista",
         exportBackup: "Backup", importBackup: "Importar",
-        storageLocalIdb: "Almacenamiento local (IndexedDB) en este dispositivo",
-        storageCloud: "Sincronizado en la nube de tu iglesia",
-        keyLabel: "Tono", capoLabel: "Capo traste", romBadge: "Números Romanos", nnsBadge: "Sistema Nashville",
+        storageLocalIdb: "Almacenamiento local (IndexedDB)", storageCloud: "Sincronizado en la nube",
+        keyLabel: "Tono", capoLabel: "Capo traste", romBadge: "Números Romanos", nnsBadge: "Sistema Nashville", lyrBadge: "Solo Letra",
+        guitarLabel: "🎸 Guitarra", pianoLabel: "🎹 Piano", notesWord: "Notas", bassWord: "Bajo",
         setlistsTitle: "Listas de Servicio (Setlists)", setlistPh: "Ej. Domingo 18 Mayo - Mañana", createSetlist: "+ Crear",
         addSongToSet: "Agregar canción", openLive: "Modo Servicio", backLists: "← Volver a listas", viewSetlist: "Ver",
         prev: "Anterior", next: "Siguiente", exitSetlist: "Salir",
@@ -439,6 +513,9 @@
         toastNoPermission: "Your email is not in ALLOWED_EDITORS.", toastAuthErr: "Invalid email or password.",
         editorTitle: "Song Editor", newSong: "+ New song",
         songTitle: "Song Title", artist: "Artist / Ministry", key: "Key", timeSig: "Time",
+        refLinkLabel: "Reference link (YouTube / Spotify)", listenRef: "Listen to reference",
+        lastSunLbl: "Last Sunday", lastThuLbl: "Last Thursday", todayBtn: "Today", sunShort: "Sun", thuShort: "Thu",
+        markSunBtn: "✅ Played Sunday", markThuBtn: "✅ Played Thursday", toastMarkedDay: "History updated for all songs in setlist",
         chordBuilder: "Chord Builder", chordQuality: "Quality / Extension", bassNote: "Bass / Slash (/)",
         insertChord: "Insert chord:", noBass: "No slash bass",
         diatonicQuick: "Quick diatonic chords (1-click):", sectionsQuick: "Sections:", insertPageBreak: "Page break",
@@ -448,17 +525,18 @@
         dynamicsTitle: "Dynamics & Band Cues:", customDynPh: "Custom cue (e.g. Electric Guitar Solo)...", addDyn: "Add",
         repeatQuick: "Repeat (section, line, or range, even nested):", repeatOff: "1x (Remove)", applyRepeat: "Apply",
         editorTip: 'Tip: Use "@key: Ab" to modulate, "---" for a page break, "||: ... :|| (x3)" for repeats, and "> Soft" or "((■ Break))" for cues.',
-        viewFormat: "Display as:", modeStd: "Chords (C, G/B)", modeRom: "Roman (I, V/VII)", modeNns: "Nashville (1, 5/7)",
+        viewFormat: "Display as:", modeStd: "Chords (C, G/B)", modeRom: "Roman (I, V/VII)", modeNns: "Nashville (1, 5/7)", modeLyr: "Lyrics Only",
         minorBase: "Minor key:", minorRel: "Relative Major (vi / 6m)", minorTon: "Tonic Minor (i / 1m)",
         transpose: "Transpose:", reset: "Original", chordSize: "Chords:", twoCols: "2 Cols", stageMode: "Stage",
         lineSpacingTitle: "Line spacing", lineSpacingReset: "Reset optimal spacing (100%)",
-        exportPdf: "Export PDF / Print", exportTxt: "Text (.txt)", copyWa: "Copy WhatsApp",
+        projectorBtn: "Projector / Lyrics", projectorTitle: "📽️ Lyrics for Projector", projIncSec: "Include section labels", projHideRep: "Hide repeat tags (x2)", copyProjBtn: "Copy Lyrics", toastProjCopied: "Lyrics copied for projector!",
+        exportPdf: "Export PDF / Print", exportTxt: "Text (.txt)", copyWa: "Copy WhatsApp", pdfFullSetlist: "PDF All",
         savedSongs: "Saved Songs", searchLibPh: "Search by title, artist or key...",
-        sortTitle: "A-Z Song", sortArtist: "A-Z Artist & Song", sortRecent: "Most recent", noArtistGroup: "No artist",
+        sortTitle: "A-Z Song", sortArtist: "A-Z Artist & Song", sortRecent: "Most recent", sortLeastSun: "Least played (Sun)", sortLeastThu: "Least played (Thu)", noArtistGroup: "No artist",
         exportBackup: "Backup", importBackup: "Import",
-        storageLocalIdb: "Local storage (IndexedDB) on this device",
-        storageCloud: "Synced to your church cloud",
-        keyLabel: "Key", capoLabel: "Capo fret", romBadge: "Roman Numerals", nnsBadge: "Nashville System",
+        storageLocalIdb: "Local storage (IndexedDB)", storageCloud: "Synced to your church cloud",
+        keyLabel: "Key", capoLabel: "Capo fret", romBadge: "Roman Numerals", nnsBadge: "Nashville System", lyrBadge: "Lyrics Only",
+        guitarLabel: "🎸 Guitar", pianoLabel: "🎹 Piano", notesWord: "Notes", bassWord: "Bass",
         setlistsTitle: "Service Setlists", setlistPh: "e.g. Sunday May 18 - Morning", createSetlist: "+ Create",
         addSongToSet: "Add song", openLive: "Live Mode", backLists: "← Back to setlists", viewSetlist: "View",
         prev: "Prev", next: "Next", exitSetlist: "Exit",
@@ -499,184 +577,235 @@
 
     const DEFAULT_SONG = {
       id: "ejemplo_cuan_grande", title: "Cuán Grande es Dios (Ejemplo)", artist: "Ejemplo de Alabanza",
-      key: "G", bpm: "72", time: "4/4", capo: "0", ls: 1.0,
+      key: "G", bpm: "72", time: "4/4", capo: "0", ls: 1.0, refUrl: "", lastSunday: "", lastThursday: "",
       body: `# Intro\n> Suave (p) · Piano + Pads\n||:\n[G]  [D/F#]  [Em7]  [Cmaj9]\n:|| (x2)\n\n# Verso 1\n> Bajo + Batería · Groove suave\nEl es[G]plendor de un [G/B]Rey, ves[Em7]tido en majes[Em7/D]tad\nLa [Cadd9]tierra alegre es[Am7]tá, la [Dsus4]tierra alegre es[D]tá ((■ Corte))\n\n---\n\n# Coro (x2)\n> Toda la Banda · Fuerte (f)\nCuán [G]grande es [D/F#]Dios, cántale cuán [Em7]grande es [G/B]Dios\n||:\nY [Cadd9]todos lo ve[Am7]rán\nCuán [D7sus4]grande es [G]Dios\n:|| (x3)\n\n@tono: Ab\n# Coro Final (Sube ½ tono)\nCuán [Ab]grande es [Eb/G]Dios, cántale cuán [Fm7]grande es [Ab/C]Dios\nY [Dbadd9]todos lo ve[Bbm7]rán, cuán [Eb7sus4]grande es [Ab]Dios`
     };
 
-    function isEmailAllowedEditor(email) {
-      if (!email) return false;
-      const cleanList = ALLOWED_EDITORS.map(e => e.trim().toLowerCase()).filter(Boolean);
-      return cleanList.length === 0 || cleanList.includes(email.trim().toLowerCase());
-    }
-
+    // ================= PERMISOS DE EDITOR / MODO LECTURA =================
+    function isEmailAllowedEditor(email) { if (!email) return false; const cl = ALLOWED_EDITORS.map(e => e.trim().toLowerCase()).filter(Boolean); return cl.length === 0 || cl.includes(email.trim().toLowerCase()); }
     function applyEditPermissionUI() {
-      const editorSec = document.getElementById('editor-section'), previewSec = document.getElementById('preview-section');
-      const btnSave = document.getElementById('btnSave'), btnSaveCopy = document.getElementById('btnSaveCopy');
-      const importLabel = document.getElementById('importBackupLabel'), setlistCreate = document.getElementById('setlistCreateBar'), lockBtn = document.getElementById('btnToggleEditor');
+      const ed = document.getElementById('editor-section'), pr = document.getElementById('preview-section'), bS = document.getElementById('btnSave'), bC = document.getElementById('btnSaveCopy'), il = document.getElementById('importBackupLabel'), sc = document.getElementById('setlistCreateBar'), lb = document.getElementById('btnToggleEditor');
       if (canEdit) {
-        editorSec.classList.remove('hidden'); previewSec.className = 'lg:col-span-7 flex flex-col gap-3';
-        btnSave.classList.remove('hidden'); btnSaveCopy.classList.remove('hidden'); importLabel.classList.remove('hidden'); setlistCreate.classList.remove('hidden');
-        lockBtn.innerHTML = `🔓 <span id="editorLockLabel">${i18n[lang].lockEditor}</span>`;
-        lockBtn.className = 'px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold border border-emerald-500';
+        ed.classList.remove('hidden'); pr.className = 'lg:col-span-7 flex flex-col gap-3'; bS.classList.remove('hidden'); bC.classList.remove('hidden'); il.classList.remove('hidden'); sc.classList.remove('hidden');
+        lb.innerHTML = `🔓 <span id="editorLockLabel">${i18n[lang].lockEditor}</span>`; lb.className = 'px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold border border-emerald-500';
       } else {
-        editorSec.classList.add('hidden'); previewSec.className = 'lg:col-span-12 max-w-5xl mx-auto w-full flex flex-col gap-3';
-        btnSave.classList.add('hidden'); btnSaveCopy.classList.add('hidden'); importLabel.classList.add('hidden'); setlistCreate.classList.add('hidden');
-        lockBtn.innerHTML = `🔒 <span id="editorLockLabel">${i18n[lang].unlockEditor}</span>`;
-        lockBtn.className = 'px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600';
+        ed.classList.add('hidden'); pr.className = 'lg:col-span-12 max-w-5xl mx-auto w-full flex flex-col gap-3'; bS.classList.add('hidden'); bC.classList.add('hidden'); il.classList.add('hidden'); sc.classList.add('hidden');
+        lb.innerHTML = `🔒 <span id="editorLockLabel">${i18n[lang].unlockEditor}</span>`; lb.className = 'px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600';
       }
       if (!document.getElementById('libraryModal').classList.contains('hidden')) renderLibraryList();
       if (!document.getElementById('setlistModal').classList.contains('hidden')) renderSetlistsModal();
       render();
     }
-
-    function toggleAuthModal() {
-      const m = document.getElementById('authModal'); m.classList.toggle('hidden');
-      if (!m.classList.contains('hidden')) { document.getElementById('inAuthPass').value = ''; setTimeout(() => document.getElementById('inAuthEmail').focus(), 50); }
-    }
+    function toggleAuthModal() { const m = document.getElementById('authModal'); m.classList.toggle('hidden'); if (!m.classList.contains('hidden')) { document.getElementById('inAuthPass').value = ''; setTimeout(() => document.getElementById('inAuthEmail').focus(), 50); } }
     function onEditorLockClick() { if (canEdit) lockEditorMode(); else toggleAuthModal(); }
-
     async function loginAsEditor() {
       if (!isFirebaseReady()) { showToast(i18n[lang].cloudNoConfig); return; }
-      const email = document.getElementById('inAuthEmail').value.trim(), pass = document.getElementById('inAuthPass').value;
-      if (!email || !pass) return;
-      let cred;
-      try { cred = await fbAuth.signInWithEmailAndPassword(email, pass); }
-      catch (e) { console.error('Auth error:', e); showToast(i18n[lang].toastAuthErr); return; }
-      if (!isEmailAllowedEditor(cred.user.email)) {
-        try { await fbAuth.signOut(); await fbAuth.signInAnonymously(); } catch (_) {}
-        canEdit = false; applyEditPermissionUI(); showToast(i18n[lang].toastNoPermission); return;
-      }
+      const email = document.getElementById('inAuthEmail').value.trim(), pass = document.getElementById('inAuthPass').value; if (!email || !pass) return;
+      let cred; try { cred = await fbAuth.signInWithEmailAndPassword(email, pass); } catch (e) { showToast(i18n[lang].toastAuthErr); return; }
+      if (!isEmailAllowedEditor(cred.user.email)) { try { await fbAuth.signOut(); await fbAuth.signInAnonymously(); } catch (_) {} canEdit = false; applyEditPermissionUI(); showToast(i18n[lang].toastNoPermission); return; }
       canEdit = true; applyEditPermissionUI(); toggleAuthModal(); showToast(i18n[lang].toastEditorUnlocked);
-      if (isCloudActive()) { try { await syncLocalToCloud(); } catch (e) { console.error('Sync error:', e); showToast(i18n[lang].toastCloudErr); } }
+      if (isCloudActive()) { try { await syncLocalToCloud(); } catch (e) { showToast(i18n[lang].toastCloudErr); } }
     }
+    async function lockEditorMode() { canEdit = false; applyEditPermissionUI(); if (fbAuth && fbAuth.currentUser && !fbAuth.currentUser.isAnonymous) { try { await fbAuth.signOut(); await fbAuth.signInAnonymously(); } catch (e) {} } showToast(i18n[lang].toastEditorLocked); }
 
-    async function lockEditorMode() {
-      canEdit = false; applyEditPermissionUI();
-      if (fbAuth && fbAuth.currentUser && !fbAuth.currentUser.isAnonymous) {
-        try { await fbAuth.signOut(); await fbAuth.signInAnonymously(); } catch (e) { console.error(e); }
-      }
-      showToast(i18n[lang].toastEditorLocked);
-    }
-
+    // ================= INDEXEDDB =================
     function openWorshipIDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) { rej(new Error('No IDB')); return; }
         const req = indexedDB.open('worshipchart_pro_db', 1);
-        req.onupgradeneeded = e => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', { keyPath: 'id' });
-          if (!db.objectStoreNames.contains('setlists')) db.createObjectStore('setlists', { keyPath: 'id' });
-        };
-        req.onsuccess = e => resolve(e.target.result);
-        req.onerror = e => reject(e.target.error);
+        req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', { keyPath: 'id' }); if (!db.objectStoreNames.contains('setlists')) db.createObjectStore('setlists', { keyPath: 'id' }); };
+        req.onsuccess = e => res(e.target.result); req.onerror = e => rej(e.target.error);
       });
     }
-    function idbGetAll(storeName) {
-      return new Promise((resolve, reject) => {
-        const tx = idb.transaction(storeName, 'readonly'), req = tx.objectStore(storeName).getAll();
-        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)));
-        req.onerror = () => reject(req.error);
-      });
-    }
-    function idbPut(storeName, item) {
-      return new Promise((resolve, reject) => {
-        const tx = idb.transaction(storeName, 'readwrite'); tx.objectStore(storeName).put(item);
-        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
-      });
-    }
-    function idbDelete(storeName, id) {
-      return new Promise((resolve, reject) => {
-        const tx = idb.transaction(storeName, 'readwrite'); tx.objectStore(storeName).delete(id);
-        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
-      });
-    }
-
+    function idbGetAll(st) { return new Promise((res, rej) => { const req = idb.transaction(st, 'readonly').objectStore(st).getAll(); req.onsuccess = () => res((req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))); req.onerror = () => rej(req.error); }); }
+    function idbPut(st, it) { return new Promise((res, rej) => { const tx = idb.transaction(st, 'readwrite'); tx.objectStore(st).put(it); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+    function idbDelete(st, id) { return new Promise((res, rej) => { const tx = idb.transaction(st, 'readwrite'); tx.objectStore(st).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
     async function initLocalDB() {
       try {
         idb = await openWorshipIDB();
-        const legacySongs = JSON.parse(localStorage.getItem('worshipchart_pro_lib') || '[]');
-        const legacySets = JSON.parse(localStorage.getItem('worshipchart_pro_sets') || '[]');
-        if (legacySongs.length > 0) {
-          for (const s of legacySongs) { if (!s.id) s.id = generateUniqueId('song', s.title); if (!s.updatedAt) s.updatedAt = Date.now(); await idbPut('songs', s); }
-          localStorage.removeItem('worshipchart_pro_lib');
-        }
-        if (legacySets.length > 0) {
-          for (const st of legacySets) { if (!st.id) st.id = generateUniqueId('set', st.name); if (!st.updatedAt) st.updatedAt = Date.now(); await idbPut('setlists', st); }
-          localStorage.removeItem('worshipchart_pro_sets');
-        }
+        const ls = JSON.parse(localStorage.getItem('worshipchart_pro_lib') || '[]'), lst = JSON.parse(localStorage.getItem('worshipchart_pro_sets') || '[]');
+        if (ls.length > 0) { for (const s of ls) { if (!s.id) s.id = generateUniqueId('song', s.title); if (!s.updatedAt) s.updatedAt = Date.now(); await idbPut('songs', s); } localStorage.removeItem('worshipchart_pro_lib'); }
+        if (lst.length > 0) { for (const st of lst) { if (!st.id) st.id = generateUniqueId('set', st.name); if (!st.updatedAt) st.updatedAt = Date.now(); await idbPut('setlists', st); } localStorage.removeItem('worshipchart_pro_sets'); }
         localSongs = await idbGetAll('songs'); localSetlists = await idbGetAll('setlists');
-      } catch (e) {
-        console.warn('IndexedDB no disponible:', e);
-        localSongs = JSON.parse(localStorage.getItem('worshipchart_pro_lib') || '[]');
-        localSetlists = JSON.parse(localStorage.getItem('worshipchart_pro_sets') || '[]');
-      }
+      } catch (e) { localSongs = JSON.parse(localStorage.getItem('worshipchart_pro_lib') || '[]'); localSetlists = JSON.parse(localStorage.getItem('worshipchart_pro_sets') || '[]'); }
       updateCounts();
       if (!document.getElementById('libraryModal').classList.contains('hidden')) renderLibraryList();
       if (!document.getElementById('setlistModal').classList.contains('hidden')) renderSetlistsModal();
     }
+    function generateUniqueId(p, l) { const slug = (l || p).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || p; return `${slug}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`; }
 
-    function generateUniqueId(prefix, label) {
-      const slug = (label || prefix).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || prefix;
-      return `${slug}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-    }
-
-    function noteToIndex(note) { let i = SHARPS.indexOf(note); return i !== -1 ? i : FLATS.indexOf(note); }
+    // ================= TEORÍA MUSICAL =================
+    function noteToIndex(n) { let i = SHARPS.indexOf(n); return i !== -1 ? i : FLATS.indexOf(n); }
     function getScaleArrayForKey(k) { return FLAT_KEYS.includes(k) ? FLATS : (SHARP_KEYS.includes(k) ? SHARPS : NEUTRAL_MAP); }
     function indexToNote(idx, k) { return getScaleArrayForKey(k)[((idx % 12) + 12) % 12]; }
-    function getKeyInfo(keyStr) { const m = keyStr.endsWith('m'), r = m ? keyStr.slice(0, -1) : keyStr; return { root: r, isMinor: m, rootIdx: noteToIndex(r) }; }
+    function getKeyInfo(ks) { const m = ks.endsWith('m'), r = m ? ks.slice(0, -1) : ks; return { root: r, isMinor: m, rootIdx: noteToIndex(r) }; }
     function normalizeKeyName(raw) { const m = raw.trim().match(/^([a-gA-G])([#b]?)(m?)$/); return m ? m[1].toUpperCase() + m[2] + m[3].toLowerCase() : raw.trim(); }
-
-    function buildKeyInfoForKey(origKeyStr) {
-      const orig = getKeyInfo(origKeyStr), capo = parseInt(document.getElementById('inCapo').value || '0', 10), netSteps = transposeSteps - capo;
-      const displayIdx = ((orig.rootIdx + transposeSteps) % 12 + 12) % 12, targetKeyName = transposeSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[displayIdx] + (orig.isMinor ? 'm' : ''));
-      const effectiveIdx = ((orig.rootIdx + netSteps) % 12 + 12) % 12, effectiveKeyName = netSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[effectiveIdx] + (orig.isMinor ? 'm' : ''));
-      const minorMode = document.getElementById('minorMode').value, degreeRefIdx = (orig.isMinor && minorMode === 'rel') ? (effectiveIdx + 3) % 12 : effectiveIdx;
+    function buildKeyInfoForKey(origKeyStr, customSteps = transposeSteps, customCapo = null) {
+      const orig = getKeyInfo(origKeyStr), capo = customCapo !== null ? customCapo : parseInt(document.getElementById('inCapo').value || '0', 10), netSteps = customSteps - capo;
+      const dIdx = ((orig.rootIdx + customSteps) % 12 + 12) % 12, targetKeyName = customSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[dIdx] + (orig.isMinor ? 'm' : ''));
+      const eIdx = ((orig.rootIdx + netSteps) % 12 + 12) % 12, effectiveKeyName = netSteps === 0 ? origKeyStr : (NICE_KEY_NAMES[eIdx] + (orig.isMinor ? 'm' : ''));
+      const mm = document.getElementById('minorMode').value, degreeRefIdx = (orig.isMinor && mm === 'rel') ? (eIdx + 3) % 12 : eIdx;
       return { origStr: origKeyStr, rootIdx: orig.rootIdx, isMinor: orig.isMinor, targetKeyName, effectiveKeyName, degreeRefIdx, degreeRefName: NICE_KEY_NAMES[degreeRefIdx], netSteps, capo };
     }
     function getTargetKeyInfo() { return buildKeyInfoForKey(document.getElementById('inKey').value); }
-    function computeSemitoneDelta(fromOrigStr, toOrigStr) {
-      const a = getKeyInfo(fromOrigStr).rootIdx, b = getKeyInfo(toOrigStr).rootIdx;
-      let d = ((b - a) % 12 + 12) % 12; if (d > 6) d -= 12; return d;
-    }
+    function computeSemitoneDelta(f, t) { let d = ((getKeyInfo(t).rootIdx - getKeyInfo(f).rootIdx) % 12 + 12) % 12; if (d > 6) d -= 12; return d; }
 
     function parseChordToken(token) {
       const sm = token.match(/^([A-G][#b]?)([^/]*)(\/([A-G][#b]?))?$/);
       if (sm) return { kind: 'std', rootIdx: noteToIndex(sm[1]), quality: sm[2] || '', bassIdx: sm[4] ? noteToIndex(sm[4]) : null };
       const rm = token.match(/^([b#]?)(III|II|IV|VI|VII|I|V|iii|ii|iv|vi|vii|i|v)([^/]*)(\/([b#]?)(III|II|IV|VI|VII|I|V|iii|ii|iv|vi|vii|i|v|[1-7]))?$/);
       if (rm) {
-        const [, acc, deg, rq, , bAcc, bDeg] = rm;
-        let bs = ROMAN_TO_SEMITONE[deg.toUpperCase()]; if (acc === 'b') bs = (bs + 11) % 12; if (acc === '#') bs = (bs + 1) % 12;
-        let q = rq || '', il = deg === deg.toLowerCase();
-        if (q.startsWith('ø')) q = 'm7b5' + q.slice(1).replace(/^7/, ''); else if (q.startsWith('°')) q = 'dim' + q.slice(1); else if (il && !q.startsWith('m') && !q.startsWith('dim')) q = 'm' + q;
-        let bassSemi = null;
-        if (bDeg) { bassSemi = ROMAN_TO_SEMITONE[bDeg.toUpperCase()]; if (bAcc === 'b') bassSemi = (bassSemi + 11) % 12; if (bAcc === '#') bassSemi = (bassSemi + 1) % 12; }
+        const [, acc, deg, rq, , bAcc, bDeg] = rm; let bs = ROMAN_TO_SEMITONE[deg.toUpperCase()]; if (acc === 'b') bs = (bs + 11) % 12; if (acc === '#') bs = (bs + 1) % 12;
+        let q = rq || '', il = deg === deg.toLowerCase(); if (q.startsWith('ø')) q = 'm7b5' + q.slice(1).replace(/^7/, ''); else if (q.startsWith('°')) q = 'dim' + q.slice(1); else if (il && !q.startsWith('m') && !q.startsWith('dim')) q = 'm' + q;
+        let bassSemi = null; if (bDeg) { bassSemi = ROMAN_TO_SEMITONE[bDeg.toUpperCase()]; if (bAcc === 'b') bassSemi = (bassSemi + 11) % 12; if (bAcc === '#') bassSemi = (bassSemi + 1) % 12; }
         return { kind: 'rom', relRootSemi: bs, quality: q, relBassSemi: bassSemi };
       }
       return { kind: 'unknown', raw: token };
     }
 
     function formatChord(token, keyInfo, mode) {
-      const p = parseChordToken(token);
-      if (p.kind === 'unknown') return { main: token, sup: '', slash: '' };
+      const p = parseChordToken(token); if (p.kind === 'unknown') return { main: token, sup: '', slash: '', stdStr: token };
       let rS, bS, aR, aB, q = p.quality;
-      if (p.kind === 'std') {
-        aR = ((p.rootIdx + keyInfo.netSteps) % 12 + 12) % 12; aB = p.bassIdx !== null ? ((p.bassIdx + keyInfo.netSteps) % 12 + 12) % 12 : null;
-        rS = ((aR - keyInfo.degreeRefIdx) % 12 + 12) % 12; bS = aB !== null ? ((aB - keyInfo.degreeRefIdx) % 12 + 12) % 12 : null;
-      } else { rS = p.relRootSemi; bS = p.relBassSemi; aR = (keyInfo.degreeRefIdx + rS) % 12; aB = bS !== null ? (keyInfo.degreeRefIdx + bS) % 12 : null; }
-      if (mode === 'std') return { main: indexToNote(aR, keyInfo.effectiveKeyName), sup: q, slash: aB !== null ? '/' + indexToNote(aB, keyInfo.effectiveKeyName) : '' };
+      if (p.kind === 'std') { aR = ((p.rootIdx + keyInfo.netSteps) % 12 + 12) % 12; aB = p.bassIdx !== null ? ((p.bassIdx + keyInfo.netSteps) % 12 + 12) % 12 : null; rS = ((aR - keyInfo.degreeRefIdx) % 12 + 12) % 12; bS = aB !== null ? ((aB - keyInfo.degreeRefIdx) % 12 + 12) % 12 : null; }
+      else { rS = p.relRootSemi; bS = p.relBassSemi; aR = (keyInfo.degreeRefIdx + rS) % 12; aB = bS !== null ? (keyInfo.degreeRefIdx + bS) % 12 : null; }
+      const stdStr = indexToNote(aR, keyInfo.effectiveKeyName) + q + (aB !== null ? '/' + indexToNote(aB, keyInfo.effectiveKeyName) : '');
+      if (mode === 'std') return { main: indexToNote(aR, keyInfo.effectiveKeyName), sup: q, slash: aB !== null ? '/' + indexToNote(aB, keyInfo.effectiveKeyName) : '', stdStr };
       if (mode === 'rom') {
         let d = ROMAN_DEGREES[rS], e = q;
         if (e.startsWith('m7b5')) { d = d.toLowerCase(); e = 'ø7' + e.slice(4); } else if (e.startsWith('dim') || e.startsWith('°')) { d = d.toLowerCase(); e = e.replace(/^dim/, '°'); } else if (e.startsWith('m') && !e.startsWith('maj')) { d = d.toLowerCase(); e = e.slice(1); }
-        return { main: d, sup: e, slash: bS !== null ? '/' + ROMAN_DEGREES[bS] : '' };
+        return { main: d, sup: e, slash: bS !== null ? '/' + ROMAN_DEGREES[bS] : '', stdStr };
       }
       if (mode === 'nns') {
         const d = NNS_DEGREES[rS]; let e = q === '5' ? '(no3)' : q, m = d;
         if (e.startsWith('m') && !e.startsWith('maj')) { m += 'm'; e = e.slice(1); } else if (e.startsWith('dim')) { m += '°'; e = e.slice(3); }
-        return { main: m, sup: e, slash: bS !== null ? '/' + NNS_DEGREES[bS] : '' };
+        return { main: m, sup: e, slash: bS !== null ? '/' + NNS_DEGREES[bS] : '', stdStr };
       }
+      return { main: '', sup: '', slash: '', stdStr };
     }
     function chordObjToString(o) { return `${o.main}${o.sup}${o.slash}`; }
 
+    // ================= GUÍA VISUAL DE ACORDES (GUITARRA + PIANO) =================
+    const GUITAR_SHAPES = {
+      'C':[-1,3,2,0,1,0], 'C/E':[0,3,2,0,1,0], 'C/G':[3,3,2,0,1,0], 'Cmaj7':[-1,3,2,0,0,0], 'Cadd9':[-1,3,2,0,3,0], 'Cmaj9':[-1,3,2,4,3,0], 'Csus4':[-1,3,3,0,1,1], 'C7':[-1,3,2,3,1,0],
+      'D':[-1,-1,0,2,3,2], 'D/F#':[2,0,0,2,3,2], 'D/A':[-1,0,0,2,3,2], 'Dsus4':[-1,-1,0,2,3,3], 'Dsus2':[-1,-1,0,2,3,0], 'D7':[-1,-1,0,2,1,2], 'D7sus4':[-1,-1,0,2,1,3], 'Dmaj7':[-1,-1,0,2,2,2], 'Dadd9':[-1,-1,0,2,3,0],
+      'Dm':[-1,-1,0,2,3,1], 'Dm7':[-1,-1,0,2,1,1], 'Dm9':[-1,-1,0,2,1,0],
+      'E':[0,2,2,1,0,0], 'E/G#':[4,2,2,1,0,0], 'E7':[0,2,0,1,0,0], 'Esus4':[0,2,2,2,0,0], 'Em':[0,2,2,0,0,0], 'Em7':[0,2,2,0,3,0], 'Em7/D':[-1,-1,0,0,3,0], 'Em9':[0,2,0,0,0,2],
+      'F':[1,3,3,2,1,1], 'F/A':[-1,0,3,2,1,1], 'F/C':[-1,3,3,2,1,1], 'Fmaj7':[-1,-1,3,2,1,0], 'Fadd9':[-1,-1,3,2,1,3], 'Fm':[1,3,3,1,1,1], 'Fm7':[1,3,1,1,1,1],
+      'G':[3,2,0,0,0,3], 'G/B':[-1,2,0,0,0,3], 'G/D':[-1,-1,0,0,0,3], 'Gsus4':[3,2,0,0,1,3], 'G7':[3,2,0,0,0,1], 'G6':[3,2,0,0,0,0], 'Gm':[3,5,5,3,3,3], 'Gm7':[3,5,3,3,3,3],
+      'A':[-1,0,2,2,2,0], 'A/C#':[-1,4,2,2,2,0], 'Asus2':[-1,0,2,2,0,0], 'Asus4':[-1,0,2,2,3,0], 'A7':[-1,0,2,0,2,0], 'A7sus4':[-1,0,2,0,3,0], 'Amaj7':[-1,0,2,1,2,0],
+      'Am':[-1,0,2,2,1,0], 'Am7':[-1,0,2,0,1,0], 'Am7/G':[3,0,2,0,1,0], 'Am9':[-1,0,2,4,1,0],
+      'B':[-1,2,4,4,4,2], 'B/D#':[-1,6,4,4,4,-1], 'B7':[-1,2,1,2,0,2], 'Bm':[-1,2,4,4,3,2], 'Bm7':[-1,2,4,2,3,2], 'Bm7b5':[-1,2,3,2,3,-1],
+      'Bb':[-1,1,3,3,3,1], 'Bb/D':[-1,5,3,3,3,-1], 'Bbmaj7':[-1,1,3,2,3,1], 'Bbm':[-1,1,3,3,2,1], 'Eb':[-1,6,5,3,4,3], 'Eb/G':[3,-1,1,3,4,3], 'Ab':[4,6,6,5,4,4], 'Ab/C':[-1,3,1,1,1,4], 'Db':[-1,4,6,6,6,4], 'Dbadd9':[-1,4,6,6,4,4]
+    };
+
+    const QUAL_INTERVALS = {
+      '':[0,4,7], 'm':[0,3,7], '5':[0,7], 'sus2':[0,2,7], 'sus4':[0,5,7], 'dim':[0,3,6], '°':[0,3,6], 'aug':[0,4,8], '+':[0,4,8],
+      '7':[0,4,7,10], 'maj7':[0,4,7,11], 'm7':[0,3,7,10], 'm(maj7)':[0,3,7,11], '6':[0,4,7,9], 'm6':[0,3,7,9], '7sus4':[0,5,7,10], 'dim7':[0,3,6,9], '°7':[0,3,6,9], 'm7b5':[0,3,6,10], 'ø7':[0,3,6,10],
+      'add9':[0,4,7,2], 'madd9':[0,3,7,2], '9':[0,4,7,10,2], 'maj9':[0,4,7,11,2], 'm9':[0,3,7,10,2], '6/9':[0,4,7,9,2], '9sus4':[0,5,7,10,2],
+      '11':[0,4,7,10,2,5], 'm11':[0,3,7,10,2,5], '13':[0,4,7,10,2,9], 'maj13':[0,4,7,11,2,9], 'm13':[0,3,7,10,2,9],
+      '7b5':[0,4,6,10], '7#5':[0,4,8,10], '7b9':[0,4,7,10,1], '7#9':[0,4,7,10,3], '7#11':[0,4,7,10,6], '7b13':[0,4,7,10,8], '7alt':[0,4,8,10,3], 'maj7#11':[0,4,7,11,6], '13b9':[0,4,7,10,1,9]
+    };
+
+    function getChordIntervals(q) {
+      if (QUAL_INTERVALS[q]) return QUAL_INTERVALS[q];
+      return q.startsWith('m') && !q.startsWith('maj') ? [0, 3, 7] : [0, 4, 7];
+    }
+
+    function computeGuitarShape(rootIdx, quality, bassIdx, canonicalStr) {
+      if (GUITAR_SHAPES[canonicalStr]) return GUITAR_SHAPES[canonicalStr];
+      const tuning = [4, 9, 2, 7, 11, 4], ivs = getChordIntervals(quality);
+      const chordPCs = ivs.map(v => (rootIdx + v) % 12), targetBass = bassIdx !== null ? bassIdx : rootIdx;
+      let bestShape = null, bestScore = -1e9;
+      for (let startFret = 1; startFret <= 9; startFret++) {
+        for (let bStr = 0; bStr <= 2; bStr++) {
+          let bf = -1;
+          for (let f = 0; f <= startFret + 3; f++) {
+            if (f > 0 && f < startFret) continue;
+            if ((tuning[bStr] + f) % 12 === targetBass) { bf = f; break; }
+          }
+          if (bf === -1) continue;
+          const shape = [-1,-1,-1,-1,-1,-1]; shape[bStr] = bf;
+          const used = new Set([targetBass]);
+          for (let s = bStr + 1; s < 6; s++) {
+            let bestF = -1, bestS = -999;
+            for (let f = 0; f <= startFret + 3; f++) {
+              if (f > 0 && f < startFret) continue;
+              const pc = (tuning[s] + f) % 12; if (!chordPCs.includes(pc)) continue;
+              let sc = (!used.has(pc) ? 10 : 0) + (f === 0 ? 3 : -Math.abs(f - startFret));
+              if (sc > bestS) { bestS = sc; bestF = f; }
+            }
+            if (bestF !== -1) { shape[s] = bestF; used.add((tuning[s] + bestF) % 12); }
+          }
+          const played = shape.filter(x => x >= 0).length;
+          const totalScore = used.size * 15 + played * 3 - startFret * 0.5;
+          if (played >= 4 && totalScore > bestScore) { bestScore = totalScore; bestShape = shape; }
+        }
+      }
+      return bestShape || [-1, -1, -1, -1, -1, -1];
+    }
+
+    function buildGuitarSvg(frets) {
+      const pos = frets.filter(f => f > 0), maxF = pos.length ? Math.max(...pos) : 0, minF = pos.length ? Math.min(...pos) : 1;
+      const baseFret = maxF > 4 ? minF : 1;
+      const W = 150, H = 156, sx = 24, sy = 24, cw = 20, ch = 23;
+      let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+      if (baseFret === 1) svg += `<line x1="${sx}" y1="${sy}" x2="${sx + 5*cw}" y2="${sy}" stroke="#1e293b" stroke-width="4"/>`;
+      else svg += `<text x="6" y="${sy + 15}" font-size="11" font-weight="bold" fill="#475569">${baseFret}fr</text>`;
+      for (let r = 0; r <= 4; r++) svg += `<line x1="${sx}" y1="${sy + r*ch}" x2="${sx + 5*cw}" y2="${sy + r*ch}" stroke="#94a3b8" stroke-width="1"/>`;
+      for (let s = 0; s < 6; s++) {
+        const x = sx + s * cw;
+        svg += `<line x1="${x}" y1="${sy}" x2="${x}" y2="${sy + 4*ch}" stroke="#475569" stroke-width="1.2"/>`;
+        const f = frets[s];
+        if (f === -1) svg += `<text x="${x}" y="${sy - 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">×</text>`;
+        else if (f === 0) svg += `<circle cx="${x}" cy="${sy - 10}" r="4" fill="none" stroke="#16a34a" stroke-width="1.8"/>`;
+        else {
+          const rel = f - baseFret + 1;
+          if (rel >= 1 && rel <= 4) {
+            const cy = sy + (rel - 0.5) * ch;
+            svg += `<circle cx="${x}" cy="${cy}" r="6.5" fill="${s === frets.findIndex(v => v >= 0) ? '#d97706' : '#4338ca'}"/>`;
+          }
+        }
+      }
+      return svg + `</svg>`;
+    }
+
+    function buildPianoSvg(rootIdx, quality, bassIdx) {
+      const ivs = getChordIntervals(quality), bassPC = bassIdx !== null ? bassIdx : rootIdx;
+      const activeMidis = new Set([bassPC]);
+      ivs.forEach(iv => {
+        const pc = (rootIdx + iv) % 12;
+        let m = pc < bassPC ? pc + 12 : pc;
+        if (bassIdx !== null && m === bassPC) m += 12;
+        activeMidis.add(m);
+      });
+      const whiteIdx = [0,2,4,5,7,9,11,12,14,16,17,19,21,23], blackPos = [[1,0.7],[3,1.7],[6,3.7],[8,4.7],[10,5.7],[13,7.7],[15,8.7],[18,10.7],[20,11.7],[22,12.7]];
+      const kw = 14, W = 14 * kw, H = 84;
+      let svg = `<svg class="w-full max-w-[210px]" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+      whiteIdx.forEach((m, i) => {
+        const isBass = m === bassPC, isOn = activeMidis.has(m);
+        svg += `<rect x="${i*kw}" y="0" width="${kw-1}" height="${H}" rx="2" fill="${isBass ? '#f59e0b' : (isOn ? '#6366f1' : '#ffffff')}" stroke="#94a3b8" stroke-width="1"/>`;
+      });
+      blackPos.forEach(([m, xSlot]) => {
+        const isBass = m === bassPC, isOn = activeMidis.has(m);
+        svg += `<rect x="${xSlot*kw}" y="0" width="${kw*0.65}" height="${H*0.62}" rx="1.5" fill="${isBass ? '#d97706' : (isOn ? '#4338ca' : '#1e293b')}" stroke="#0f172a" stroke-width="0.8"/>`;
+      });
+      return svg + `</svg>`;
+    }
+
+    function openChordGuide(stdChordStr, displayLabel) {
+      const p = parseChordToken(stdChordStr); if (p.kind !== 'std') return;
+      const canonical = SHARPS[p.rootIdx] + p.quality + (p.bassIdx !== null ? '/' + SHARPS[p.bassIdx] : '');
+      const notes = getChordIntervals(p.quality).map(iv => indexToNote(p.rootIdx + iv, stdChordStr));
+      const bassTxt = p.bassIdx !== null ? ` • ${i18n[lang].bassWord}: ${indexToNote(p.bassIdx, stdChordStr)}` : '';
+      document.getElementById('cgTitle').textContent = displayLabel && displayLabel !== stdChordStr ? `${displayLabel} (${stdChordStr})` : stdChordStr;
+      document.getElementById('cgNotes').textContent = `${i18n[lang].notesWord}: ${notes.join(' · ')}${bassTxt}`;
+      document.getElementById('cgGuitarSvg').innerHTML = buildGuitarSvg(computeGuitarShape(p.rootIdx, p.quality, p.bassIdx, canonical));
+      document.getElementById('cgPianoSvg').innerHTML = buildPianoSvg(p.rootIdx, p.quality, p.bassIdx);
+      document.getElementById('chordGuideModal').classList.remove('hidden');
+    }
+    function closeChordGuide() { document.getElementById('chordGuideModal').classList.add('hidden'); }
+
+    // ================= PARSER Y RENDER =================
     const PAGE_BREAK_REGEX = /^(?:-{3,}|={3,}|\{(?:new_page|np|pagebreak)\}|#pagebreak|\[pagebreak\])$/i;
     const KEY_CHANGE_REGEX = /^(?:@(?:key|tono)\s*:\s*|(?:\{)?(?:key|tono)\s*:\s*|\[\s*(?:key|tono)\s*:\s*)([A-G][#b]?m?)\s*(?:\}|\])?$/i;
     const SECTION_REPEAT_REGEX = /^(.*?)\s*(?:\(\s*[x×]\s*(\d+)\s*\)|\(\s*(\d+)\s*[x×]\s*\)|[x×]\s*(\d+)|(\d+)\s*[x×])\s*$/i;
@@ -709,7 +838,7 @@
       const regex = /\[([^\]]+)\]/g; let segments = [], lastIndex = 0, match;
       while ((match = regex.exec(workingLine)) !== null) {
         if (match.index > lastIndex) { const tb = workingLine.slice(lastIndex, match.index); if (segments.length === 0) segments.push({ chord: null, text: tb }); else segments[segments.length - 1].text += tb; }
-        segments.push({ chord: formatChord(match[1], keyInfo, notationMode), text: '' }); lastIndex = regex.lastIndex;
+        segments.push({ chord: formatChord(match[1], keyInfo, notationMode === 'lyr' ? 'std' : notationMode), text: '' }); lastIndex = regex.lastIndex;
       }
       if (lastIndex < workingLine.length) { const rem = workingLine.slice(lastIndex); if (segments.length === 0) segments.push({ chord: null, text: rem }); else segments[segments.length - 1].text += rem; }
       return { type: 'lyric', segments, repeat: lineRepeat, chordsOnly: isLineChordsOnly(segments) };
@@ -723,8 +852,7 @@
 
     function createKeyChangeElement(newKeyInfo, delta) {
       const div = document.createElement('div'); div.className = 'song-line key-change-line flex items-center gap-2 flex-wrap';
-      div.style.marginTop = (0.28 * lineSpacing).toFixed(2) + 'em';
-      div.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em';
+      div.style.marginTop = (0.28 * lineSpacing).toFixed(2) + 'em'; div.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em';
       const deltaStr = delta === 0 ? '' : ` (${delta > 0 ? '+' : ''}${delta} ${i18n[lang].semitonesWord})`;
       const refHint = notationMode === 'rom' ? ` · I = ${newKeyInfo.degreeRefName}` : (notationMode === 'nns' ? ` · 1 = ${newKeyInfo.degreeRefName}` : '');
       const capoHint = newKeyInfo.capo > 0 ? ` · Capo: ${newKeyInfo.effectiveKeyName}` : '';
@@ -748,21 +876,18 @@
 
     function resolveChordCollisions() {
       const minGap = Math.max(6, Math.round(fontSize * Math.max(0.36, chordScale * 0.44)));
-      document.querySelectorAll('#outBody .lyric-line').forEach(lineEl => {
+      document.querySelectorAll('#preview-container .lyric-line').forEach(lineEl => {
         lineEl.querySelectorAll('.auto-chord-wrap').forEach(br => br.remove());
         const anchors = Array.from(lineEl.querySelectorAll('.chord-anchor')), markers = Array.from(lineEl.querySelectorAll('.inline-repeat-marker, .repeat-tag, .dynamic-inline'));
         anchors.forEach(a => { a.style.marginLeft = ''; }); markers.forEach(m => { m.style.marginLeft = ''; });
-
         for (let i = 1; i < anchors.length; i++) {
           const pf = anchors[i - 1].querySelector('.chord-float'), cf = anchors[i].querySelector('.chord-float'); if (!pf || !cf) continue;
           const pr = pf.getBoundingClientRect(), cr = cf.getBoundingClientRect();
           if (Math.abs(cr.top - pr.top) < 10 && cr.left < pr.right + minGap) {
             anchors[i].style.marginLeft = Math.ceil(pr.right + minGap - cr.left) + 'px';
             if (Math.abs(cf.getBoundingClientRect().top - pr.top) >= 10) {
-              // Evitar que al quitar margen el acorde regrese al renglón de arriba encimándose: bajarlo limpio al siguiente renglón
               anchors[i].style.marginLeft = '';
-              const br = document.createElement('br');
-              br.className = 'auto-chord-wrap';
+              const br = document.createElement('br'); br.className = 'auto-chord-wrap';
               anchors[i].parentNode.insertBefore(br, anchors[i]);
             }
           }
@@ -786,26 +911,26 @@
     function renderChordHtml(el, obj) {
       if (notationMode !== 'std' && obj.sup) el.innerHTML = `${escapeHtml(obj.main)}<sup class="font-semibold text-[0.75em] ml-[1px]">${escapeHtml(obj.sup)}</sup>${escapeHtml(obj.slash)}`;
       else el.textContent = chordObjToString(obj);
+      const disp = chordObjToString(obj);
+      el.onclick = (e) => { e.stopPropagation(); openChordGuide(obj.stdStr || disp, disp); };
     }
 
     function createLineElement(parsed) {
       if (parsed.type === 'empty') return null;
       if (parsed.type === 'section') {
         const div = document.createElement('div'); div.className = 'song-line section-header flex items-center gap-2 flex-wrap';
-        div.style.paddingBottom = (0.14 * lineSpacing).toFixed(2) + 'em';
-        div.style.marginBottom = (0.06 * lineSpacing).toFixed(2) + 'em';
+        div.style.paddingBottom = (0.14 * lineSpacing).toFixed(2) + 'em'; div.style.marginBottom = (0.06 * lineSpacing).toFixed(2) + 'em';
         const sec = document.createElement('span'); sec.className = `section-badge inline-block px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider ${stageMode ? 'bg-slate-700 text-amber-300' : 'bg-slate-200 text-slate-700'}`; sec.textContent = parsed.text; div.appendChild(sec);
         if (parsed.repeat > 1) div.appendChild(createSubtleRepeatTag(parsed.repeat, false));
         return div;
       }
       if (parsed.type === 'dynamic') {
         const div = document.createElement('div'); div.className = `song-line dynamic-cue-line text-[0.82em] italic font-medium ${stageMode ? 'text-amber-300/80' : 'text-slate-500'}`;
-        div.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em';
-        div.textContent = `▸ ${parsed.text}`; return div;
+        div.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em'; div.textContent = `▸ ${parsed.text}`; return div;
       }
       if (parsed.chordsOnly) {
-        const row = document.createElement('div'); row.className = 'song-line chords-only-line';
-        row.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em';
+        if (notationMode === 'lyr') return null;
+        const row = document.createElement('div'); row.className = 'song-line chords-only-line'; row.style.marginBottom = (0.12 * lineSpacing).toFixed(2) + 'em';
         parsed.segments.forEach(seg => {
           if (seg.chord) { const cEl = document.createElement('span'); cEl.className = `chord-inline ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`; cEl.style.fontSize = Math.max(chordScale, 0.88) + 'em'; renderChordHtml(cEl, seg.chord); row.appendChild(cEl); }
           if (seg.text) appendFormattedText(row, seg.text, true);
@@ -814,10 +939,10 @@
         return row;
       }
 
-      const hasChords = parsed.segments.some(s => s.chord !== null), lineDiv = document.createElement('div');
-      lineDiv.className = 'song-line lyric-line whitespace-normal';
-      lineDiv.style.marginBottom = (0.08 * lineSpacing).toFixed(2) + 'em';
-      if (hasChords) {
+      const showChords = notationMode !== 'lyr' && parsed.segments.some(s => s.chord !== null);
+      const lineDiv = document.createElement('div');
+      lineDiv.className = 'song-line lyric-line whitespace-normal'; lineDiv.style.marginBottom = (0.08 * lineSpacing).toFixed(2) + 'em';
+      if (showChords) {
         lineDiv.style.lineHeight = Math.max(1.40, (1.22 + chordScale * 1.06) * lineSpacing).toFixed(2);
         lineDiv.style.paddingTop = (chordScale * 0.56 * Math.min(lineSpacing, 1.2)).toFixed(2) + 'em';
       } else {
@@ -825,11 +950,13 @@
       }
 
       parsed.segments.forEach(seg => {
-        if (!seg.chord) { appendFormattedText(lineDiv, seg.text, false); return; }
+        if (!seg.chord || notationMode === 'lyr') {
+          if (seg.text) appendFormattedText(lineDiv, seg.text, false);
+          return;
+        }
         const anchor = document.createElement('span'); anchor.className = 'chord-anchor';
         const cSpan = document.createElement('span'); cSpan.className = `chord-float ${stageMode ? 'text-amber-400' : 'text-indigo-700'}`;
-        cSpan.style.fontSize = chordScale + 'em';
-        cSpan.style.bottom = (0.94 + Math.min(lineSpacing, 1.25) * 0.08).toFixed(2) + 'em';
+        cSpan.style.fontSize = chordScale + 'em'; cSpan.style.bottom = (0.94 + Math.min(lineSpacing, 1.25) * 0.08).toFixed(2) + 'em';
         renderChordHtml(cSpan, seg.chord); anchor.appendChild(cSpan);
         if (seg.text) appendFormattedText(anchor, seg.text, false); else anchor.appendChild(document.createTextNode('\u00A0'));
         lineDiv.appendChild(anchor);
@@ -838,12 +965,7 @@
       return lineDiv;
     }
 
-    function openRepeatBlock() {
-      const b = document.createElement('div');
-      b.className = `repeat-block ${stageMode ? 'stage-repeat' : ''}`;
-      b.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em';
-      return b;
-    }
+    function openRepeatBlock() { const b = document.createElement('div'); b.className = `repeat-block ${stageMode ? 'stage-repeat' : ''}`; b.style.marginBottom = (0.18 * lineSpacing).toFixed(2) + 'em'; return b; }
     function closeRepeatBlock(blockEl, repeatCount) {
       if (blockEl.children.length <= 4) blockEl.classList.add('song-line');
       if (repeatCount <= 1) return;
@@ -880,40 +1002,20 @@
       return pageDiv;
     }
 
-    function render() {
-      const title = document.getElementById('inTitle').value, artist = document.getElementById('inArtist').value, bpm = document.getElementById('inBpm').value, time = document.getElementById('inTime').value, capo = parseInt(document.getElementById('inCapo').value || '0', 10), body = document.getElementById('inBody').value;
-      const baseKeyInfo = getTargetKeyInfo(); let activeKeyInfo = baseKeyInfo, prevOrigKeyStr = baseKeyInfo.origStr;
-
-      document.getElementById('minorRefWrap').classList.toggle('hidden', !baseKeyInfo.isMinor && !/@(?:key|tono)\s*:/i.test(body));
-      document.getElementById('currentKeyBadge').textContent = baseKeyInfo.targetKeyName;
-      document.getElementById('outTitle').textContent = title || 'Sin título';
-      document.getElementById('outArtist').textContent = artist;
-      document.getElementById('outKeyBadge').textContent = `${i18n[lang].keyLabel}: ${baseKeyInfo.targetKeyName}`;
-      const notBadge = document.getElementById('outNotationBadge');
-      if (notationMode === 'rom') { notBadge.textContent = i18n[lang].romBadge; notBadge.classList.remove('hidden'); }
-      else if (notationMode === 'nns') { notBadge.textContent = i18n[lang].nnsBadge; notBadge.classList.remove('hidden'); }
-      else notBadge.classList.add('hidden');
-      const capoBadge = document.getElementById('outCapoBadge');
-      if (capo > 0) { capoBadge.textContent = `${i18n[lang].capoLabel} ${capo} (${baseKeyInfo.effectiveKeyName})`; capoBadge.classList.remove('hidden'); } else capoBadge.classList.add('hidden');
-      document.getElementById('outBpmBadge').textContent = bpm ? `${bpm} BPM` : ''; document.getElementById('outBpmBadge').classList.toggle('hidden', !bpm);
-      document.getElementById('outTimeBadge').textContent = time || ''; document.getElementById('outTimeBadge').classList.toggle('hidden', !time);
-
+    function renderSongBodyInto(bodyText, baseKeyInfo, targetOutBodyEl) {
+      let activeKeyInfo = baseKeyInfo, prevOrigKeyStr = baseKeyInfo.origStr;
       const pages = [[]]; let blockStack = [], pendingGap = false;
       function currentTopItems() { return pages[pages.length - 1]; }
       function currentContainer() { return blockStack.length > 0 ? blockStack[blockStack.length - 1] : currentTopItems(); }
-      function applyPendingGap(c) {
-        if (!pendingGap) return;
-        const prev = Array.isArray(c) ? c[c.length - 1] : c.lastElementChild;
-        if (prev) prev.style.marginBottom = (0.58 * lineSpacing).toFixed(2) + 'em';
-        pendingGap = false;
-      }
+      function applyPendingGap(c) { if (!pendingGap) return; const prev = Array.isArray(c) ? c[c.length - 1] : c.lastElementChild; if (prev) prev.style.marginBottom = (0.58 * lineSpacing).toFixed(2) + 'em'; pendingGap = false; }
       function pushEl(c, el) { if (!el) return; applyPendingGap(c); if (Array.isArray(c)) c.push(el); else c.appendChild(el); }
 
-      body.split('\n').forEach(line => {
-        const trimmed = line.trim();
-        const newKeyStr = extractKeyChange(trimmed);
+      bodyText.split('\n').forEach(line => {
+        const trimmed = line.trim(), newKeyStr = extractKeyChange(trimmed);
         if (newKeyStr) {
-          const delta = computeSemitoneDelta(prevOrigKeyStr, newKeyStr); prevOrigKeyStr = newKeyStr; activeKeyInfo = buildKeyInfoForKey(newKeyStr);
+          if (notationMode === 'lyr') return;
+          const delta = computeSemitoneDelta(prevOrigKeyStr, newKeyStr); prevOrigKeyStr = newKeyStr;
+          activeKeyInfo = buildKeyInfoForKey(newKeyStr, baseKeyInfo.netSteps + baseKeyInfo.capo, baseKeyInfo.capo);
           pushEl(currentContainer(), createKeyChangeElement(activeKeyInfo, delta)); return;
         }
         if (isPageBreakLine(trimmed)) {
@@ -932,61 +1034,159 @@
       while (blockStack.length > 0) { const f = blockStack.pop(); closeRepeatBlock(f, 1); pushEl(currentContainer(), f); }
 
       const nonEmptyPages = pages.filter((p, idx) => p.length > 0 || (pages.length === 1 && idx === 0));
-      const outBody = document.getElementById('outBody'); outBody.innerHTML = ''; outBody.className = ''; outBody.style.fontSize = fontSize + 'px';
+      targetOutBodyEl.innerHTML = ''; targetOutBodyEl.className = ''; targetOutBodyEl.style.fontSize = fontSize + 'px';
       nonEmptyPages.forEach((pageItems, idx) => {
         if (idx > 0) {
           const div = document.createElement('div'); div.className = `page-break-divider no-print my-6 flex items-center gap-3 select-none`;
           div.innerHTML = `<div class="flex-1 border-t-2 border-dashed ${stageMode ? 'border-slate-700' : 'border-rose-300'}"></div><span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${stageMode ? 'bg-slate-800 text-rose-300 border border-slate-700' : 'bg-rose-50 text-rose-600 border border-rose-200'}">✂️ ${i18n[lang].pageBreakLabel} · ${i18n[lang].pageWord} ${idx + 1}</span><div class="flex-1 border-t-2 border-dashed ${stageMode ? 'border-slate-700' : 'border-rose-300'}"></div>`;
-          outBody.appendChild(div);
+          targetOutBodyEl.appendChild(div);
         }
-        outBody.appendChild(buildPageContainer(pageItems));
+        targetOutBodyEl.appendChild(buildPageContainer(pageItems));
       });
+    }
+
+    function render() {
+      const title = document.getElementById('inTitle').value, artist = document.getElementById('inArtist').value, bpm = document.getElementById('inBpm').value, time = document.getElementById('inTime').value, capo = parseInt(document.getElementById('inCapo').value || '0', 10), body = document.getElementById('inBody').value;
+      const refUrl = (document.getElementById('inRefUrl')?.value || '').trim();
+      const baseKeyInfo = getTargetKeyInfo();
+
+      document.getElementById('minorRefWrap').classList.toggle('hidden', !baseKeyInfo.isMinor && !/@(?:key|tono)\s*:/i.test(body));
+      document.getElementById('currentKeyBadge').textContent = baseKeyInfo.targetKeyName;
+      document.getElementById('outTitle').textContent = title || 'Sin título';
+      document.getElementById('outArtist').textContent = artist;
+      document.getElementById('outKeyBadge').textContent = `${i18n[lang].keyLabel}: ${baseKeyInfo.targetKeyName}`;
+      document.getElementById('outKeyBadge').classList.toggle('hidden', notationMode === 'lyr');
+
+      const refBtn = document.getElementById('outRefBtn');
+      if (refBtn) {
+        if (/^https?:\/\//i.test(refUrl)) { refBtn.href = refUrl; refBtn.classList.remove('hidden'); }
+        else refBtn.classList.add('hidden');
+      }
+
+      const notBadge = document.getElementById('outNotationBadge');
+      if (notationMode === 'rom') { notBadge.textContent = i18n[lang].romBadge; notBadge.classList.remove('hidden'); }
+      else if (notationMode === 'nns') { notBadge.textContent = i18n[lang].nnsBadge; notBadge.classList.remove('hidden'); }
+      else if (notationMode === 'lyr') { notBadge.textContent = i18n[lang].lyrBadge; notBadge.classList.remove('hidden'); }
+      else notBadge.classList.add('hidden');
+
+      const capoBadge = document.getElementById('outCapoBadge');
+      if (capo > 0 && notationMode !== 'lyr') { capoBadge.textContent = `${i18n[lang].capoLabel} ${capo} (${baseKeyInfo.effectiveKeyName})`; capoBadge.classList.remove('hidden'); } else capoBadge.classList.add('hidden');
+      document.getElementById('outBpmBadge').textContent = bpm ? `${bpm} BPM` : ''; document.getElementById('outBpmBadge').classList.toggle('hidden', !bpm);
+      document.getElementById('outTimeBadge').textContent = time || ''; document.getElementById('outTimeBadge').classList.toggle('hidden', !time);
+
+      renderSongBodyInto(body, baseKeyInfo, document.getElementById('outBody'));
       resolveChordCollisions(); requestAnimationFrame(resolveChordCollisions);
     }
+
+    // ================= EXPORTAR TODO EL SETLIST EN 1 PDF =================
+    function printFullSetlist(id) {
+      const setObj = getSetlists().find(s => s.id === id);
+      if (!setObj || setObj.items.length === 0) return;
+      document.getElementById('setlistModal').classList.add('hidden');
+
+      const single = document.getElementById('single-song-sheet');
+      const sheet = document.getElementById('setlist-print-sheet');
+      sheet.innerHTML = '';
+
+      // Índice compacto en la parte superior de la primera hoja
+      const idxBanner = document.createElement('div');
+      idxBanner.className = 'mb-4 pb-2 border-b border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs';
+      idxBanner.innerHTML = `<div><span class="font-extrabold uppercase tracking-wide text-indigo-900">${escapeHtml(setObj.name)}</span>${setObj.date ? ` <span class="text-slate-500">(${escapeHtml(setObj.date)})</span>` : ''}</div><div class="text-slate-600 font-medium">${setObj.items.map((it, i) => `${i + 1}. ${escapeHtml(it.title)} (${escapeHtml(it.key)})`).join('  •  ')}</div>`;
+      sheet.appendChild(idxBanner);
+
+      const songs = getSongs();
+      setObj.items.forEach(item => {
+        const song = songs.find(s => s.id === item.songId || s.title === item.title);
+        if (!song) return;
+        const origIdx = getKeyInfo(song.key || 'G').rootIdx, targetIdx = getKeyInfo(item.key || song.key || 'G').rootIdx;
+        let diff = ((targetIdx - origIdx) % 12 + 12) % 12; if (diff > 6) diff -= 12;
+        const sKeyInfo = buildKeyInfoForKey(song.key || 'G', diff, parseInt(song.capo || '0', 10));
+
+        const pageWrap = document.createElement('div');
+        pageWrap.className = 'setlist-song-page';
+        const header = document.createElement('div');
+        header.className = 'border-b pb-2 mb-3 flex flex-wrap justify-between items-end gap-3';
+        header.innerHTML = `<div><h2 class="text-xl font-extrabold tracking-tight">${escapeHtml(song.title)}</h2>${song.artist ? `<p class="text-xs opacity-70">${escapeHtml(song.artist)}</p>` : ''}</div><div class="flex flex-wrap gap-1.5 text-xs font-semibold"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">${i18n[lang].keyLabel}: ${escapeHtml(sKeyInfo.targetKeyName)}</span>${song.bpm ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(song.bpm)} BPM</span>` : ''}${song.time ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(song.time)}</span>` : ''}</div>`;
+        const bodyDiv = document.createElement('div');
+        renderSongBodyInto(song.body || '', sKeyInfo, bodyDiv);
+        pageWrap.appendChild(header); pageWrap.appendChild(bodyDiv);
+        sheet.appendChild(pageWrap);
+      });
+
+      single.classList.add('hidden');
+      sheet.classList.remove('hidden');
+      resolveChordCollisions();
+
+      const cleanup = () => {
+        sheet.classList.add('hidden');
+        sheet.innerHTML = '';
+        single.classList.remove('hidden');
+        resolveChordCollisions();
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+    }
+
+    // ================= MODO PROYECTOR / SOLO LETRAS =================
+    function openProjectorModal() { renderProjectorText(); document.getElementById('lyricsModal').classList.remove('hidden'); }
+    function closeProjectorModal() { document.getElementById('lyricsModal').classList.add('hidden'); }
+    function renderProjectorText() {
+      const incSec = document.getElementById('projSecChk').checked, hideRep = document.getElementById('projCleanRepChk').checked;
+      const out = [];
+      document.getElementById('inBody').value.split('\n').forEach(line => {
+        const tr = line.trim();
+        if (tr.startsWith('>') || isPageBreakLine(tr) || extractKeyChange(tr) || BLOCK_START_ONLY_REGEX.test(tr) || BLOCK_END_ONLY_REGEX.test(tr)) return;
+        if (tr.startsWith('#')) {
+          if (!incSec) return;
+          const info = extractSectionRepeat(tr.substring(1));
+          out.push(hideRep || info.repeat <= 1 ? `[${info.title.toUpperCase()}]` : `[${info.title.toUpperCase()} (x${info.repeat})]`);
+          return;
+        }
+        if (tr === '') { out.push(''); return; }
+        let clean = line
+          .replace(/\[[^\]]+\]/g, '')
+          .replace(/\(\([^)]+\)\)/g, '')
+          .replace(/\|\|:\s*/g, '')
+          .replace(/\s*:\|\|(?:\s*(?:\(\s*[x×]\s*\d+\s*\)|\(\s*\d+\s*[x×]\s*\)|[x×]\s*\d+|\d+\s*[x×]))?/gi, '');
+        if (hideRep) clean = clean.replace(LINE_REPEAT_REGEX, '');
+        clean = clean.replace(/[\t ]+/g, ' ').trim();
+        if (clean && !/^[|\-\/•·\s]+$/.test(clean)) out.push(clean);
+      });
+      document.getElementById('projTextArea').value = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+    function copyProjectorText() { navigator.clipboard.writeText(document.getElementById('projTextArea').value); showToast(i18n[lang].toastProjCopied); }
+    function downloadProjectorTxt() { downloadFile((document.getElementById('inTitle').value || 'letras').replace(/\s+/g, '_') + '_proyector.txt', document.getElementById('projTextArea').value, 'text/plain;charset=utf-8'); }
 
     window.addEventListener('resize', resolveChordCollisions);
     window.addEventListener('beforeprint', resolveChordCollisions);
     window.addEventListener('afterprint', resolveChordCollisions);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(resolveChordCollisions);
 
-    function insertPageBreak() {
-      const ta = document.getElementById('inBody'), pos = ta.selectionStart, val = ta.value;
-      insertAtCursor(pos > 0 && val[pos - 1] !== '\n' ? '\n\n---\n\n' : (pos > 1 && val[pos - 2] !== '\n' ? '\n---\n\n' : '---\n\n'));
-    }
+    function insertPageBreak() { const ta = document.getElementById('inBody'), pos = ta.selectionStart, val = ta.value; insertAtCursor(pos > 0 && val[pos - 1] !== '\n' ? '\n\n---\n\n' : (pos > 1 && val[pos - 2] !== '\n' ? '\n---\n\n' : '---\n\n')); }
     function onBodyInput() { renderDiatonicButtons(); render(); }
+    function stampEditorDate(id) { document.getElementById(id).value = new Date().toISOString().slice(0, 10); }
+    function formatShortDate(iso) { if (!iso) return ''; const p = iso.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0].slice(2)}` : iso; }
 
-    function getActiveOrigKeyAtPos(pos) {
-      const baseKey = document.getElementById('inKey').value, ta = document.getElementById('inBody');
-      let currentKey = baseKey;
-      for (const line of ta.value.slice(0, pos).split('\n')) { const k = extractKeyChange(line.trim()); if (k) currentKey = k; }
-      return currentKey;
-    }
+    function getActiveOrigKeyAtPos(pos) { const bk = document.getElementById('inKey').value, ta = document.getElementById('inBody'); let ck = bk; for (const l of ta.value.slice(0, pos).split('\n')) { const k = extractKeyChange(l.trim()); if (k) ck = k; } return ck; }
     function transposeChordsInText(text, semitones, targetKeyStr) {
       if (semitones === 0) return text;
-      return text.replace(/\[([^\]]+)\]/g, (full, token) => {
-        const p = parseChordToken(token); if (p.kind !== 'std') return full;
-        return `[${indexToNote(p.rootIdx + semitones, targetKeyStr)}${p.quality}${p.bassIdx !== null ? '/' + indexToNote(p.bassIdx + semitones, targetKeyStr) : ''}]`;
-      });
+      return text.replace(/\[([^\]]+)\]/g, (full, token) => { const p = parseChordToken(token); return p.kind !== 'std' ? full : `[${indexToNote(p.rootIdx + semitones, targetKeyStr)}${p.quality}${p.bassIdx !== null ? '/' + indexToNote(p.bassIdx + semitones, targetKeyStr) : ''}]`; });
     }
     function applyKeyChangeToEditor(targetKeyStr) {
       const ta = document.getElementById('inBody'), val = ta.value; let start = ta.selectionStart, end = ta.selectionEnd;
       const directive = `${i18n[lang].keyChangeDirective}: ${targetKeyStr}`, activeKey = getActiveOrigKeyAtPos(start);
       if (start !== end) {
         const sn = snapSelectionOutOfChords(val, start, end); start = sn.start; end = sn.end;
-        const delta = computeSemitoneDelta(activeKey, targetKeyStr), transposedSelection = transposeChordsInText(val.slice(start, end), delta, targetKeyStr);
-        const replacement = `${start > 0 && val[start - 1] !== '\n' ? '\n' : ''}${directive}\n${transposedSelection}`;
-        ta.value = val.slice(0, start) + replacement + val.slice(end); ta.selectionStart = start; ta.selectionEnd = start + replacement.length;
+        const rep = `${start > 0 && val[start - 1] !== '\n' ? '\n' : ''}${directive}\n${transposeChordsInText(val.slice(start, end), computeSemitoneDelta(activeKey, targetKeyStr), targetKeyStr)}`;
+        ta.value = val.slice(0, start) + rep + val.slice(end); ta.selectionStart = start; ta.selectionEnd = start + rep.length;
       } else {
-        const snippet = `${start > 0 && val[start - 1] !== '\n' ? '\n' : ''}${directive}\n`;
-        ta.value = val.slice(0, start) + snippet + val.slice(end); ta.selectionStart = ta.selectionEnd = start + snippet.length;
+        const snip = `${start > 0 && val[start - 1] !== '\n' ? '\n' : ''}${directive}\n`;
+        ta.value = val.slice(0, start) + snip + val.slice(end); ta.selectionStart = ta.selectionEnd = start + snip.length;
       }
       ta.focus(); renderDiatonicButtons(); render();
     }
-    function applyKeyChangeStep(semitones) {
-      const ta = document.getElementById('inBody'), info = getKeyInfo(getActiveOrigKeyAtPos(ta.selectionStart));
-      const newKey = NICE_KEY_NAMES[((info.rootIdx + semitones) % 12 + 12) % 12] + (info.isMinor ? 'm' : '');
-      document.getElementById('modTargetKey').value = newKey; applyKeyChangeToEditor(newKey);
-    }
+    function applyKeyChangeStep(st) { const ta = document.getElementById('inBody'), info = getKeyInfo(getActiveOrigKeyAtPos(ta.selectionStart)), nk = NICE_KEY_NAMES[((info.rootIdx + st) % 12 + 12) % 12] + (info.isMinor ? 'm' : ''); document.getElementById('modTargetKey').value = nk; applyKeyChangeToEditor(nk); }
     function applyKeyChangeSelected() { applyKeyChangeToEditor(document.getElementById('modTargetKey').value); }
 
     function setDynTab(t) { activeDynTab = t; renderDynamicsPanel(); }
@@ -1078,19 +1278,11 @@
       document.getElementById('diatonicButtons').innerHTML = patterns.map(p => { const c = `${indexToNote(scaleIdx + p.semi, origStr)}${p.q}${p.bass !== undefined ? '/' + indexToNote(scaleIdx + p.bass, origStr) : ''}`; return `<button type="button" onclick="insertAtCursor('[${c}]')" class="px-2 py-0.5 bg-indigo-50 hover:bg-indigo-200 text-indigo-900 rounded text-xs font-mono font-semibold border border-indigo-200">${c}</button>`; }).join('');
     }
 
-    function setNotationMode(mode) { notationMode = mode; ['std','rom','nns'].forEach(m => { document.getElementById('mode' + m.charAt(0).toUpperCase() + m.slice(1)).className = m === mode ? 'px-3 py-1.5 bg-indigo-600 text-white' : 'px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50 border-l'; }); render(); }
+    function setNotationMode(mode) { notationMode = mode; ['std','rom','nns','lyr'].forEach(m => { document.getElementById('mode' + m.charAt(0).toUpperCase() + m.slice(1)).className = (m === mode ? 'px-3 py-1.5 bg-indigo-600 text-white' : 'px-3 py-1.5 bg-white text-slate-700 hover:bg-slate-50') + (m !== 'std' ? ' border-l' : ''); }); render(); }
     function setChordScale(scale, label) { chordScale = scale; ['S','M','L'].forEach(k => { document.getElementById('cs' + k).className = (k === label ? 'px-1.5 py-1 bg-indigo-600 text-white' : 'px-1.5 py-1 bg-white text-slate-600') + (k !== 'S' ? ' border-l' : ''); }); render(); }
     function updateLineSpacingBadge() { const el = document.getElementById('lineSpacingBadge'); if (el) el.textContent = Math.round(lineSpacing * 100) + '%'; }
-    function changeLineSpacing(d) {
-      lineSpacing = Math.round(Math.max(0.70, Math.min(1.50, lineSpacing + d)) * 100) / 100;
-      localStorage.setItem('worshipchart_line_spacing', String(lineSpacing));
-      updateLineSpacingBadge(); render();
-    }
-    function resetLineSpacing() {
-      lineSpacing = 1.0;
-      localStorage.setItem('worshipchart_line_spacing', '1');
-      updateLineSpacingBadge(); render();
-    }
+    function changeLineSpacing(d) { lineSpacing = Math.round(Math.max(0.70, Math.min(1.50, lineSpacing + d)) * 100) / 100; localStorage.setItem('worshipchart_line_spacing', String(lineSpacing)); updateLineSpacingBadge(); render(); }
+    function resetLineSpacing() { lineSpacing = 1.0; localStorage.setItem('worshipchart_line_spacing', '1'); updateLineSpacingBadge(); render(); }
     function changeTranspose(d) { transposeSteps += d; render(); }
     function resetTranspose() { transposeSteps = 0; document.getElementById('inCapo').value = '0'; render(); }
     function onOriginalKeyChange() { transposeSteps = 0; renderDiatonicButtons(); render(); }
@@ -1145,7 +1337,7 @@
     }
     function downloadFile(fn, content, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = fn; a.click(); URL.revokeObjectURL(a.href); }
 
-    // ================= NUBE FIREBASE + BIBLIOTECA + ORDENAMIENTO + SETLISTS =================
+    // ================= NUBE FIREBASE + BIBLIOTECA + HISTORIAL + SETLISTS =================
     function isFirebaseReady() { return typeof firebase !== 'undefined' && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId; }
     function isCloudActive() { return Boolean(fbDb && churchCode); }
     function waitForInitialAuth() { return new Promise(resolve => { const unsub = fbAuth.onAuthStateChanged(u => { unsub(); resolve(u); }); }); }
@@ -1207,19 +1399,32 @@
       const arr = [...songs], cmp = (a, b) => (a || '').localeCompare(b || '', undefined, { sensitivity: 'base', numeric: true });
       if (mode === 'title') arr.sort((a, b) => cmp(a.title, b.title) || cmp(a.artist, b.artist));
       else if (mode === 'artist') arr.sort((a, b) => { const aa = (a.artist || '').trim(), ba = (b.artist || '').trim(); if (!aa && ba) return 1; if (aa && !ba) return -1; return cmp(aa, ba) || cmp(a.title, b.title); });
+      else if (mode === 'least_sun') arr.sort((a, b) => (a.lastSunday || '').localeCompare(b.lastSunday || '') || cmp(a.title, b.title));
+      else if (mode === 'least_thu') arr.sort((a, b) => (a.lastThursday || '').localeCompare(b.lastThursday || '') || cmp(a.title, b.title));
       else arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       return arr;
     }
 
     function getSongObject(forceNewId = false) {
       const title = document.getElementById('inTitle').value, id = (!forceNewId && currentSongId) ? currentSongId : generateUniqueId('song', title);
-      return { id, title: title || 'Sin título', artist: document.getElementById('inArtist').value, key: document.getElementById('inKey').value, bpm: document.getElementById('inBpm').value, time: document.getElementById('inTime').value, capo: document.getElementById('inCapo').value, body: document.getElementById('inBody').value, t: transposeSteps, nm: notationMode, ls: lineSpacing, updatedAt: Date.now() };
+      return {
+        id, title: title || 'Sin título', artist: document.getElementById('inArtist').value,
+        key: document.getElementById('inKey').value, bpm: document.getElementById('inBpm').value,
+        time: document.getElementById('inTime').value, capo: document.getElementById('inCapo').value,
+        refUrl: document.getElementById('inRefUrl').value.trim(),
+        lastSunday: document.getElementById('inLastSun').value,
+        lastThursday: document.getElementById('inLastThu').value,
+        body: document.getElementById('inBody').value, t: transposeSteps, nm: notationMode, ls: lineSpacing, updatedAt: Date.now()
+      };
     }
     function loadSongObject(s, keepTranspose = false) {
       currentSongId = s.id || null;
       document.getElementById('inTitle').value = s.title || ''; document.getElementById('inArtist').value = s.artist || '';
       document.getElementById('inKey').value = s.key || 'G'; document.getElementById('inBpm').value = s.bpm || '';
       document.getElementById('inTime').value = s.time || ''; document.getElementById('inCapo').value = s.capo || '0';
+      document.getElementById('inRefUrl').value = s.refUrl || '';
+      document.getElementById('inLastSun').value = s.lastSunday || '';
+      document.getElementById('inLastThu').value = s.lastThursday || '';
       document.getElementById('inBody').value = s.body || '';
       if (!keepTranspose) transposeSteps = s.t || 0;
       if (s.ls) { lineSpacing = Math.max(0.70, Math.min(1.50, parseFloat(s.ls) || 1.0)); updateLineSpacingBadge(); }
@@ -1266,7 +1471,10 @@
           const artistName = (s.artist || '').trim() || i18n[lang].noArtistGroup, groupKey = artistName.toLowerCase();
           if (groupKey !== lastGroup) { lastGroup = groupKey; groupHeader = `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50/80 px-2.5 py-1 rounded mt-2 first:mt-0 border border-indigo-100">👤 ${escapeHtml(artistName)}</div>`; }
         }
-        return `${groupHeader}<div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50"><div class="min-w-0"><p class="font-bold text-sm truncate">${escapeHtml(s.title)}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(s.artist || '')} • ${i18n[lang].keyLabel}: ${escapeHtml(s.key || '')}</p></div><div class="flex gap-1.5 shrink-0"><button onclick="openFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>${canEdit ? `<button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>` : ''}${canEdit ? `<button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}</div></div>`;
+        const sunBadge = s.lastSunday ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-semibold">${i18n[lang].sunShort}: ${formatShortDate(s.lastSunday)}</span>` : '';
+        const thuBadge = s.lastThursday ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">${i18n[lang].thuShort}: ${formatShortDate(s.lastThursday)}</span>` : '';
+        const refIcon = /^https?:\/\//i.test(s.refUrl || '') ? `<a href="${escapeHtml(s.refUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded text-xs border border-rose-200" title="${i18n[lang].listenRef}">🎧</a>` : '';
+        return `${groupHeader}<div class="flex items-center justify-between gap-2 p-3 rounded-lg border hover:bg-slate-50"><div class="min-w-0"><p class="font-bold text-sm truncate">${escapeHtml(s.title)}</p><p class="text-xs text-slate-500 truncate">${escapeHtml(s.artist || '')} • ${i18n[lang].keyLabel}: ${escapeHtml(s.key || '')}</p>${sunBadge || thuBadge ? `<div class="flex flex-wrap gap-1 mt-1">${sunBadge}${thuBadge}</div>` : ''}</div><div class="flex gap-1.5 shrink-0 items-center">${refIcon}<button onclick="openFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-medium">${i18n[lang].load}</button>${canEdit ? `<button onclick="duplicateFromLib('${escapeHtml(s.id)}')" class="px-2 py-1 bg-teal-50 hover:bg-teal-100 text-teal-700 rounded text-xs font-medium border border-teal-200" title="${i18n[lang].dup}">📑</button>` : ''}${canEdit ? `<button onclick="deleteFromLib('${escapeHtml(s.id)}')" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}</div></div>`;
       }).join('');
     }
 
@@ -1292,7 +1500,7 @@
       } catch (e) { console.error(e); showToast(i18n[lang].toastBackupErr); } finally { event.target.value = ''; }
     }
 
-    // ================= SETLISTS =================
+    // ================= SETLISTS + HISTORIAL DOMINGO / JUEVES =================
     function toggleSetlists() { const m = document.getElementById('setlistModal'); m.classList.toggle('hidden'); if (!m.classList.contains('hidden')) renderSetlistsModal(); }
     async function saveSetlistObj(setObj) {
       if (!canEdit) { showToast(i18n[lang].toastNoPermission); return; }
@@ -1310,7 +1518,7 @@
         updateCounts();
       } catch (e) { console.error(e); showToast(i18n[lang].toastCloudErr); }
     }
-    async function createSetlist() { if (!canEdit) return; const inp = document.getElementById('newSetlistName'), name = inp.value.trim(); if (!name) return; const ns = { id: 'set_' + Date.now(), name, items: [] }; inp.value = ''; editingSetlistId = ns.id; await saveSetlistObj(ns); }
+    async function createSetlist() { if (!canEdit) return; const inp = document.getElementById('newSetlistName'), name = inp.value.trim(); if (!name) return; const ns = { id: 'set_' + Date.now(), name, date: new Date().toISOString().slice(0, 10), items: [] }; inp.value = ''; editingSetlistId = ns.id; await saveSetlistObj(ns); }
     async function deleteSetlist(id) {
       if (!canEdit || !confirm(i18n[lang].confirmDel)) return;
       try {
@@ -1319,20 +1527,63 @@
         updateCounts();
       } catch (e) { console.error(e); showToast(i18n[lang].toastCloudErr); }
     }
+    async function markSetlistPlayedOn(setId, dayType) {
+      if (!canEdit) return;
+      const setObj = getSetlists().find(s => s.id === setId); if (!setObj) return;
+      const dateStr = document.getElementById('slDateInput')?.value || setObj.date || new Date().toISOString().slice(0, 10);
+      setObj.date = dateStr; await saveSetlistObj(setObj);
+      const songs = getSongs();
+      for (const it of setObj.items) {
+        const song = songs.find(s => s.id === it.songId || s.title === it.title);
+        if (!song) continue;
+        const updated = { ...song, updatedAt: Date.now() };
+        if (dayType === 'sun') updated.lastSunday = dateStr; else updated.lastThursday = dateStr;
+        await persistSong(updated);
+        if (currentSongId === updated.id) {
+          if (dayType === 'sun') document.getElementById('inLastSun').value = dateStr;
+          else document.getElementById('inLastThu').value = dateStr;
+        }
+      }
+      showToast(`${i18n[lang].toastMarkedDay} (${formatShortDate(dateStr)})`);
+    }
     function renderSetlistsModal() {
       const view = document.getElementById('setlistView'), sets = getSetlists();
       if (editingSetlistId) {
         const setObj = sets.find(s => s.id === editingSetlistId); if (!setObj) { editingSetlistId = null; renderSetlistsModal(); return; }
         const songs = sortSongsList(getSongs(), libSortMode === 'artist' ? 'artist' : 'title');
         const keyOpts = ['C','C#','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B','Am','Bm','Cm','Dm','Em','F#m','Gm'];
+        const defDate = setObj.date || new Date().toISOString().slice(0, 10);
         view.innerHTML = `
-          <div class="flex items-center justify-between bg-amber-50 p-2.5 rounded-lg border border-amber-200"><button onclick="editingSetlistId=null;renderSetlistsModal()" class="text-xs font-bold text-amber-800 hover:underline">${i18n[lang].backLists}</button><span class="font-bold text-sm text-amber-950">${escapeHtml(setObj.name)}</span><button onclick="startSetlist('${setObj.id}')" class="px-3 py-1 bg-emerald-600 text-white rounded text-xs font-bold ${setObj.items.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${setObj.items.length === 0 ? 'disabled' : ''}>🎸 ${i18n[lang].openLive}</button></div>
-          ${canEdit ? `<div class="flex flex-wrap gap-2 items-center bg-slate-50 p-2.5 rounded-lg border"><select id="slSongSelect" onchange="syncSetlistDefaultKey()" class="flex-1 min-w-[140px] border rounded px-2 py-1 text-xs bg-white">${songs.length === 0 ? `<option value="">-- ${i18n[lang].emptyLib} --</option>` : songs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}${s.artist ? ` — ${escapeHtml(s.artist)}` : ''} (${escapeHtml(s.key)})</option>`).join('')}</select><select id="slKeySelect" class="border rounded px-2 py-1 text-xs bg-white font-bold">${keyOpts.map(k => `<option value="${k}">${k}</option>`).join('')}</select><button onclick="addSongToEditingSetlist()" class="px-3 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${songs.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${songs.length === 0 ? 'disabled' : ''}>+ ${i18n[lang].addSongToSet}</button></div>` : ''}
-          <div class="space-y-1.5">${setObj.items.map((it, i) => `<div class="flex items-center justify-between p-2 rounded border bg-white text-sm"><div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-400 w-5">${i + 1}.</span><span class="font-bold">${escapeHtml(it.title)}</span><span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(it.key)}</span></div><div class="flex gap-1">${canEdit ? `<button onclick="moveSetlistItem(${i}, -1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↑</button><button onclick="moveSetlistItem(${i}, 1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↓</button><button onclick="removeSetlistItem(${i})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-xs">&times;</button>` : `<button onclick="startSetlistAt('${setObj.id}', ${i})" class="px-2 py-0.5 bg-indigo-600 text-white rounded text-xs font-medium">${i18n[lang].load}</button>`}</div></div>`).join('')}</div>`;
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+            <button onclick="editingSetlistId=null;renderSetlistsModal()" class="text-xs font-bold text-amber-800 hover:underline">${i18n[lang].backLists}</button>
+            <span class="font-bold text-sm text-amber-950">${escapeHtml(setObj.name)}</span>
+            <div class="flex gap-1.5">
+              <button onclick="printFullSetlist('${setObj.id}')" class="px-2.5 py-1 bg-rose-600 text-white rounded text-xs font-bold ${setObj.items.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${setObj.items.length === 0 ? 'disabled' : ''}>📄 PDF</button>
+              <button onclick="startSetlist('${setObj.id}')" class="px-3 py-1 bg-emerald-600 text-white rounded text-xs font-bold ${setObj.items.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${setObj.items.length === 0 ? 'disabled' : ''}>🎸 ${i18n[lang].openLive}</button>
+            </div>
+          </div>
+          ${canEdit ? `
+            <div class="flex flex-wrap gap-2 items-center bg-slate-50 p-2.5 rounded-lg border">
+              <select id="slSongSelect" onchange="syncSetlistDefaultKey()" class="flex-1 min-w-[140px] border rounded px-2 py-1 text-xs bg-white">${songs.length === 0 ? `<option value="">-- ${i18n[lang].emptyLib} --</option>` : songs.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}${s.artist ? ` — ${escapeHtml(s.artist)}` : ''} (${escapeHtml(s.key)})</option>`).join('')}</select>
+              <select id="slKeySelect" class="border rounded px-2 py-1 text-xs bg-white font-bold">${keyOpts.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
+              <button onclick="addSongToEditingSetlist()" class="px-3 py-1 bg-indigo-600 text-white rounded text-xs font-bold ${songs.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${songs.length === 0 ? 'disabled' : ''}>+ ${i18n[lang].addSongToSet}</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 items-center justify-between bg-sky-50/70 p-2 rounded-lg border border-sky-200 text-xs">
+              <input id="slDateInput" type="date" value="${escapeHtml(defDate)}" class="border rounded px-2 py-1 bg-white text-xs" />
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="markSetlistPlayedOn('${setObj.id}', 'sun')" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded font-semibold">${i18n[lang].markSunBtn}</button>
+                <button onclick="markSetlistPlayedOn('${setObj.id}', 'thu')" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 text-white rounded font-semibold">${i18n[lang].markThuBtn}</button>
+              </div>
+            </div>` : ''}
+          <div class="space-y-1.5">${setObj.items.map((it, i) => {
+            const sObj = songs.find(x => x.id === it.songId || x.title === it.title);
+            const refA = sObj && /^https?:\/\//i.test(sObj.refUrl || '') ? `<a href="${escapeHtml(sObj.refUrl)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded text-xs" title="${i18n[lang].listenRef}">🎧</a>` : '';
+            return `<div class="flex items-center justify-between p-2 rounded border bg-white text-sm"><div class="flex items-center gap-2 min-w-0"><span class="text-xs font-bold text-slate-400 w-5">${i + 1}.</span><span class="font-bold truncate">${escapeHtml(it.title)}</span><span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(it.key)}</span>${refA}</div><div class="flex gap-1 shrink-0">${canEdit ? `<button onclick="moveSetlistItem(${i}, -1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↑</button><button onclick="moveSetlistItem(${i}, 1)" class="px-1.5 py-0.5 border rounded text-xs hover:bg-slate-100">↓</button><button onclick="removeSetlistItem(${i})" class="px-1.5 py-0.5 bg-rose-100 text-rose-700 rounded text-xs">&times;</button>` : `<button onclick="startSetlistAt('${setObj.id}', ${i})" class="px-2 py-0.5 bg-indigo-600 text-white rounded text-xs font-medium">${i18n[lang].load}</button>`}</div></div>`;
+          }).join('')}</div>`;
         if (canEdit) syncSetlistDefaultKey(); return;
       }
       if (sets.length === 0) { view.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">${i18n[lang].emptySetlists}</p>`; return; }
-      view.innerHTML = sets.map(s => `<div class="flex items-center justify-between p-3 rounded-lg border hover:bg-slate-50"><div><p class="font-bold text-sm">${escapeHtml(s.name)}</p><p class="text-xs text-slate-500">${s.items.length} canciones</p></div><div class="flex gap-1.5"><button onclick="startSetlist('${s.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold">🎸 ${i18n[lang].openLive}</button><button onclick="editingSetlistId='${s.id}';renderSetlistsModal()" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-medium">${canEdit ? i18n[lang].load : i18n[lang].viewSetlist}</button>${canEdit ? `<button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}</div></div>`).join('');
+      view.innerHTML = sets.map(s => `<div class="flex items-center justify-between p-3 rounded-lg border hover:bg-slate-50 gap-2"><div><p class="font-bold text-sm">${escapeHtml(s.name)}</p><p class="text-xs text-slate-500">${s.items.length} canciones${s.date ? ` • ${formatShortDate(s.date)}` : ''}</p></div><div class="flex flex-wrap gap-1.5"><button onclick="printFullSetlist('${s.id}')" class="px-2 py-1 bg-rose-600 text-white rounded text-xs font-bold ${s.items.length === 0 ? 'opacity-40 cursor-not-allowed' : ''}" ${s.items.length === 0 ? 'disabled' : ''}>📄 PDF</button><button onclick="startSetlist('${s.id}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-bold">🎸 ${i18n[lang].openLive}</button><button onclick="editingSetlistId='${s.id}';renderSetlistsModal()" class="px-2.5 py-1 bg-indigo-600 text-white rounded text-xs font-medium">${canEdit ? i18n[lang].load : i18n[lang].viewSetlist}</button>${canEdit ? `<button onclick="deleteSetlist('${s.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded text-xs font-medium">${i18n[lang].del}</button>` : ''}</div></div>`).join('');
     }
     function syncSetlistDefaultKey() { const sel = document.getElementById('slSongSelect'), kSel = document.getElementById('slKeySelect'); if (!sel || !kSel || !sel.value) return; const s = getSongs().find(x => x.id === sel.value); if (s) kSel.value = s.key; }
     async function addSongToEditingSetlist() { if (!canEdit) return; const so = getSetlists().find(s => s.id === editingSetlistId), song = getSongs().find(s => s.id === document.getElementById('slSongSelect').value); if (!so || !song) return; so.items.push({ songId: song.id, title: song.title, key: document.getElementById('slKeySelect').value }); await saveSetlistObj(so); }
@@ -1362,7 +1613,7 @@
       }
       return false;
     }
-    function newSong() { exitSetlistMode(); currentSongId = null; loadSongObject({ id: '', title: '', artist: '', key: 'G', bpm: '', time: '4/4', capo: '0', body: '# Verso 1\n' }); }
+    function newSong() { exitSetlistMode(); currentSongId = null; loadSongObject({ id: '', title: '', artist: '', key: 'G', bpm: '', time: '4/4', capo: '0', refUrl: '', lastSunday: '', lastThursday: '', body: '# Verso 1\n' }); }
     function toggleLanguage() { lang = lang === 'es' ? 'en' : 'es'; applyLanguage(); applyEditPermissionUI(); }
     function applyLanguage() {
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
