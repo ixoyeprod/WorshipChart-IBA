@@ -311,7 +311,6 @@
       </div>
 
       <div class="overflow-y-auto space-y-3 flex-1 pr-1">
-        <!-- 1. TIRA VISUAL DE COMPASES -->
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600" data-i18n="msBarsStripLbl">1. Compases actuales (haz clic en un compás o acorde para ajustarlo)</span>
@@ -324,13 +323,11 @@
           <div id="msSlotInspector" class="hidden bg-white border border-indigo-200 rounded-lg p-2 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
         </div>
 
-        <!-- 2. PLANTILLAS RÁPIDAS DEL COMPÁS -->
         <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-2.5 space-y-1.5">
           <span class="block text-[11px] font-bold text-indigo-950" data-i18n="msTemplatesLbl">⚡ Plantillas rápidas (llenan el compás seleccionado con huecos listos):</span>
           <div id="msTemplatesRow" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- 3. ELEGIR DURACIÓN -->
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-emerald-950" data-i18n="msDurLbl">2. ¿Cuánto dura el acorde que vas a agregar?</span>
@@ -342,7 +339,6 @@
           </div>
         </div>
 
-        <!-- 4. ELEGIR ACORDE -->
         <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-slate-700" data-i18n="msChordLbl">3. Toca el acorde para agregarlo (con esa duración):</span>
@@ -477,15 +473,18 @@
     </div>
   </div>
 
-  <!-- MODAL TUTORIAL -->
+  <!-- MODAL TUTORIAL MEJORADO -->
   <div id="tutorialModal" class="no-print hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this)closeTutorialModal()">
-    <div class="bg-white rounded-xl max-w-2xl w-full p-5 shadow-xl max-h-[88vh] flex flex-col gap-3">
-      <div class="flex justify-between items-center border-b pb-2.5">
+    <div class="bg-white rounded-xl max-w-3xl w-full p-5 shadow-xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex flex-wrap justify-between items-start border-b pb-2.5 gap-2">
         <div>
           <h3 class="font-bold text-lg text-indigo-950">❓ <span data-i18n="tutorialTitle">Guía Rápida de Uso</span></h3>
-          <p class="text-[11px] text-slate-500" data-i18n="tutorialSub">Elige tu perfil para ver cómo aprovechar WorshipChart Pro</p>
+          <p class="text-[11px] text-slate-500" data-i18n="tutorialSub">Elige tu perfil o busca cualquier tema</p>
         </div>
-        <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+        <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+          <input id="tutSearchInput" type="search" oninput="renderTutorialModal()" class="w-full sm:w-64 border rounded-lg px-2.5 py-1 text-xs bg-slate-50 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500" data-i18n-placeholder="tutSearchPh" placeholder="Buscar (compases, capo, sheets, audio...)" />
+          <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        </div>
       </div>
       <div id="tutTabs" class="flex flex-wrap gap-1.5 border-b pb-2.5"></div>
       <div id="tutBody" class="overflow-y-auto space-y-3 flex-1 pr-1 text-xs leading-relaxed text-slate-700"></div>
@@ -645,62 +644,328 @@
     };
 
     const i18n = {
-      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil para ver cómo aprovechar WorshipChart Pro",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar Canción",autoFillSub:"Busca letra (LRCLIB) y BPM (Deezer). Los campos ya llenos manualmente están protegidos.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes rápidos:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",openMeasureStudioBtn:"Armar Compases y Tiempos (Instrumental)",measureStudioBadge:"Editor Visual",msTitle:"Editor Visual de Compases",msSub:"Elige la duración (en compases o figuras) y toca el acorde. Los tiempos extra se ven con puntitos (·).",msBarsStripLbl:"1. Compases actuales (haz clic en un compás o acorde para ajustarlo)",msNewBar:"Compás",msClearBtn:"Limpiar",msTemplatesLbl:"⚡ Plantillas rápidas (llenan el compás seleccionado con huecos listos):",msDurLbl:"2. ¿Cuánto dura el acorde que vas a agregar?",msChordLbl:"3. Toca el acorde para agregarlo (con esa duración):",msRepeatPrev:"Rep. compás",msOtherChord:"Otro acorde:",msRepeatBlockLbl:"Repetición:",msRepNone:"Sin repetir (1x)",msCommitInsert:"Insertar en canción",msCommitUpdate:"Actualizar compases",msEmptySlot:"Elige acorde",msBarWord:"Compás",msFullBar:"1 compás",msMultiBar:"compases",msWhole:"Redonda",msDotHalf:"Blanca c/p",msHalf:"Blanca",msDotQuarter:"Negra c/p",msQuarter:"Negra",msDotEighth:"Corchea c/p",msEighth:"Corchea",msSixteenth:"Semicorchea",msCueHold:"◇ Sostener",msCueCut:"■ Corte",msCuePush:"< Anticipo",msEditRowTitle:"Editar compases visualmente",barsShort:"comp.",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: Usa "🎹 Armar Compases" o toca ✏️ sobre un compás en la vista previa.',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 3 de Enero de 2027",createSetlist:"+ Crear",addSongToSet:"Agregar",slSelectSongHint:"Selecciona una canción arriba o pulsa +",slSelectedKey:"Tono para esta lista:",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
-      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role to learn how to use WorshipChart Pro",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill Song",autoFillSub:"Searches lyrics (LRCLIB) & BPM (Deezer). Manually populated fields are protected.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",openMeasureStudioBtn:"Visual Measure & Beat Studio (Instrumental)",measureStudioBadge:"Visual Editor",msTitle:"Visual Measure Studio",msSub:"Pick a duration (bars or rhythmic note values) and tap a chord. Extra beats show as dots (·).",msBarsStripLbl:"1. Current measures (click any bar or chord to adjust)",msNewBar:"Bar",msClearBtn:"Clear",msTemplatesLbl:"⚡ Quick templates (pre-fill the selected bar with rhythmic slots):",msDurLbl:"2. How long does the next chord last?",msChordLbl:"3. Tap a chord to add it (with that duration):",msRepeatPrev:"Repeat bar",msOtherChord:"Other chord:",msRepeatBlockLbl:"Repeat:",msRepNone:"No repeat (1x)",msCommitInsert:"Insert into song",msCommitUpdate:"Update measures",msEmptySlot:"Pick chord",msBarWord:"Bar",msFullBar:"1 bar",msMultiBar:"bars",msWhole:"Whole",msDotHalf:"Dotted Half",msHalf:"Half",msDotQuarter:"Dotted Qtr",msQuarter:"Quarter",msDotEighth:"Dotted 8th",msEighth:"Eighth",msSixteenth:"16th",msCueHold:"◇ Hold",msCueCut:"■ Break",msCuePush:"< Push",msEditRowTitle:"Edit measures visually",barsShort:"bars",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: Use "🎹 Visual Measure Studio" or click ✏️ on any measure row in preview.',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday, January 3, 2027",createSetlist:"+ Create",addSongToSet:"Add",slSelectSongHint:"Select a song above or click +",slSelectedKey:"Key for setlist:",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
+      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil o busca cualquier tema",tutSearchPh:"Buscar (compases, capo, sheets, audio...)",tutNoMatch:"No se encontraron temas con esa búsqueda.",tutSearchResults:"Resultados en toda la guía",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar Canción",autoFillSub:"Busca letra (LRCLIB) y BPM (Deezer). Los campos ya llenos manualmente están protegidos.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes rápidos:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",openMeasureStudioBtn:"Armar Compases y Tiempos (Instrumental)",measureStudioBadge:"Editor Visual",msTitle:"Editor Visual de Compases",msSub:"Elige la duración (en compases o figuras) y toca el acorde. Los tiempos extra se ven con puntitos (·).",msBarsStripLbl:"1. Compases actuales (haz clic en un compás o acorde para ajustarlo)",msNewBar:"Compás",msClearBtn:"Limpiar",msTemplatesLbl:"⚡ Plantillas rápidas (llenan el compás seleccionado con huecos listos):",msDurLbl:"2. ¿Cuánto dura el acorde que vas a agregar?",msChordLbl:"3. Toca el acorde para agregarlo (con esa duración):",msRepeatPrev:"Rep. compás",msOtherChord:"Otro acorde:",msRepeatBlockLbl:"Repetición:",msRepNone:"Sin repetir (1x)",msCommitInsert:"Insertar en canción",msCommitUpdate:"Actualizar compases",msEmptySlot:"Elige acorde",msBarWord:"Compás",msFullBar:"1 compás",msMultiBar:"compases",msWhole:"Redonda",msDotHalf:"Blanca c/p",msHalf:"Blanca",msDotQuarter:"Negra c/p",msQuarter:"Negra",msDotEighth:"Corchea c/p",msEighth:"Corchea",msSixteenth:"Semicorchea",msCueHold:"◇ Sostener",msCueCut:"■ Corte",msCuePush:"< Anticipo",msEditRowTitle:"Editar compases visualmente",barsShort:"comp.",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: Usa "🎹 Armar Compases" o toca ✏️ sobre un compás en la vista previa.',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 3 de Enero de 2027",createSetlist:"+ Crear",addSongToSet:"Agregar",slSelectSongHint:"Selecciona una canción arriba o pulsa +",slSelectedKey:"Tono para esta lista:",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
+      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role or search any topic",tutSearchPh:"Search guide (measures, capo, sheets, audio...)",tutNoMatch:"No guide topics match your search.",tutSearchResults:"Results across all sections",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill Song",autoFillSub:"Searches lyrics (LRCLIB) & BPM (Deezer). Manually populated fields are protected.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",openMeasureStudioBtn:"Visual Measure & Beat Studio (Instrumental)",measureStudioBadge:"Visual Editor",msTitle:"Visual Measure Studio",msSub:"Pick a duration (bars or rhythmic note values) and tap a chord. Extra beats show as dots (·).",msBarsStripLbl:"1. Current measures (click any bar or chord to adjust)",msNewBar:"Bar",msClearBtn:"Clear",msTemplatesLbl:"⚡ Quick templates (pre-fill the selected bar with rhythmic slots):",msDurLbl:"2. How long does the next chord last?",msChordLbl:"3. Tap a chord to add it (with that duration):",msRepeatPrev:"Repeat bar",msOtherChord:"Other chord:",msRepeatBlockLbl:"Repeat:",msRepNone:"No repeat (1x)",msCommitInsert:"Insert into song",msCommitUpdate:"Update measures",msEmptySlot:"Pick chord",msBarWord:"Bar",msFullBar:"1 bar",msMultiBar:"bars",msWhole:"Whole",msDotHalf:"Dotted Half",msHalf:"Half",msDotQuarter:"Dotted Qtr",msQuarter:"Quarter",msDotEighth:"Dotted 8th",msEighth:"Eighth",msSixteenth:"16th",msCueHold:"◇ Hold",msCueCut:"■ Break",msCuePush:"< Push",msEditRowTitle:"Edit measures visually",barsShort:"bars",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: Use "🎹 Visual Measure Studio" or click ✏️ on any measure row in preview.',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday, January 3, 2027",createSetlist:"+ Create",addSongToSet:"Add",slSelectSongHint:"Select a song above or click +",slSelectedKey:"Key for setlist:",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
     };
 
     const TUTORIAL_CONTENT = {
       es: {
         tabs: [
           {id:'new', label:'👋 Nuevos Usuarios'},
-          {id:'reader', label:'🎸 Lectores / Músicos'},
+          {id:'reader', label:'🎸 Músicos / Lectores'},
+          {id:'syntax', label:'🎹 Compases y Sintaxis'},
           {id:'editor', label:'✏️ Editores'}
         ],
         sections: {
           new: [
-            {t:'1. ¿Qué es WorshipChart Pro?',b:'Es una herramienta para ver, estudiar, proyectar e imprimir cifrados y listas de servicio (setlists) en tu iglesia, con soporte local sin conexión (IndexedDB) y sincronización en la nube.'},
-            {t:'2. Conectar a la Nube de tu iglesia',b:'Presiona <strong>☁️ Local</strong> en la barra superior e ingresa el código secreto de tu iglesia (o abre directamente el enlace compartido con <code>?church=tu-codigo</code>). Todas las canciones y listas se actualizarán en tiempo real.'},
-            {t:'3. Explorar Biblioteca y Listas',b:'• <strong>📚 Biblioteca:</strong> Busca por título, autor o tono. Si ordenas por <em>A-Z Artista</em>, toca cada artista para abrir o cerrar sus canciones y ahorrar espacio.<br>• <strong>📅 Listas:</strong> Abre el orden del servicio del domingo o jueves en un clic.'},
-            {t:'4. Instalar como App (Tablet / Celular)',b:'Usa el botón <strong>📲 Descargar App</strong> en la barra superior para instalarla en iPhone, iPad, Android o PC, o para copiar un enlace que ya incluya el código de tu iglesia.'}
+            {
+              t:'1. ¿Qué es WorshipChart Pro?',
+              b:'Es una plataforma todo-en-uno para leer, ensayar, proyectar e imprimir cifrados y listas de servicio (setlists). Funciona <strong>sin conexión</strong> guardando en tu dispositivo (IndexedDB) y también sincroniza en <strong>tiempo real en la nube</strong> con todo tu equipo.'
+            },
+            {
+              t:'2. Conectar a la Nube de tu iglesia',
+              b:`<div class="space-y-1.5">
+                <p>Toca el botón <span class="px-1.5 py-0.5 rounded bg-indigo-900 text-white font-semibold">☁️ Local</span> en la barra superior e ingresa el código secreto de tu iglesia, o abre directamente el enlace compartido con <code>?church=tu-codigo</code>.</p>
+                <p class="text-[11px] text-slate-500">Al conectarte, todas las canciones, tonos y listas de servicio se actualizan automáticamente en todos los dispositivos del equipo.</p>
+              </div>`
+            },
+            {
+              t:'3. Explorar Biblioteca y Listas de Servicio',
+              b:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                  <p class="font-bold text-indigo-900 mb-1">📚 Biblioteca</p>
+                  <p>Busca por título, autor o tono. Ordena por <strong>A-Z Canción</strong>, <strong>A-Z Artista</strong> (con carpetas colapsables por artista), <strong>Recientes</strong> o <strong>Menos tocadas</strong> (Dom/Jue).</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                  <p class="font-bold text-amber-900 mb-1">📅 Listas (Setlists)</p>
+                  <p>Abre el orden del servicio en modo <strong>🎸 Servicio</strong> (una canción a la vez con flechas), <strong>📜 Ver Todo</strong> (todo el servicio en 1 página) o <strong>📄 PDF</strong>.</p>
+                </div>
+              </div>`
+            },
+            {
+              t:'4. Instalar como App (iPhone, iPad, Android y PC)',
+              b:`Presiona <span class="px-1.5 py-0.5 rounded bg-violet-700 text-white font-semibold">📲 Descargar App</span> arriba para ver los pasos de instalación en tu dispositivo o copiar un enlace por WhatsApp que ya incluye el código de tu iglesia.`
+            }
           ],
           reader: [
-            {t:'1. Cambiar Notación (Sin dañar la canción)',b:'En la barra superior del cifrado puedes alternar al instante entre <strong>Acordes (C, G/B)</strong>, <strong>Romanos (I, V/VII)</strong>, <strong>Nashville (1, 5/7)</strong> o <strong>Solo Letra</strong>. Tus preferencias visuales (notación, tamaño, columnas, modo escenario, diagramas y voicings) se guardan automáticamente en tu dispositivo.'},
-            {t:'2. Transportar y Usar Capo',b:'Usa <strong>- / +</strong> en <em>Transportar</em> para cambiar de tono según tu voz, y selecciona tu <strong>Capo</strong> si tocas guitarra acústica. Estos cambios son locales para tu vista y no alteran el original guardado.'},
-            {t:'3. Diagramas ordenados y Audio realista',b:'Activa <strong>Diagramas arriba (🎸 Guitarra / 🎹 Piano)</strong>. Puedes organizarlos por <strong>Grados (I, ii, IV, V)</strong>, por <strong>Tipo (Mayores, Menores, Dism.)</strong> o por orden de aparición. Usa <strong>‹ ›</strong> para elegir otro voicing/inversión y presiona <strong>▶ / 🎵</strong> para escuchar.'},
-            {t:'4. Modo En Vivo, Solo Cuerpo y Exportar',b:'• <strong>🎯 Solo cuerpo al bajar:</strong> Al desplazarte hacia abajo oculta las barras, título y diagramas para ver solo la letra y acordes sin distracciones.<br>• <strong>📅 Listas → Servicio / Ver Todo:</strong> Navega canción por canción o muestra todo el servicio en 1 página.<br>• <strong>🌙 Escenario / 📑 2 Cols / A- A+ / ↕:</strong> Ajusta contraste oscuro, columnas, tamaño y espaciado.<br>• <strong>📽️ Proyector / 📄 PDF / 💬 WhatsApp:</strong> Copia letras limpias, imprime a PDF o envía por WhatsApp.'}
+            {
+              t:'1. Cambiar Notación al instante (sin dañar el original)',
+              b:`Alterna en un clic entre <strong>Acordes (C, G/B)</strong>, <strong>Romanos (I, V/VII)</strong>, <strong>Nashville (1, 5/7)</strong> o <strong>Solo Letra</strong>. Si la canción está en tono menor, aparece la opción <em>Modo menor</em> (Relativo Mayor <code>vi</code> vs Tónica Menor <code>i</code>). Todas tus preferencias visuales se guardan solo en tu dispositivo.`
+            },
+            {
+              t:'2. Transportar, usar Capo y Modo En Vivo',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Transportar (- / +) y Capo:</strong> Ajusta el tono a tu voz o elige el traste del capo para guitarra acústica.</li>
+                <li><strong>En Listas (Setlists):</strong> En modo <em>📜 Todo en 1 página</em> puedes usar la barra superior de saltos rápidos para ir directo a cada canción y transportarla globalmente si hace falta.</li>
+              </ul>`
+            },
+            {
+              t:'3. Diagramas Arriba, Voicings y Audio Realista',
+              b:`Activa <strong>Diagramas arriba</strong> en <strong>🎸 Guitarra (CAGED)</strong> o <strong>🎹 Piano</strong>:
+              <ul class="list-disc pl-4 space-y-1 mt-1">
+                <li><strong>Ordenar diagramas:</strong> Por <em>Grados (I, ii, IV, V)</em>, por <em>Tipo (Mayores, Menores, Dism.)</em> o por orden de aparición en la canción.</li>
+                <li><strong>Cambiar voicing y escuchar:</strong> Usa <strong>‹ ›</strong> para cambiar de inversión o forma, presiona <strong>▶</strong> (rasgueo/acorde) o <strong>🎵</strong> (arpegio) para escucharlo, o toca cualquier acorde en la letra para abrir la guía completa.</li>
+              </ul>`
+            },
+            {
+              t:'4. Cómo leer los Compases Visuales (Instrumental)',
+              b:`<div class="space-y-2">
+                <p>Las partes instrumentales muestran cajas de compases fáciles de seguir a primera vista:</p>
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-lg border border-slate-200">
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs" style="grid-template-columns:repeat(4,minmax(0,auto))">
+                    <span class="inline-flex items-baseline gap-1 font-bold text-indigo-700" style="grid-column:span 3">G <span class="text-slate-400 font-extrabold">· ·</span></span>
+                    <span class="font-bold text-indigo-700">D</span>
+                  </div>
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs justify-center font-bold text-slate-500">%</div>
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs" style="grid-template-columns:repeat(4,minmax(0,auto))">
+                    <span class="font-bold text-indigo-700">C</span>
+                    <span class="text-[10px] font-bold px-1.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200">2 comp.</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-600">• <strong>Puntitos (·):</strong> Cada punto suma <strong>+1 tiempo</strong> al acorde anterior (ej. <code>G · ·</code> = 3 tiempos, <code>D</code> = 1 tiempo). • <strong>½ / ¼ / ¾:</strong> Fracciones de tiempo. • <strong>%:</strong> Repetir compás anterior. • <strong>2 comp.:</strong> Mantener el acorde varios compases.</p>
+              </div>`
+            },
+            {
+              t:'5. Lectura Cómoda en Escenario y Exportar',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>🎯 Solo cuerpo al bajar:</strong> Al hacer scroll hacia abajo oculta las barras, título y diagramas para dejar únicamente el cifrado en pantalla. Aparecerá una píldora flotante abajo a la derecha para volver a mostrar controles o subir.</li>
+                <li><strong>Personalización:</strong> <strong>🌙 Escenario</strong> (fondo oscuro), <strong>📑 2 Cols</strong>, tamaño de letra (<strong>A- / A+</strong>), tamaño de acordes (<strong>S / M / L</strong>) y espaciado entre líneas (<strong>↕</strong>).</li>
+                <li><strong>Exportar:</strong> <strong>📽️ Proyector</strong> (letras limpias), <strong>📄 PDF / Imprimir</strong>, <strong>🎵 ChordPro (.cho)</strong>, <strong>📝 .txt</strong> y <strong>💬 WhatsApp</strong>.</li>
+              </ul>`
+            }
+          ],
+          syntax: [
+            {
+              t:'1. Tabla Visual de Compases y Tiempos',
+              b:`<div class="space-y-2">
+                <p>Todo lo que va entre barras <code>| ... |</code> en una línea instrumental se dibuja como compases visuales:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 font-mono text-[11px] space-y-1.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-sans font-bold">Escribes en el editor</div>
+                    <div><span class="text-emerald-300">| [G] | [D] |</span></div>
+                    <div><span class="text-emerald-300">| [G] · · [D] |</span></div>
+                    <div><span class="text-emerald-300">| [Em](2½t) [D](1½t) |</span></div>
+                    <div><span class="text-emerald-300">| [C] (2c) | % |</span></div>
+                    <div><span class="text-emerald-300">||: | [G] | [C] | :|| (x2)</span></div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] space-y-1.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Qué significa</div>
+                    <div>• <strong>Un acorde por compás:</strong> 1 compás completo cada uno.</div>
+                    <div>• <strong>Puntitos (<code>·</code>):</strong> <code>G</code> dura 3 tiempos (1 + 2 puntos) y <code>D</code> dura 1 tiempo.</div>
+                    <div>• <strong>Tiempos con fracción:</strong> <code>(2½t)</code> o <code>(½t)</code> muestra tiempos exactos con corcheas/puntillos.</div>
+                    <div>• <strong><code>(2c)</code> y <code>%</code>:</strong> <code>C</code> por 2 compases, y luego repetir compás.</div>
+                    <div>• <strong><code>||: ... :|| (x2)</code>:</strong> Repetir esa vuelta 2 veces.</div>
+                  </div>
+                </div>
+              </div>`
+            },
+            {
+              t:'2. Chuleta Rápida de Todo el Cifrado',
+              b:`<div class="bg-slate-900 text-slate-100 rounded-lg p-3 font-mono text-[11px] space-y-1.5">
+                <div><span class="text-amber-300"># Coro (x2)</span> <span class="text-slate-400 font-sans">→ Título de sección con indicador de repetición</span></div>
+                <div><span class="text-amber-300">El es[G]plendor de un [G/B]Rey</span> <span class="text-slate-400 font-sans">→ Acorde sobre la sílaba exacta</span></div>
+                <div><span class="text-amber-300">&gt; Suave (p) · Piano + Pads</span> <span class="text-slate-400 font-sans">→ Línea de dinámica para la banda</span></div>
+                <div><span class="text-amber-300">((■ Corte))</span> <span class="text-slate-400 font-sans">→ Indicación puntual dentro de una línea o compás</span></div>
+                <div><span class="text-amber-300">||: ... :|| (x3)</span> <span class="text-slate-400 font-sans">→ Bloque repetido (también con los botones x2, x3, x4...)</span></div>
+                <div><span class="text-amber-300">@tono: Ab</span> <span class="text-slate-400 font-sans">→ Modulación / cambio de tono (se transporta automáticamente)</span></div>
+                <div><span class="text-amber-300">---</span> <span class="text-slate-400 font-sans">→ Salto de página al imprimir o exportar a PDF</span></div>
+              </div>`
+            }
           ],
           editor: [
-            {t:'1. Desbloquear el Modo Editor',b:'Haz clic en <strong>🔒 Editar</strong> e inicia sesión con tu correo y contraseña autorizados. Esto habilita el panel Editor, Guardar, Copiar, creación de Listas, importación de Backups y <strong>📊 Google Sheets</strong>.'},
-            {t:'2. Editor Visual de Compases (Instrumental)',b:'Usa <strong>🎹 Armar Compases y Tiempos</strong> para crear intros, solos o puentes instrumentales con figuras musicales (redonda, blanca, negra, corchea, puntillos, varios compases) o plantillas rítmicas. También puedes tocar el ícono <strong>✏️</strong> junto a cualquier fila de compases para editarla visualmente.'},
-            {t:'3. Importar desde Google Sheets y Auto-completar',b:'En <strong>📚 Biblioteca → 📊 Google Sheets</strong> puedes importar tu hoja de cálculo (por enlace público, `.csv` o pegado directo), completando solo campos vacíos y buscando automáticamente letras/BPM faltantes. Dentro del Editor, <strong>✨ Auto-completar</strong> hace lo mismo canción por canción con <strong>🔒 Protección</strong> de campos manuales.'},
-            {t:'4. Chuleta rápida de sintaxis',b:'<div class="bg-slate-900 text-slate-100 rounded-lg p-2.5 font-mono text-[11px] space-y-1 mt-1"><div><span class="text-amber-300"># Coro (x2)</span> → Sección con indicador de repetición</div><div><span class="text-amber-300">El es[G]plendor de un [G/B]Rey</span> → Acorde entre corchetes sobre la sílaba</div><div><span class="text-amber-300">| [G] · · [D] | % | [C] (2c) |</span> → Compases: "·" = 1 tiempo extra, "%" = repetir compás, "(2c)" = 2 compases</div><div><span class="text-amber-300">&gt; Suave (p) · Piano + Pads</span> → Indicación de dinámica para la banda</div><div><span class="text-amber-300">((■ Corte))</span> → Indicación puntual dentro de la línea</div><div><span class="text-amber-300">||: ... :|| (x3)</span> → Bloque repetido (usa los botones x2, x3, x4...)</div><div><span class="text-amber-300">@tono: Ab</span> → Modulación / cambio de tono (se transporta junto a la canción)</div><div><span class="text-amber-300">---</span> → Salto de página al exportar a PDF</div></div>'}
+            {
+              t:'1. Desbloquear Edición y Auto-completar Canción',
+              b:`<div class="space-y-1.5">
+                <p>Haz clic en <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white font-semibold">🔒 Editar</span> arriba a la derecha e inicia sesión. Esto habilita el Editor, Guardar, Copiar, Listas, Backup Import y Google Sheets.</p>
+                <p>• <strong>✨ Auto-completar:</strong> Busca letra en <em>LRCLIB</em> y BPM en <em>Deezer</em>, o pega datos copiados de <em>Tunebat</em> para extraer Tono, BPM y Compás. Los campos ya llenados quedan con candado <strong>🔒 Protegido</strong> para que nunca sobrescribas tu trabajo manual.</p>
+              </div>`
+            },
+            {
+              t:'2. Editor Visual de Compases (🎹)',
+              b:`<div class="space-y-1.5">
+                <p>Presiona <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">🎹 Armar Compases y Tiempos</span> para crear líneas instrumentales sin escribir corchetes a mano:</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                  <li>Usa <strong>⚡ Plantillas rápidas</strong> (<code>[ 2t | 2t ]</code>, <code>[ 3t | 1t ]</code>...) o elige duración en compases (1 a 8) o figuras musicales (<code>𝅝</code>, <code>𝅗𝅥</code>, <code>𝅘𝅥</code>, <code>𝅘𝅥𝅮</code>...).</li>
+                  <li>Haz clic sobre cualquier acorde dentro del compás para ajustar sus tiempos (<code>-½t</code>, <code>+½t</code>) o agregar marcas (<code>◇ Sostener</code>, <code>■ Corte</code>, <code>&lt; Anticipo</code>).</li>
+                  <li>Para modificar una fila ya creada, toca el botón <strong>✏️</strong> que aparece al lado derecho del compás en la vista previa.</li>
+                </ul>
+              </div>`
+            },
+            {
+              t:'3. Constructor de Acordes, Modulación y Links por App',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Acordes rápidos y Modulación (<code>@tono:</code>):</strong> Los botones de acordes rápidos detectan el tono donde está tu cursor. Si seleccionas un coro y aplicas una modulación, ¡los acordes seleccionados se transportan solos!</li>
+                <li><strong>Links de referencia:</strong> Agrega links de YouTube, Spotify, Apple Music, MultiTracks, CifraClub, etc., y cada uno tomará automáticamente el ícono y color de su plataforma.</li>
+              </ul>`
+            },
+            {
+              t:'4. Listas (Setlists), Fechas Automáticas y Google Sheets',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Auto-nombre de Lista:</strong> Al elegir una fecha al crear una lista, el nombre se llena solo (ej. <em>Domingo 3 de Enero de 2027</em>). Si escribes un nombre propio, se respeta.</li>
+                <li><strong>Selector tipo Biblioteca:</strong> Dentro de cada lista puedes buscar, ordenar por menos tocadas y abrir/cerrar carpetas por artista. Las fechas de <strong>Domingo</strong> o <strong>Jueves</strong> actualizan automáticamente el historial de cada canción.</li>
+                <li><strong>📊 Google Sheets / CSV:</strong> En <em>Biblioteca → Google Sheets</em> puedes importar hojas de cálculo compartidas (o pegar celdas / subir <code>.csv</code>), rellenar campos vacíos y buscar letras/BPM faltantes en lote.</li>
+              </ul>`
+            }
           ]
         }
       },
       en: {
         tabs: [
-          {id:'new', label:'👋 New Users'},
-          {id:'reader', label:'🎸 Readers / Band'},
+          {id:'new', label:'👋 Getting Started'},
+          {id:'reader', label:'🎸 Musicians / Readers'},
+          {id:'syntax', label:'🎹 Measures & Syntax'},
           {id:'editor', label:'✏️ Editors'}
         ],
         sections: {
           new: [
-            {t:'1. What is WorshipChart Pro?',b:'An all-in-one worship chord chart, setlist, and cloud sync tool for your church, with offline local storage (IndexedDB) and real-time sync.'},
-            {t:'2. Connect to Your Church Cloud',b:'Click <strong>☁️ Local</strong> in the top bar and enter your church secret code (or open the shared invite link with <code>?church=your-code</code>). Songs and setlists stay synced across devices.'},
-            {t:'3. Browse Library & Setlists',b:'• <strong>📚 Library:</strong> Search by title, artist, or key. When sorted by <em>A-Z Artist</em>, click any artist header to expand or collapse its songs.<br>• <strong>📅 Setlists:</strong> Open Sunday or Thursday service orders in one click.'},
-            {t:'4. Install as an App (PWA)',b:'Use the <strong>📲 Get App</strong> button in the top bar to install on iPhone, iPad, Android, or PC, or to copy an install link that includes your church code.'}
+            {
+              t:'1. What is WorshipChart Pro?',
+              b:'An all-in-one worship chord chart, setlist, and live service platform. It works <strong>offline</strong> using local storage (IndexedDB) and also syncs in <strong>real time via the cloud</strong> across your team.'
+            },
+            {
+              t:'2. Connect to Your Church Cloud',
+              b:`<div class="space-y-1.5">
+                <p>Click <span class="px-1.5 py-0.5 rounded bg-indigo-900 text-white font-semibold">☁️ Local</span> in the top bar and enter your secret church code, or open a shared invite link containing <code>?church=your-code</code>.</p>
+                <p class="text-[11px] text-slate-500">Once connected, songs, keys, and setlists stay synced automatically on every device.</p>
+              </div>`
+            },
+            {
+              t:'3. Browse Library & Setlists',
+              b:`<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                  <p class="font-bold text-indigo-900 mb-1">📚 Library</p>
+                  <p>Search by title, artist, or key. Sort by <strong>A-Z Song</strong>, <strong>A-Z Artist</strong> (collapsible artist folders), <strong>Recent</strong>, or <strong>Least played</strong> (Sun/Thu).</p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                  <p class="font-bold text-amber-900 mb-1">📅 Setlists</p>
+                  <p>Open any service order in <strong>🎸 Live</strong> (one song at a time), <strong>📜 View All</strong> (entire service on 1 scrollable page), or <strong>📄 PDF</strong>.</p>
+                </div>
+              </div>`
+            },
+            {
+              t:'4. Install as an App (iPhone, iPad, Android & PC)',
+              b:`Click <span class="px-1.5 py-0.5 rounded bg-violet-700 text-white font-semibold">📲 Get App</span> in the top bar for platform instructions or to send a WhatsApp install link that already includes your church code.`
+            }
           ],
           reader: [
-            {t:'1. Switch Notation Anytime',b:'Toggle instantly between <strong>Chords (C, G/B)</strong>, <strong>Roman (I, V/VII)</strong>, <strong>Nashville (1, 5/7)</strong>, or <strong>Lyrics Only</strong>. Your display preferences (notation, sizing, columns, stage mode, diagrams, and voicings) are saved locally on your device.'},
-            {t:'2. Transpose & Capo',b:'Use <strong>- / +</strong> under <em>Transpose</em> and pick a <strong>Capo</strong> fret. These changes apply only to your screen without modifying the saved chart.'},
-            {t:'3. Organized Diagrams & Realistic Audio',b:'Enable <strong>Top diagrams (🎸 Guitar / 🎹 Piano)</strong>. Sort them by <strong>Degrees (I, ii, IV, V)</strong>, <strong>Type (Major, Minor, Dim)</strong>, or song order. Use <strong>‹ ›</strong> to pick voicings/inversions and press <strong>▶ / 🎵</strong> to listen.'},
-            {t:'4. Live Mode, Focus on Scroll & Export',b:'• <strong>🎯 Body only on scroll:</strong> Hides top bars, title, and diagrams when scrolling down so only the lyrics & chords fill your screen.<br>• <strong>📅 Setlists → Live / View All:</strong> Step song by song or view the entire service on 1 scrollable page.<br>• <strong>🌙 Stage / 📑 2 Cols / A- A+ / ↕:</strong> Customize dark mode, layout, and spacing.<br>• <strong>📽️ Projector / 📄 PDF / 💬 WhatsApp:</strong> Clean lyrics for slides, print-ready PDF, or WhatsApp text.'}
+            {
+              t:'1. Instant Notation Switching (Non-Destructive)',
+              b:`Switch anytime between <strong>Chords (C, G/B)</strong>, <strong>Roman (I, V/VII)</strong>, <strong>Nashville (1, 5/7)</strong>, or <strong>Lyrics Only</strong>. Minor keys include a <em>Minor</em> toggle (Relative Major <code>vi</code> vs Tonic Minor <code>i</code>). All display settings save locally to your device.`
+            },
+            {
+              t:'2. Transpose, Capo & Live Setlist Navigation',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Transpose (- / +) & Capo:</strong> Match your vocal range or pick an acoustic guitar capo fret without changing the saved chart.</li>
+                <li><strong>Inside Setlists:</strong> In <em>📜 All in 1 page</em> mode, use the quick jump pills at the top to scroll straight to any song or transpose the full setlist.</li>
+              </ul>`
+            },
+            {
+              t:'3. Top Diagrams, Voicings & Realistic Audio',
+              b:`Enable <strong>Top diagrams</strong> for <strong>🎸 Guitar (CAGED)</strong> or <strong>🎹 Piano</strong>:
+              <ul class="list-disc pl-4 space-y-1 mt-1">
+                <li><strong>Sort diagrams:</strong> By <em>Degrees (I, ii, IV, V)</em>, <em>Type (Major, Minor, Dim)</em>, or song appearance order.</li>
+                <li><strong>Voicings & Playback:</strong> Use <strong>‹ ›</strong> to switch inversions/shapes, press <strong>▶</strong> (strum/chord) or <strong>🎵</strong> (arpeggio) to listen, or click any chord in the lyrics to inspect all voicings.</li>
+              </ul>`
+            },
+            {
+              t:'4. How to Read Visual Measures (Instrumental)',
+              b:`<div class="space-y-2">
+                <p>Instrumental bars appear as proportional measure boxes that are easy to sight-read:</p>
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-lg border border-slate-200">
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs" style="grid-template-columns:repeat(4,minmax(0,auto))">
+                    <span class="inline-flex items-baseline gap-1 font-bold text-indigo-700" style="grid-column:span 3">G <span class="text-slate-400 font-extrabold">· ·</span></span>
+                    <span class="font-bold text-indigo-700">D</span>
+                  </div>
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs justify-center font-bold text-slate-500">%</div>
+                  <div class="measure-box bg-slate-50 border-slate-300 text-xs" style="grid-template-columns:repeat(4,minmax(0,auto))">
+                    <span class="font-bold text-indigo-700">C</span>
+                    <span class="text-[10px] font-bold px-1.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200">2 bars</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-600">• <strong>Dots (·):</strong> Each dot adds <strong>+1 beat</strong> to the chord (e.g. <code>G · ·</code> = 3 beats, <code>D</code> = 1 beat). • <strong>½ / ¼ / ¾:</strong> Beat fractions. • <strong>%:</strong> Repeat previous bar. • <strong>2 bars:</strong> Hold for multiple measures.</p>
+              </div>`
+            },
+            {
+              t:'5. Comfortable Stage Reading & Export',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>🎯 Body only on scroll:</strong> Automatically hides toolbars, header, and diagrams when scrolling down so only the lyrics & chords remain on screen. A floating pill lets you restore controls anytime.</li>
+                <li><strong>Customize:</strong> <strong>🌙 Stage</strong> (dark mode), <strong>📑 2 Cols</strong>, font size (<strong>A- / A+</strong>), chord size (<strong>S / M / L</strong>), and line spacing (<strong>↕</strong>).</li>
+                <li><strong>Export:</strong> <strong>📽️ Projector</strong> (clean lyrics), <strong>📄 PDF / Print</strong>, <strong>🎵 ChordPro (.cho)</strong>, <strong>📝 .txt</strong>, and <strong>💬 WhatsApp</strong>.</li>
+              </ul>`
+            }
+          ],
+          syntax: [
+            {
+              t:'1. Visual Measures & Beats Reference',
+              b:`<div class="space-y-2">
+                <p>Anything placed between pipe bars <code>| ... |</code> on an instrumental line renders as visual measure boxes:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-lg bg-slate-900 text-slate-100 font-mono text-[11px] space-y-1.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-sans font-bold">Type in editor</div>
+                    <div><span class="text-emerald-300">| [G] | [D] |</span></div>
+                    <div><span class="text-emerald-300">| [G] · · [D] |</span></div>
+                    <div><span class="text-emerald-300">| [Em](2½t) [D](1½t) |</span></div>
+                    <div><span class="text-emerald-300">| [C] (2c) | % |</span></div>
+                    <div><span class="text-emerald-300">||: | [G] | [C] | :|| (x2)</span></div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] space-y-1.5">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Meaning</div>
+                    <div>• <strong>Single chord per bar:</strong> 1 full measure each.</div>
+                    <div>• <strong>Dots (<code>·</code>):</strong> <code>G</code> lasts 3 beats (1 + 2 dots) and <code>D</code> lasts 1 beat.</div>
+                    <div>• <strong>Fractional beats:</strong> <code>(2½t)</code> or <code>(½t)</code> shows exact eighth/dotted durations.</div>
+                    <div>• <strong><code>(2c)</code> &amp; <code>%</code>:</strong> Hold <code>C</code> for 2 bars, then repeat previous bar.</div>
+                    <div>• <strong><code>||: ... :|| (x2)</code>:</strong> Repeat this instrumental phrase twice.</div>
+                  </div>
+                </div>
+              </div>`
+            },
+            {
+              t:'2. Complete Chart Syntax Cheat Sheet',
+              b:`<div class="bg-slate-900 text-slate-100 rounded-lg p-3 font-mono text-[11px] space-y-1.5">
+                <div><span class="text-amber-300"># Chorus (x2)</span> <span class="text-slate-400 font-sans">→ Section header with repeat badge</span></div>
+                <div><span class="text-amber-300">How [G]great is our [D/F#]God</span> <span class="text-slate-400 font-sans">→ Bracketed chords placed above exact syllables</span></div>
+                <div><span class="text-amber-300">&gt; Soft (p) · Keys + Pads</span> <span class="text-slate-400 font-sans">→ Band dynamic cue line</span></div>
+                <div><span class="text-amber-300">((■ Break))</span> <span class="text-slate-400 font-sans">→ Inline cue inside a lyric or measure</span></div>
+                <div><span class="text-amber-300">||: ... :|| (x3)</span> <span class="text-slate-400 font-sans">→ Repeat block (use x2, x3, x4... buttons)</span></div>
+                <div><span class="text-amber-300">@key: Ab</span> <span class="text-slate-400 font-sans">→ Key change / modulation (auto-transposes)</span></div>
+                <div><span class="text-amber-300">---</span> <span class="text-slate-400 font-sans">→ PDF page break</span></div>
+              </div>`
+            }
           ],
           editor: [
-            {t:'1. Unlock Editor Mode',b:'Click <strong>🔒 Edit</strong> and sign in with an authorized email and password. This unlocks the Song Editor, Save, Copy, Setlist creation, JSON Backup Import, and <strong>📊 Google Sheets</strong>.'},
-            {t:'2. Visual Measure Studio (Instrumental)',b:'Click <strong>🎹 Visual Measure & Beat Studio</strong> to build intros, solos, or instrumental bridges using real rhythmic note values, multi-bar durations, or 1-click rhythmic templates. Click <strong>✏️</strong> next to any measure row to edit it visually.'},
-            {t:'3. Google Sheets Bulk Import & Safe Auto-fill',b:'In <strong>📚 Library → 📊 Google Sheets</strong> you can import your spreadsheet (via public link, `.csv`, or direct paste), safely filling only empty fields and optionally fetching missing lyrics/BPM. Inside the Editor, <strong>✨ Auto-fill</strong> does the same per song with <strong>🔒 Protected</strong> manual fields.'},
-            {t:'4. Syntax Cheat Sheet',b:'<div class="bg-slate-900 text-slate-100 rounded-lg p-2.5 font-mono text-[11px] space-y-1 mt-1"><div><span class="text-amber-300"># Chorus (x2)</span> → Section badge with repeat count</div><div><span class="text-amber-300">How [G]great is our [D/F#]God</span> → Bracketed chords above lyrics</div><div><span class="text-amber-300">| [G] · · [D] | % | [C] (2c) |</span> → Bars: "·" = +1 beat hold, "%" = repeat bar, "(2c)" = 2 bars</div><div><span class="text-amber-300">&gt; Soft (p) · Keys + Pads</span> → Band dynamic cue line</div><div><span class="text-amber-300">((■ Break))</span> → Inline band cue</div><div><span class="text-amber-300">||: ... :|| (x3)</span> → Repeat block (use x2, x3, x4 buttons)</div><div><span class="text-amber-300">@key: Ab</span> → Modulation / key change (auto-transposes)</div><div><span class="text-amber-300">---</span> → PDF page break</div></div>'}
+            {
+              t:'1. Unlock Editor & Safe Auto-fill',
+              b:`<div class="space-y-1.5">
+                <p>Click <span class="px-1.5 py-0.5 rounded bg-slate-800 text-white font-semibold">🔒 Edit</span> and sign in to unlock the Editor, Save, Copy, Setlists, JSON Import, and Google Sheets.</p>
+                <p>• <strong>✨ Auto-fill:</strong> Fetches lyrics from <em>LRCLIB</em> and BPM from <em>Deezer</em>, or parses pasted text from <em>Tunebat</em> (Key, BPM, Time Sig). Already filled fields show <strong>🔒 Protected</strong> so manual edits are never overwritten.</p>
+              </div>`
+            },
+            {
+              t:'2. Visual Measure Studio (🎹)',
+              b:`<div class="space-y-1.5">
+                <p>Click <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">🎹 Visual Measure &amp; Beat Studio</span> to build instrumental sections visually:</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                  <li>Pick <strong>⚡ Quick templates</strong> (<code>[ 2t | 2t ]</code>, <code>[ 3t | 1t ]</code>...) or select durations in bars (1–8) or rhythmic note values (<code>𝅝</code>, <code>𝅗𝅥</code>, <code>𝅘𝅥</code>, <code>𝅘𝅥𝅮</code>...).</li>
+                  <li>Click any chord inside a bar to fine-tune beats (<code>-½t</code>, <code>+½t</code>) or add cues (<code>◇ Hold</code>, <code>■ Break</code>, <code>&lt; Push</code>).</li>
+                  <li>Click the <strong>✏️</strong> button next to any measure row in the live preview to reopen and edit it visually.</li>
+                </ul>
+              </div>`
+            },
+            {
+              t:'3. Chord Builder, Key Modulation & App-Colored Links',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Quick Key Chords &amp; Modulation (<code>@key:</code>):</strong> Quick chord buttons adapt automatically to the key at your cursor. Select text before inserting a modulation to transpose those chords automatically.</li>
+                <li><strong>Reference Links:</strong> Add YouTube, Spotify, Apple Music, MultiTracks, or chord site links—each gets its platform icon and color automatically.</li>
+              </ul>`
+            },
+            {
+              t:'4. Setlists, Auto Date Naming & Google Sheets',
+              b:`<ul class="list-disc pl-4 space-y-1">
+                <li><strong>Auto Setlist Name:</strong> Picking a date automatically formats the setlist name (e.g. <em>Sunday, January 3, 2027</em>) unless you type a custom name.</li>
+                <li><strong>Library-style Song Picker:</strong> Search, sort by least played, and expand/collapse artist folders right inside the setlist editor. <strong>Sunday</strong> or <strong>Thursday</strong> dates automatically update each song's play history.</li>
+                <li><strong>📊 Google Sheets / CSV:</strong> In <em>Library → Google Sheets</em>, import shared sheets (or <code>.csv</code> / pasted cells), fill empty fields safely, and auto-fetch missing lyrics/BPM.</li>
+              </ul>`
+            }
           ]
         }
       }
@@ -880,7 +1145,6 @@
 
     function renderMeasureModal(){
       const tot=getBeatsPerMeasure(msState.timeSig),ak=msState.activeKey;
-      // 1. Tira de compases
       $('msBarsGrid').innerHTML=msState.bars.map((bar,bi)=>{
         const isCur=bi===msState.barIdx,sum=getBarBeatsSum(bar),isFull=Math.abs(sum-tot)<0.01,isOver=sum>tot+0.01;
         const borderCls=isCur?'border-indigo-500 ring-2 ring-indigo-200 bg-white':'border-slate-200 bg-white/90 hover:border-slate-300';
@@ -911,7 +1175,6 @@
         </div>`;
       }).join('');
 
-      // Inspector de slot seleccionado
       const insp=$('msSlotInspector'),curBar=msState.bars[msState.barIdx],curSlot=curBar&&msState.slotIdx>=0?curBar.items[msState.slotIdx]:null;
       if(curSlot){
         insp.classList.remove('hidden');
@@ -929,11 +1192,9 @@
         </div>`;
       }else insp.classList.add('hidden');
 
-      // 2. Plantillas rápidas según compás
       const tpls=tot===3?[[3],[2,1],[1,2],[1,1,1],[1.5,1.5]]:(tot===6?[[6],[3,3],[4,2],[2,2,2],[3,2,1]]:(tot===2?[[2],[1,1],[1.5,0.5]]:(tot===4?[[4],[2,2],[3,1],[1,3],[2,1,1],[1.5,2.5],[1,1,1,1]]:[[tot],[Math.ceil(tot/2),Math.floor(tot/2)]])));
       $('msTemplatesRow').innerHTML=tpls.map(arr=>`<button type="button" onclick="msApplyTemplate(${JSON.stringify(arr)})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">[ ${arr.map(x=>formatBeatNum(x)+'t').join(' | ')} ]</button>`).join('');
 
-      // 3. Duraciones (compases y figuras)
       const barDurs=[[1,i18n[lang].msFullBar],[2,`2 ${i18n[lang].msMultiBar}`],[3,`3 ${i18n[lang].msMultiBar}`],[4,`4 ${i18n[lang].msMultiBar}`],[8,`8 ${i18n[lang].msMultiBar}`]];
       $('msDurBarsRow').innerHTML=`<span class="text-[10.5px] font-bold text-emerald-900 mr-1">${i18n[lang].msBarWord}:</span>`+barDurs.map(([v,lbl])=>{
         const act=msState.durKind==='bars'&&msState.durVal===v;
@@ -947,7 +1208,6 @@
       }).join('');
       $('msSelectedDurLabel').textContent=msState.durKind==='bars'?(msState.durVal===1?i18n[lang].msFullBar:`${msState.durVal} ${i18n[lang].msMultiBar}`):`${formatBeatNum(msState.durVal)}t`;
 
-      // 4. Acordes del tono
       const inf=getKeyInfo(ak),sI=inf.isMinor?(inf.rootIdx+3)%12:inf.rootIdx;
       const pat=[[0,''],[2,'m7'],[4,'m7'],[5,''],[7,''],[9,'m7'],[11,'m7b5'],[0,'',4],[7,'',11],[5,'',7],[7,'sus4'],[5,'maj7']];
       $('msDiatonicChords').innerHTML=pat.map(([sm,q,bs])=>{
@@ -979,7 +1239,6 @@
     function msAddItem(chordStrVal){
       const tot=getBeatsPerMeasure(msState.timeSig);
       let bar=msState.bars[msState.barIdx];
-      // Si hay un hueco seleccionado o vacío en el compás actual, lo rellena primero
       const blankIdx=msState.slotIdx>=0&&bar.items[msState.slotIdx]&&!bar.items[msState.slotIdx].chord?msState.slotIdx:bar.items.findIndex(it=>!it.chord);
       if(blankIdx!==-1){
         bar.items[blankIdx].chord=chordStrVal;
@@ -1247,14 +1506,38 @@
       navigator.clipboard.writeText(`${head}\n${i18n[lang].instWaBody.replace('{url}',url)}`);showToast(i18n[lang].toastWa);
     }
 
-    // TUTORIAL
+    // TUTORIAL MEJORADO CON BUSCADOR Y EJEMPLOS VISUALES
+    const stripHtml=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+    function selectTutTab(tabId){
+      activeTutTab=tabId;savePref('tut_tab',tabId);
+      if($('tutSearchInput'))$('tutSearchInput').value='';
+      renderTutorialModal();
+    }
     function renderTutorialModal(){
       const tc=TUTORIAL_CONTENT[lang];
-      $('tutTabs').innerHTML=tc.tabs.map(t=>`<button type="button" onclick="activeTutTab='${t.id}';savePref('tut_tab','${t.id}');renderTutorialModal();" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${t.id===activeTutTab?'bg-indigo-600 text-white border-indigo-600':'bg-slate-50 text-slate-700 hover:bg-indigo-50 border-slate-200'}">${t.label}</button>`).join('');
-      const items=tc.sections[activeTutTab]||[];
-      $('tutBody').innerHTML=items.map(it=>`<div class="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1"><h4 class="font-bold text-sm text-indigo-950">${it.t}</h4><div>${it.b}</div></div>`).join('');
+      if(!tc.tabs.some(t=>t.id===activeTutTab))activeTutTab='new';
+      const q=($('tutSearchInput')?.value||'').trim().toLowerCase();
+      $('tutTabs').innerHTML=tc.tabs.map(t=>`<button type="button" onclick="selectTutTab('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${!q&&t.id===activeTutTab?'bg-indigo-600 text-white border-indigo-600':'bg-slate-50 text-slate-700 hover:bg-indigo-50 border-slate-200'}">${t.label}</button>`).join('');
+      const body=$('tutBody');
+      if(q){
+        const hits=[];
+        tc.tabs.forEach(t=>{
+          (tc.sections[t.id]||[]).forEach(it=>{
+            if(stripHtml(it.t+' '+it.b).includes(q))hits.push({tab:t,item:it});
+          });
+        });
+        if(!hits.length){
+          body.innerHTML=`<p class="text-xs text-slate-400 text-center py-8">${esc(i18n[lang].tutNoMatch)}</p>`;
+          return;
+        }
+        body.innerHTML=`<div class="text-[11px] font-bold text-indigo-700 px-1">${esc(i18n[lang].tutSearchResults)} (${hits.length})</div>`+hits.map(h=>`<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-bold text-sm text-indigo-950">${h.item.t}</h4><button type="button" onclick="selectTutTab('${h.tab.id}')" class="px-2 py-0.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[10px] font-bold shrink-0">${h.tab.label}</button></div><div>${h.item.b}</div></div>`).join('');
+      }else{
+        const items=tc.sections[activeTutTab]||[];
+        body.innerHTML=items.map(it=>`<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5"><h4 class="font-bold text-sm text-indigo-950">${it.t}</h4><div>${it.b}</div></div>`).join('');
+      }
+      body.scrollTop=0;
     }
-    const openTutorialModal=()=>{renderTutorialModal();$('tutorialModal').classList.remove('hidden');};
+    const openTutorialModal=()=>{if($('tutSearchInput'))$('tutSearchInput').value='';renderTutorialModal();$('tutorialModal').classList.remove('hidden');};
     const closeTutorialModal=()=>$('tutorialModal').classList.add('hidden');
 
     // AUTH
