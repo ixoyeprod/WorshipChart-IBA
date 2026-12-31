@@ -106,7 +106,16 @@
           <div><label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="timeSig">Compás</label><input id="inTime" type="text" oninput="manualFields.time=Boolean(this.value.trim());render()" class="w-full border rounded-lg px-2 py-1.5 text-xs" placeholder="4/4" /></div>
         </div>
         <div class="col-span-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-2">
-          <label class="block text-xs font-semibold text-slate-600" data-i18n="refLinksLabel">Links de referencia (YouTube / Spotify / Versiones)</label>
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label class="block text-xs font-semibold text-slate-600" data-i18n="refLinksLabel">Links de referencia (YouTube / Spotify / Versiones)</label>
+            <div class="flex items-center gap-1">
+              <select id="inRefYtPref" onchange="savePref('yt_pref',this.value)" class="border border-slate-300 rounded-md px-1.5 py-0.5 text-[11px] bg-white font-semibold text-slate-600 outline-none" data-i18n-title="ytPrefTitle" title="Plataforma preferida de YouTube">
+                <option value="ytm">YT Music</option>
+                <option value="yt">YouTube</option>
+              </select>
+              <button id="btnAutoFillLinks" type="button" onclick="autoFillEditorLinks()" class="px-2 py-0.5 rounded-md bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-[11px] font-bold">✨ <span data-i18n="autoLinksBtn">Auto YT + Spotify</span></button>
+            </div>
+          </div>
           <div id="refLinksList" class="space-y-1.5"></div>
           <div class="flex flex-wrap gap-1.5">
             <input id="inRefLabelNew" type="text" class="w-28 border rounded-lg px-2 py-1 text-xs bg-white outline-none focus:ring-1 focus:ring-indigo-500" data-i18n-placeholder="refLabelPh" placeholder="Ej. Acústica" onkeydown="if(event.key==='Enter'){event.preventDefault();addRefLinkFromInput();}" />
@@ -426,6 +435,10 @@
               <input id="shAutoEnrichChk" type="checkbox" checked class="rounded text-indigo-600" />
               <span data-i18n="sheetsAutoEnrichLbl">✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan</span>
             </label>
+            <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+              <input id="shAutoLinksChk" type="checkbox" class="rounded text-indigo-600" />
+              <span data-i18n="sheetsAutoLinksLbl">🔗 Auto-completar links faltantes (YT Music y Spotify)</span>
+            </label>
           </div>
           <div id="shPreviewTable" class="overflow-x-auto border rounded-lg text-[11px]"></div>
         </div>
@@ -565,7 +578,11 @@
             </div>
             <textarea id="afDocBodyPreview" rows="8" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-slate-50 focus:bg-white outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
           </div>
-          <div class="flex flex-wrap gap-2 justify-end pt-1">
+          <div class="flex flex-wrap items-center gap-2 justify-end pt-1">
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer mr-auto">
+              <input id="afDocAutoLinksChk" type="checkbox" checked class="rounded text-emerald-600" />
+              <span data-i18n="afDocAutoLinksLbl">✨ Auto-completar links (YT Music + Spotify)</span>
+            </label>
             <button type="button" onclick="applyParsedDoc(false)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm">✓ <span data-i18n="applyEmptyFields">Aplicar a campos vacíos</span></button>
             <button type="button" onclick="applyParsedDoc(true)" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm">↻ <span data-i18n="afDocOverwriteBtn">Reemplazar todo con el documento</span></button>
           </div>
@@ -696,8 +713,8 @@
     };
 
     const i18n = {
-      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",fontSizeResetTitle:"Restablecer tamaño de texto (15px)",resetPrefsBtn:"Restablecer todo",resetPrefsTitle:"Restablecer tamaño de texto y todas las preferencias a su valor predeterminado",toastPrefsReset:"Preferencias restablecidas a valores predeterminados",importDocBtn:"Desde PDF/Doc",afTabWeb:"Buscar (LRCLIB / Deezer)",afTabDoc:"Desde Documento (PDF / Word / Texto)",afDocDropLbl:"Sube o arrastra un documento (.pdf, .docx, .txt, .cho)",afDocDropSub:"En archivos PDF lee las posiciones exactas de cada acorde sobre las sílabas.",afDocChooseBtn:"Elegir archivo",afDocPasteSummary:"O pega aquí el texto de un cifrado / hoja / página web",afDocPastePh:"Pega aquí el texto con acordes arriba de la letra, tono, BPM, secciones...",afDocAnalyzeBtn:"Analizar",afDocBodyPreviewLbl:"Vista previa del cifrado extraído (puedes ajustarlo antes de aplicar):",afDocOverwriteBtn:"Reemplazar todo con el documento",afDocReading:"Leyendo documento...",afDocOk:"Documento analizado correctamente",afDocNoPdfLib:"No se pudo cargar el lector de PDF (sin internet). Pega el texto del PDF o sube .txt / .cho.",afDocNoWordLib:"No se pudo cargar el lector de Word (.docx). Guarda como .txt / .pdf o pega el texto.",afDocEmptyPdf:"El PDF no contiene texto seleccionable (puede ser una imagen escaneada). Puedes pegar el texto OCR abajo.",afDocBadInput:"No se detectó contenido válido en el documento.",toastDocReplaced:"Canción reemplazada desde documento",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil o busca cualquier tema",tutSearchPh:"Buscar (compases, capo, sheets, audio...)",tutNoMatch:"No se encontraron temas con esa búsqueda.",tutSearchResults:"Resultados en toda la guía",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar / Importar Documento",autoFillSub:"Busca en internet (LRCLIB / Deezer) o extrae letra, acordes, tono y BPM desde un PDF, Word o texto.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes rápidos:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",openMeasureStudioBtn:"Armar Compases y Tiempos (Instrumental)",measureStudioBadge:"Editor Visual",msTitle:"Editor Visual de Compases",msSub:"Elige la duración (en compases o figuras) y toca el acorde. Los tiempos extra se ven con puntitos (·).",msBarsStripLbl:"1. Compases actuales (haz clic en un compás o acorde para ajustarlo)",msNewBar:"Compás",msClearBtn:"Limpiar",msTemplatesLbl:"⚡ Plantillas rápidas (llenan el compás seleccionado con huecos listos):",msDurLbl:"2. ¿Cuánto dura el acorde que vas a agregar?",msChordLbl:"3. Toca el acorde para agregarlo (con esa duración):",msRepeatPrev:"Rep. compás",msOtherChord:"Otro acorde:",msRepeatBlockLbl:"Repetición:",msRepNone:"Sin repetir (1x)",msCommitInsert:"Insertar en canción",msCommitUpdate:"Actualizar compases",msEmptySlot:"Elige acorde",msBarWord:"Compás",msFullBar:"1 compás",msMultiBar:"compases",msWhole:"Redonda",msDotHalf:"Blanca c/p",msHalf:"Blanca",msDotQuarter:"Negra c/p",msQuarter:"Negra",msDotEighth:"Corchea c/p",msEighth:"Corchea",msSixteenth:"Semicorchea",msCueHold:"◇ Sostener",msCueCut:"■ Corte",msCuePush:"< Anticipo",msEditRowTitle:"Editar compases visualmente",barsShort:"comp.",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: Usa "🎹 Armar Compases" o toca ✏️ sobre un compás en la vista previa.',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 3 de Enero de 2027",createSetlist:"+ Crear",addSongToSet:"Agregar",slSelectSongHint:"Selecciona una canción arriba o pulsa +",slSelectedKey:"Tono para esta lista:",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
-      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",fontSizeResetTitle:"Reset text size (15px)",resetPrefsBtn:"Reset all",resetPrefsTitle:"Reset text size and all preferences to default values",toastPrefsReset:"Preferences reset to defaults",importDocBtn:"From PDF/Doc",afTabWeb:"Search (LRCLIB / Deezer)",afTabDoc:"From Document (PDF / Word / Text)",afDocDropLbl:"Upload or drag a document (.pdf, .docx, .txt, .cho)",afDocDropSub:"For PDF files, reads exact chord positions above syllables.",afDocChooseBtn:"Choose file",afDocPasteSummary:"Or paste text from a chord sheet / document / website",afDocPastePh:"Paste text with chords above lyrics, key, BPM, sections...",afDocAnalyzeBtn:"Analyze",afDocBodyPreviewLbl:"Extracted chart preview (editable before applying):",afDocOverwriteBtn:"Replace all with document",afDocReading:"Reading document...",afDocOk:"Document parsed successfully",afDocNoPdfLib:"PDF reader failed to load (offline). Paste the PDF text or upload .txt / .cho.",afDocNoWordLib:"Word (.docx) reader failed to load. Save as .txt / .pdf or paste text.",afDocEmptyPdf:"No selectable text found in PDF (it may be a scanned image). You can paste OCR text below.",afDocBadInput:"No valid song content found in document.",toastDocReplaced:"Song replaced from document",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role or search any topic",tutSearchPh:"Search guide (measures, capo, sheets, audio...)",tutNoMatch:"No guide topics match your search.",tutSearchResults:"Results across all sections",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill / Import Document",autoFillSub:"Search online (LRCLIB / Deezer) or extract lyrics, chords, key & BPM from PDF, Word, or text.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",openMeasureStudioBtn:"Visual Measure & Beat Studio (Instrumental)",measureStudioBadge:"Visual Editor",msTitle:"Visual Measure Studio",msSub:"Pick a duration (bars or rhythmic note values) and tap a chord. Extra beats show as dots (·).",msBarsStripLbl:"1. Current measures (click any bar or chord to adjust)",msNewBar:"Bar",msClearBtn:"Clear",msTemplatesLbl:"⚡ Quick templates (pre-fill the selected bar with rhythmic slots):",msDurLbl:"2. How long does the next chord last?",msChordLbl:"3. Tap a chord to add it (with that duration):",msRepeatPrev:"Repeat bar",msOtherChord:"Other chord:",msRepeatBlockLbl:"Repeat:",msRepNone:"No repeat (1x)",msCommitInsert:"Insert into song",msCommitUpdate:"Update measures",msEmptySlot:"Pick chord",msBarWord:"Bar",msFullBar:"1 bar",msMultiBar:"bars",msWhole:"Whole",msDotHalf:"Dotted Half",msHalf:"Half",msDotQuarter:"Dotted Qtr",msQuarter:"Quarter",msDotEighth:"Dotted 8th",msEighth:"Eighth",msSixteenth:"16th",msCueHold:"◇ Hold",msCueCut:"■ Break",msCuePush:"< Push",msEditRowTitle:"Edit measures visually",barsShort:"bars",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: Use "🎹 Visual Measure Studio" or click ✏️ on any measure row in preview.',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday, January 3, 2027",createSetlist:"+ Create",addSongToSet:"Add",slSelectSongHint:"Select a song above or click +",slSelectedKey:"Key for setlist:",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
+      es:{appTitle:"WorshipChart Pro",appSubtitle:"Cifrados, Setlists y Nube para tu iglesia",focusScrollBtn:"Solo cuerpo al bajar",focusScrollTitle:"Oculta barras, título y diagramas al hacer scroll hacia abajo",focusShowControls:"Mostrar controles",focusTopBtn:"Ir arriba",fontSizeResetTitle:"Restablecer tamaño de texto (15px)",resetPrefsBtn:"Restablecer todo",resetPrefsTitle:"Restablecer tamaño de texto y todas las preferencias a su valor predeterminado",toastPrefsReset:"Preferencias restablecidas a valores predeterminados",importDocBtn:"Desde PDF/Doc",afTabWeb:"Buscar (LRCLIB / Deezer)",afTabDoc:"Desde Documento (PDF / Word / Texto)",afDocDropLbl:"Sube o arrastra un documento (.pdf, .docx, .txt, .cho)",afDocDropSub:"En archivos PDF lee las posiciones exactas de cada acorde sobre las sílabas.",afDocChooseBtn:"Elegir archivo",afDocPasteSummary:"O pega aquí el texto de un cifrado / hoja / página web",afDocPastePh:"Pega aquí el texto con acordes arriba de la letra, tono, BPM, secciones...",afDocAnalyzeBtn:"Analizar",afDocBodyPreviewLbl:"Vista previa del cifrado extraído (puedes ajustarlo antes de aplicar):",afDocOverwriteBtn:"Reemplazar todo con el documento",afDocReading:"Leyendo documento...",afDocOk:"Documento analizado correctamente",afDocNoPdfLib:"No se pudo cargar el lector de PDF (sin internet). Pega el texto del PDF o sube .txt / .cho.",afDocNoWordLib:"No se pudo cargar el lector de Word (.docx). Guarda como .txt / .pdf o pega el texto.",afDocEmptyPdf:"El PDF no contiene texto seleccionable (puede ser una imagen escaneada). Puedes pegar el texto OCR abajo.",afDocBadInput:"No se detectó contenido válido en el documento.",toastDocReplaced:"Canción reemplazada desde documento",afDocAutoLinksLbl:"✨ Auto-completar links (YT Music + Spotify)",importSheetsBtn:"Google Sheets",sheetsTitle:"Importar desde Google Sheets / CSV",sheetsSub:'Comparte tu Sheet como "Cualquier persona con el enlace (Lector)", sube un .csv o pega tus celdas.',sheetsUrlLbl:"1. Link de tu Google Sheets",sheetsFetchBtn:"Cargar Sheet",sheetsPasteSummary:"O pegar celdas copiadas directo de Google Sheets / Excel",sheetsPastePh:"Pega aquí las filas copiadas (incluyendo encabezados)...",sheetsReadBtn:"Leer",sheetsMapTitle:"2. Columnas detectadas (ajusta si hace falta)",sheetsMergeLbl:"3. Modo de importación",sheetsModeFill:"Completar vacíos + agregar nuevas (Seguro)",sheetsModeSkip:"Solo agregar canciones nuevas",sheetsAutoEnrichLbl:"✨ Buscar automáticamente letra (LRCLIB) y BPM (Deezer) si faltan",sheetsAutoLinksLbl:"🔗 Auto-completar links faltantes (YT Music y Spotify)",sheetsImportNow:"Importar a Biblioteca",stopBtn:"Detener",sheetsRowsUnit:"filas",sheetsEmptyErr:"No se detectaron filas válidas (necesita encabezados + al menos 1 canción).",sheetsBadUrl:"Link de Google Sheets inválido.",sheetsPrivErr:"No se pudo leer el Sheet. Verifica que esté compartido como 'Cualquier persona con el enlace (Lector)', o descarga .csv / pega las celdas.",sheetsNoneCol:"-- Ninguna --",sheetsDoneToast:"Importación completada",sheetsActionNew:"Nueva",sheetsActionFill:"Completar vacíos",sheetsActionSkip:"Omitir",downloadAppBtn:"Descargar App",installTitle:"Descargar / Instalar App",installSub:"Úsala como app nativa sin conexión en celular, tablet o computadora",instShareBoxTitle:"🔗 Enlace para descargar en cualquier dispositivo",instIncChurchLbl:"Incluir código de iglesia en el enlace",instChurchPh:"ej. iglesia-iba-2025",copyBtn:"Copiar",instWaBtn:"Enviar link por WhatsApp",instAlreadyApp:"✅ Ya estás usando la app instalada en este dispositivo.",instBtnNow:"📲 Instalar App en este dispositivo",instIosTitle:"🍎 Cómo instalar en iPhone / iPad (Safari)",instIosSteps:"1. Asegúrate de abrir este link en <strong>Safari</strong>.<br>2. Toca el botón <strong>Compartir</strong> (cuadro con flecha ↑).<br>3. Elige <strong>«Agregar a inicio»</strong> y confirma.",instAndroidTitle:"🤖 Cómo instalar en Android",instAndroidSteps:"1. Abre este enlace en <strong>Chrome</strong>.<br>2. Toca el menú <strong>⋮</strong> arriba a la derecha.<br>3. Elige <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla principal»</strong>.",instMacTitle:"💻 Cómo instalar en Mac (Safari)",instMacSteps:"En Safari haz clic en <strong>Archivo → Agregar al Dock</strong> (o usa Chrome/Edge → ícono Instalar en la barra de direcciones).",instDeskTitle:"💻 Cómo instalar en Windows / PC / Mac",instDeskSteps:"En <strong>Chrome o Edge</strong> haz clic en el ícono de <strong>Instalar (⊕)</strong> en la barra de direcciones, o en el menú ⋮ → <em>Guardar y compartir → Instalar</em>.",instDoneToast:"¡Instalación iniciada!",instWaTitle:"📲 *Descarga WorshipChart Pro*",instWaChurch:"Iglesia",instWaBody:"Abre este enlace en tu celular, tablet o computadora:\n{url}\n\n• *iPhone/iPad:* Ábrelo en Safari → Compartir → _Agregar a inicio_\n• *Android/PC:* Ábrelo en Chrome/Edge → _Instalar app_",tutorialBtn:"Tutorial",tutorialTitle:"Guía Rápida de Uso",tutorialSub:"Elige tu perfil o busca cualquier tema",tutSearchPh:"Buscar (compases, capo, sheets, audio...)",tutNoMatch:"No se encontraron temas con esa búsqueda.",tutSearchResults:"Resultados en toda la guía",setlists:"Listas",library:"Biblioteca",save:"Guardar",saveCopy:"Copia",shareLink:"Link",unlockEditor:"Editar",lockEditor:"Solo Lectura",authTitle:"Acceso de Editor",authHint:"Ingresa tu correo y contraseña autorizados.",emailLabel:"Correo",passwordLabel:"Contraseña",cancelBtn:"Cancelar",signInBtn:"Desbloquear",toastEditorUnlocked:"¡Modo Editor desbloqueado!",toastEditorLocked:"Modo solo lectura activado",toastNoPermission:"Correo sin permiso.",toastAuthErr:"Credenciales incorrectas.",editorTitle:"Editor de Canción",newSong:"+ Nueva",autoFillBtn:"Auto-completar",autoFillTitle:"Auto-completar / Importar Documento",autoFillSub:"Busca en internet (LRCLIB / Deezer) o extrae letra, acordes, tono y BPM desde un PDF, Word o texto.",searchSongBtn:"Buscar",searchingTxt:"Buscando en LRCLIB y Deezer...",noResultsFound:"No se encontraron coincidencias. Prueba con otro título o sin acentos.",afPromptHint:"Escribe el título de la canción y presiona Buscar.",applyEmptyFields:"Aplicar a campos vacíos",fieldProtected:"Protegido",fieldWillFill:"Se llenará si hay dato",lyricsBadge:"Letra",linksBadge:"Links",tunebatTitle:"🎯 Tono, BPM y Compás (Tunebat)",openTunebatBtn:"Buscar en Tunebat ↗",tunebatHint:"Tunebat bloquea consultas automáticas desde navegador; ábrelo y pega aquí el texto copiado (ej. Key: Ab Major, BPM: 72, 4/4) para rellenar solo los campos vacíos:",pasteTunebatPh:"Pega aquí texto de Tunebat (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extraer",toastAutoFilled:"Campos vacíos completados",toastNothingToFill:"Sin datos nuevos (o campos protegidos)",songTitle:"Título",artist:"Autor / Ministerio",key:"Tono",timeSig:"Compás",refLinksLabel:"Links de referencia (YouTube / Spotify / Versiones)",refLabelPh:"Ej. Acústica",addRefBtn:"Link",autoLinksBtn:"Auto YT + Spotify",ytPrefTitle:"Plataforma preferida de YouTube",toastLinksExact:"✓ Links agregados (YouTube / Spotify)",toastLinksMixed:"✓ Links agregados (algunos como búsqueda directa)",toastLinksSearch:"✓ Links de búsqueda agregados (YT Music / Spotify)",toastLinksAlready:"Ya tienes links de YouTube y Spotify en esta canción",toastLinksNeedTitle:"Escribe primero el título de la canción",listenRef:"Escuchar",lastSunLbl:"Último Domingo",lastThuLbl:"Último Jueves",todayBtn:"Hoy",sunShort:"Dom",thuShort:"Jue",autoSyncSun:"Domingo (Auto-actualiza)",autoSyncThu:"Jueves (Auto-actualiza)",autoSyncOther:"Otro día (Botones Dom/Jue)",markSunBtn:"✅ Domingo",markThuBtn:"✅ Jueves",toastMarkedDay:"Historial actualizado",chordBuilder:"Constructor de Acordes",chordQuality:"Tipo / Extensión",bassNote:"Bajo (/)",insertChord:"Insertar:",noBass:"Sin bajo",diatonicQuick:"Acordes rápidos:",sectionsQuick:"Secciones:",insertPageBreak:"Salto pág.",pageBreakLabel:"Salto de página",pageWord:"Página",openMeasureStudioBtn:"Armar Compases y Tiempos (Instrumental)",measureStudioBadge:"Editor Visual",msTitle:"Editor Visual de Compases",msSub:"Elige la duración (en compases o figuras) y toca el acorde. Los tiempos extra se ven con puntitos (·).",msBarsStripLbl:"1. Compases actuales (haz clic en un compás o acorde para ajustarlo)",msNewBar:"Compás",msClearBtn:"Limpiar",msTemplatesLbl:"⚡ Plantillas rápidas (llenan el compás seleccionado con huecos listos):",msDurLbl:"2. ¿Cuánto dura el acorde que vas a agregar?",msChordLbl:"3. Toca el acorde para agregarlo (con esa duración):",msRepeatPrev:"Rep. compás",msOtherChord:"Otro acorde:",msRepeatBlockLbl:"Repetición:",msRepNone:"Sin repetir (1x)",msCommitInsert:"Insertar en canción",msCommitUpdate:"Actualizar compases",msEmptySlot:"Elige acorde",msBarWord:"Compás",msFullBar:"1 compás",msMultiBar:"compases",msWhole:"Redonda",msDotHalf:"Blanca c/p",msHalf:"Blanca",msDotQuarter:"Negra c/p",msQuarter:"Negra",msDotEighth:"Corchea c/p",msEighth:"Corchea",msSixteenth:"Semicorchea",msCueHold:"◇ Sostener",msCueCut:"■ Corte",msCuePush:"< Anticipo",msEditRowTitle:"Editar compases visualmente",barsShort:"comp.",keyChangeBox:"Modulación:",keyChangeHint:"Selección transporta acordes",insertKeyChange:"Insertar",keyChangeLabel:"Cambio de tono",semitonesWord:"st",keyChangeDirective:"@tono",dynamicsTitle:"Dinámicas (Banda):",customDynPh:"Otra indicación...",addDyn:"Añadir",repeatQuick:"Repetir:",repeatOff:"1x",applyRepeat:"Aplicar",editorTip:'Tip: Usa "🎹 Armar Compases" o toca ✏️ sobre un compás en la vista previa.',viewFormat:"Mostrar:",modeStd:"Acordes (C, G/B)",modeRom:"Romanos (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Solo Letra",minorBase:"Menor:",minorRel:"Relativo (vi/6m)",minorTon:"Tónica (i/1m)",transpose:"Transportar:",reset:"Original",chordSize:"Acordes:",twoCols:"2 Cols",stageMode:"Escenario",lineSpacingTitle:"Espaciado",diagramsLbl:"Diagramas arriba:",diagOff:"Ocultos",diagGuitar:"Guitarra",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Restablecer voicings individuales",diagOrderLbl:"Orden:",ordDegree:"Grados (I, ii, IV, V)",ordQuality:"Tipo (May, Men, Dism)",ordAppear:"Orden de canción",catMajor:"Mayores",catMinor:"Menores",catDom:"Dominantes (7)",catSus:"Sus / Power",catDimAug:"Dism. / Aum.",vAuto:"Auto (Más fácil)",vOpen:"Abiertos",vShapeC:"Forma C",vShapeA:"Forma A",vShapeG:"Forma G",vShapeE:"Forma E",vShapeD:"Forma D",vAdv:"Avanzados",vRootless:"Sin tónica (M. Der.)",vWorship:"Izq. 1-5 / Worship",vInv2:"2ª Inversión",vInv1:"1ª Inversión",vRoot:"Fundamental",vShell:"Shell / Gospel",playStrumBtn:"Rasgueo",playChordBtn:"Acorde",playArpBtn:"Arpegio",playChordTitle:"Escuchar acorde / rasgueo",playArpTitle:"Escuchar arpegio",projectorBtn:"Proyector / Letras",projectorTitle:"📽️ Letras Proyector",projIncSec:"Títulos",projHideRep:"Ocultar (x2)",copyProjBtn:"Copiar Letras",toastProjCopied:"¡Letras copiadas!",exportPdf:"PDF / Imprimir",exportTxt:"Texto (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF Todo",savedSongs:"Canciones Guardadas",searchLibPh:"Buscar título, autor o tono...",sortTitle:"A-Z Canción",sortArtist:"A-Z Artista",sortRecent:"Recientes",sortLeastSun:"Menos (Dom)",sortLeastThu:"Menos (Jue)",noArtistGroup:"Sin artista",expandAllArtists:"Abrir todas",collapseAllArtists:"Cerrar todas",exportBackup:"Backup",importBackup:"Importar",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Nube sincronizada",keyLabel:"Tono",capoLabel:"Capo",romBadge:"Romanos",nnsBadge:"Nashville",lyrBadge:"Solo Letra",guitarLabel:"🎸 Guitarra (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notas",bassWord:"Bajo",lhLabel:"Izq.",rhLabel:"Der.",openPos:"Abierta",fretWord:"Traste",diffEasy:"Fácil",diffMed:"Media",diffHard:"Avanzada",formWord:"Forma",setlistsTitle:"Listas de Servicio",setlistPh:"Ej. Domingo 3 de Enero de 2027",createSetlist:"+ Crear",addSongToSet:"Agregar",slSelectSongHint:"Selecciona una canción arriba o pulsa +",slSelectedKey:"Tono para esta lista:",openLive:"Servicio",viewAllBtn:"Ver Todo",backLists:"← Volver",viewSetlist:"Ver",slSingleMode:"Una por una",slAllMode:"Todo en 1 pág.",songsWord:"canciones",prev:"Ant.",next:"Sig.",exitSetlist:"Salir",cloudTitle:"Nube Gratis",cloudHint:"Código secreto de tu iglesia para sincronizar.",cloudNoConfig:"Guardando local en IndexedDB.",churchCodeLabel:"Código Iglesia",useLocal:"Local",connectCloud:"Conectar",copyInvite:"Link equipo",toastSaved:"¡Guardada!",toastCopySaved:"¡Copia guardada!",toastBackupOk:"Backup importado",toastBackupErr:"Backup inválido",toastLink:"¡Link copiado!",toastWa:"¡Copiado para WhatsApp!",toastCloudOk:"Conectado a la nube",toastCloudErr:"Error de nube/permisos.",emptyLib:"Sin canciones.",emptySearch:"Sin resultados.",emptySetlists:"Sin listas.",confirmDel:"¿Eliminar permanentemente?",load:"Abrir",dup:"Duplicar",del:"Eliminar",sections:["Intro","Verso 1","Pre-Coro","Coro","Verso 2","Puente","Instrumental","Final"]},
+      en:{appTitle:"WorshipChart Pro",appSubtitle:"Chords, Setlists & Cloud",focusScrollBtn:"Body only on scroll",focusScrollTitle:"Hide toolbars, title & diagrams when scrolling down",focusShowControls:"Show controls",focusTopBtn:"Go to top",fontSizeResetTitle:"Reset text size (15px)",resetPrefsBtn:"Reset all",resetPrefsTitle:"Reset text size and all preferences to default values",toastPrefsReset:"Preferences reset to defaults",importDocBtn:"From PDF/Doc",afTabWeb:"Search (LRCLIB / Deezer)",afTabDoc:"From Document (PDF / Word / Text)",afDocDropLbl:"Upload or drag a document (.pdf, .docx, .txt, .cho)",afDocDropSub:"For PDF files, reads exact chord positions above syllables.",afDocChooseBtn:"Choose file",afDocPasteSummary:"Or paste text from a chord sheet / document / website",afDocPastePh:"Paste text with chords above lyrics, key, BPM, sections...",afDocAnalyzeBtn:"Analyze",afDocBodyPreviewLbl:"Extracted chart preview (editable before applying):",afDocOverwriteBtn:"Replace all with document",afDocReading:"Reading document...",afDocOk:"Document parsed successfully",afDocNoPdfLib:"PDF reader failed to load (offline). Paste the PDF text or upload .txt / .cho.",afDocNoWordLib:"Word (.docx) reader failed to load. Save as .txt / .pdf or paste text.",afDocEmptyPdf:"No selectable text found in PDF (it may be a scanned image). You can paste OCR text below.",afDocBadInput:"No valid song content found in document.",toastDocReplaced:"Song replaced from document",afDocAutoLinksLbl:"✨ Auto-fill links (YT Music + Spotify)",importSheetsBtn:"Google Sheets",sheetsTitle:"Import from Google Sheets / CSV",sheetsSub:'Share Sheet as "Anyone with the link (Viewer)", upload .csv, or paste cells.',sheetsUrlLbl:"1. Google Sheets Link",sheetsFetchBtn:"Load Sheet",sheetsPasteSummary:"Or paste cells copied directly from Google Sheets / Excel",sheetsPastePh:"Paste copied rows here (including headers)...",sheetsReadBtn:"Read",sheetsMapTitle:"2. Detected columns (adjust if needed)",sheetsMergeLbl:"3. Import mode",sheetsModeFill:"Fill empty fields + add new (Safe)",sheetsModeSkip:"Add new songs only",sheetsAutoEnrichLbl:"✨ Auto-fetch missing lyrics (LRCLIB) & BPM (Deezer)",sheetsAutoLinksLbl:"🔗 Auto-fill missing links (YT Music & Spotify)",sheetsImportNow:"Import to Library",stopBtn:"Stop",sheetsRowsUnit:"rows",sheetsEmptyErr:"No valid rows found (requires headers + at least 1 song).",sheetsBadUrl:"Invalid Google Sheets URL.",sheetsPrivErr:"Could not read Sheet. Ensure it is shared as 'Anyone with the link (Viewer)', or download .csv / paste cells.",sheetsNoneCol:"-- None --",sheetsDoneToast:"Import completed",sheetsActionNew:"New",sheetsActionFill:"Fill empty",sheetsActionSkip:"Skip",downloadAppBtn:"Get App",installTitle:"Download / Install App",installSub:"Use as a native offline app on phone, tablet, or computer",instShareBoxTitle:"🔗 Link to install on any device",instIncChurchLbl:"Include church code in link",instChurchPh:"e.g. church-code-2025",copyBtn:"Copy",instWaBtn:"Send link via WhatsApp",instAlreadyApp:"✅ You are already using the installed app on this device.",instBtnNow:"📲 Install App on this device",instIosTitle:"🍎 How to install on iPhone / iPad (Safari)",instIosSteps:"1. Open this link in <strong>Safari</strong>.<br>2. Tap <strong>Share</strong> (box with arrow ↑).<br>3. Choose <strong>«Add to Home Screen»</strong>.",instAndroidTitle:"🤖 How to install on Android",instAndroidSteps:"1. Open this link in <strong>Chrome</strong>.<br>2. Tap the <strong>⋮</strong> menu at the top right.<br>3. Choose <strong>«Install app»</strong> or <strong>«Add to Home screen»</strong>.",instMacTitle:"💻 How to install on Mac (Safari)",instMacSteps:"In Safari click <strong>File → Add to Dock</strong> (or use Chrome/Edge → Install icon in address bar).",instDeskTitle:"💻 How to install on Windows / PC / Mac",instDeskSteps:"In <strong>Chrome or Edge</strong> click the <strong>Install (⊕)</strong> icon in the address bar, or menu ⋮ → <em>Save and share → Install</em>.",instDoneToast:"Install prompt opened!",instWaTitle:"📲 *Get WorshipChart Pro*",instWaChurch:"Church",instWaBody:"Open this link on your phone, tablet, or computer:\n{url}\n\n• *iPhone/iPad:* Open in Safari → Share → _Add to Home Screen_\n• *Android/PC:* Open in Chrome/Edge → _Install app_",tutorialBtn:"Tutorial",tutorialTitle:"Quick Start Guide",tutorialSub:"Choose your role or search any topic",tutSearchPh:"Search guide (measures, capo, sheets, audio...)",tutNoMatch:"No guide topics match your search.",tutSearchResults:"Results across all sections",setlists:"Setlists",library:"Library",save:"Save",saveCopy:"Copy",shareLink:"Link",unlockEditor:"Edit",lockEditor:"View Only",authTitle:"Editor Access",authHint:"Sign in with authorized email and password.",emailLabel:"Email",passwordLabel:"Password",cancelBtn:"Cancel",signInBtn:"Unlock",toastEditorUnlocked:"Editor unlocked!",toastEditorLocked:"Read-only mode",toastNoPermission:"Email not authorized.",toastAuthErr:"Invalid credentials.",editorTitle:"Song Editor",newSong:"+ New",autoFillBtn:"Auto-fill",autoFillTitle:"Auto-fill / Import Document",autoFillSub:"Search online (LRCLIB / Deezer) or extract lyrics, chords, key & BPM from PDF, Word, or text.",searchSongBtn:"Search",searchingTxt:"Searching LRCLIB & Deezer...",noResultsFound:"No matches found. Try another title or fewer words.",afPromptHint:"Enter a song title and click Search.",applyEmptyFields:"Fill empty fields",fieldProtected:"Protected",fieldWillFill:"Will auto-fill if found",lyricsBadge:"Lyrics",linksBadge:"Links",tunebatTitle:"🎯 Key, BPM & Time Sig (Tunebat)",openTunebatBtn:"Search Tunebat ↗",tunebatHint:"Tunebat blocks direct browser requests; open it and paste the copied text here (e.g. Key: Ab Major, BPM: 72, 4/4) to fill empty fields only:",pasteTunebatPh:"Paste Tunebat text here (Key: G Major / BPM: 72 / Time Signature: 4/4)...",parsePasteBtn:"Extract",toastAutoFilled:"Empty fields updated",toastNothingToFill:"No new data (or fields protected)",songTitle:"Title",artist:"Artist / Ministry",key:"Key",timeSig:"Time",refLinksLabel:"Reference links (YouTube / Spotify / Versions)",refLabelPh:"e.g. Acoustic",addRefBtn:"Link",autoLinksBtn:"Auto YT + Spotify",ytPrefTitle:"Preferred YouTube platform",toastLinksExact:"✓ Links added (YouTube / Spotify)",toastLinksMixed:"✓ Links added (some as direct search)",toastLinksSearch:"✓ Search links added (YT Music / Spotify)",toastLinksAlready:"YouTube and Spotify links are already added",toastLinksNeedTitle:"Enter the song title first",listenRef:"Listen",lastSunLbl:"Last Sunday",lastThuLbl:"Last Thursday",todayBtn:"Today",sunShort:"Sun",thuShort:"Thu",autoSyncSun:"Sunday (Auto-updates)",autoSyncThu:"Thursday (Auto-updates)",autoSyncOther:"Other day (Sun/Thu btns)",markSunBtn:"✅ Sunday",markThuBtn:"✅ Thursday",toastMarkedDay:"History updated",chordBuilder:"Chord Builder",chordQuality:"Quality",bassNote:"Bass (/)",insertChord:"Insert:",noBass:"None",diatonicQuick:"Key chords:",sectionsQuick:"Sections:",insertPageBreak:"Page break",pageBreakLabel:"Page Break",pageWord:"Page",openMeasureStudioBtn:"Visual Measure & Beat Studio (Instrumental)",measureStudioBadge:"Visual Editor",msTitle:"Visual Measure Studio",msSub:"Pick a duration (bars or rhythmic note values) and tap a chord. Extra beats show as dots (·).",msBarsStripLbl:"1. Current measures (click any bar or chord to adjust)",msNewBar:"Bar",msClearBtn:"Clear",msTemplatesLbl:"⚡ Quick templates (pre-fill the selected bar with rhythmic slots):",msDurLbl:"2. How long does the next chord last?",msChordLbl:"3. Tap a chord to add it (with that duration):",msRepeatPrev:"Repeat bar",msOtherChord:"Other chord:",msRepeatBlockLbl:"Repeat:",msRepNone:"No repeat (1x)",msCommitInsert:"Insert into song",msCommitUpdate:"Update measures",msEmptySlot:"Pick chord",msBarWord:"Bar",msFullBar:"1 bar",msMultiBar:"bars",msWhole:"Whole",msDotHalf:"Dotted Half",msHalf:"Half",msDotQuarter:"Dotted Qtr",msQuarter:"Quarter",msDotEighth:"Dotted 8th",msEighth:"Eighth",msSixteenth:"16th",msCueHold:"◇ Hold",msCueCut:"■ Break",msCuePush:"< Push",msEditRowTitle:"Edit measures visually",barsShort:"bars",keyChangeBox:"Modulation:",keyChangeHint:"Transposes selection",insertKeyChange:"Insert",keyChangeLabel:"Key Change",semitonesWord:"st",keyChangeDirective:"@key",dynamicsTitle:"Band Cues:",customDynPh:"Custom cue...",addDyn:"Add",repeatQuick:"Repeat:",repeatOff:"1x",applyRepeat:"Apply",editorTip:'Tip: Use "🎹 Visual Measure Studio" or click ✏️ on any measure row in preview.',viewFormat:"Display:",modeStd:"Chords (C, G/B)",modeRom:"Roman (I, V/VII)",modeNns:"Nashville (1, 5/7)",modeLyr:"Lyrics Only",minorBase:"Minor:",minorRel:"Relative (vi/6m)",minorTon:"Tonic (i/1m)",transpose:"Transpose:",reset:"Original",chordSize:"Chords:",twoCols:"2 Cols",stageMode:"Stage",lineSpacingTitle:"Line spacing",diagramsLbl:"Top diagrams:",diagOff:"Off",diagGuitar:"Guitar",diagPiano:"Piano",voicingAllLbl:"Voicing:",resetOvTitle:"Reset individual voicings",diagOrderLbl:"Order:",ordDegree:"Degrees (I, ii, IV, V)",ordQuality:"Type (Maj, Min, Dim)",ordAppear:"Song order",catMajor:"Major",catMinor:"Minor",catDom:"Dominant (7)",catSus:"Sus / Power",catDimAug:"Dim / Aug",vAuto:"Auto (Easiest)",vOpen:"Open",vShapeC:"C Shape",vShapeA:"A Shape",vShapeG:"G Shape",vShapeE:"E Shape",vShapeD:"D Shape",vAdv:"Advanced",vRootless:"Rootless RH",vWorship:"LH 1-5 / Worship",vInv2:"2nd Inversion",vInv1:"1st Inversion",vRoot:"Root Position",vShell:"Shell / Gospel",playStrumBtn:"Strum",playChordBtn:"Chord",playArpBtn:"Arpeggio",playChordTitle:"Play chord / strum",playArpTitle:"Play arpeggio",projectorBtn:"Projector / Lyrics",projectorTitle:"📽️ Projector Lyrics",projIncSec:"Sections",projHideRep:"Hide (x2)",copyProjBtn:"Copy Lyrics",toastProjCopied:"Lyrics copied!",exportPdf:"PDF / Print",exportTxt:"Text (.txt)",copyWa:"WhatsApp",pdfFullSetlist:"PDF All",savedSongs:"Saved Songs",searchLibPh:"Search title, artist or key...",sortTitle:"A-Z Song",sortArtist:"A-Z Artist",sortRecent:"Recent",sortLeastSun:"Least (Sun)",sortLeastThu:"Least (Thu)",noArtistGroup:"No artist",expandAllArtists:"Expand all",collapseAllArtists:"Collapse all",exportBackup:"Backup",importBackup:"Import",storageLocalIdb:"Local (IndexedDB)",storageCloud:"Cloud synced",keyLabel:"Key",capoLabel:"Capo",romBadge:"Roman",nnsBadge:"Nashville",lyrBadge:"Lyrics Only",guitarLabel:"🎸 Guitar (CAGED)",pianoLabel:"🎹 Piano",notesWord:"Notes",bassWord:"Bass",lhLabel:"LH",rhLabel:"RH",openPos:"Open",fretWord:"Fret",diffEasy:"Easy",diffMed:"Medium",diffHard:"Advanced",formWord:"Shape",setlistsTitle:"Setlists",setlistPh:"e.g. Sunday, January 3, 2027",createSetlist:"+ Create",addSongToSet:"Add",slSelectSongHint:"Select a song above or click +",slSelectedKey:"Key for setlist:",openLive:"Live",viewAllBtn:"View All",backLists:"← Back",viewSetlist:"View",slSingleMode:"One by one",slAllMode:"All in 1 page",songsWord:"songs",prev:"Prev",next:"Next",exitSetlist:"Exit",cloudTitle:"Cloud Sync",cloudHint:"Secret church code for real-time sync.",cloudNoConfig:"Saving locally in IndexedDB.",churchCodeLabel:"Church Code",useLocal:"Local",connectCloud:"Connect",copyInvite:"Team link",toastSaved:"Saved!",toastCopySaved:"Copy saved!",toastBackupOk:"Backup imported",toastBackupErr:"Invalid backup",toastLink:"Link copied!",toastWa:"Copied for WhatsApp!",toastCloudOk:"Connected to cloud",toastCloudErr:"Cloud/permission error.",emptyLib:"No songs yet.",emptySearch:"No matches.",emptySetlists:"No setlists.",confirmDel:"Delete permanently?",load:"Open",dup:"Clone",del:"Delete",sections:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Instrumental","Outro"]}
     };
 
     const TUTORIAL_CONTENT = {
@@ -845,10 +862,10 @@
               </div>`
             },
             {
-              t:'3. Constructor de Acordes, Modulación y Links por App',
+              t:'3. Constructor de Acordes, Modulación y Links Automáticos',
               b:`<ul class="list-disc pl-4 space-y-1">
                 <li><strong>Acordes rápidos y Modulación (<code>@tono:</code>):</strong> Los botones de acordes rápidos detectan el tono donde está tu cursor. Si seleccionas un coro y aplicas una modulación, ¡los acordes seleccionados se transportan solos!</li>
-                <li><strong>Links de referencia:</strong> Agrega links de YouTube, Spotify, Apple Music, MultiTracks, CifraClub, etc., y cada uno tomará automáticamente el ícono y color de su plataforma.</li>
+                <li><strong>Links de referencia:</strong> Usa <strong>✨ Auto YT + Spotify</strong> para auto-completar los enlaces de YouTube Music (o YouTube) y Spotify de la canción, o agrega enlaces manuales (Apple Music, MultiTracks, CifraClub) con color e ícono automático.</li>
               </ul>`
             },
             {
@@ -856,7 +873,7 @@
               b:`<ul class="list-disc pl-4 space-y-1">
                 <li><strong>Auto-nombre de Lista:</strong> Al elegir una fecha al crear una lista, el nombre se llena solo (ej. <em>Domingo 3 de Enero de 2027</em>). Si escribes un nombre propio, se respeta.</li>
                 <li><strong>Selector tipo Biblioteca:</strong> Dentro de cada lista puedes buscar, ordenar por menos tocadas y abrir/cerrar carpetas por artista. Las fechas de <strong>Domingo</strong> o <strong>Jueves</strong> actualizan automáticamente el historial de cada canción.</li>
-                <li><strong>📊 Google Sheets / CSV:</strong> En <em>Biblioteca → Google Sheets</em> puedes importar hojas de cálculo compartidas (o pegar celdas / subir <code>.csv</code>), rellenar campos vacíos y buscar letras/BPM faltantes en lote.</li>
+                <li><strong>📊 Google Sheets / CSV:</strong> En <em>Biblioteca → Google Sheets</em> puedes importar hojas de cálculo compartidas (o pegar celdas / subir <code>.csv</code>), rellenar campos vacíos y buscar letras/BPM/links faltantes en lote.</li>
               </ul>`
             }
           ]
@@ -1006,10 +1023,10 @@
               </div>`
             },
             {
-              t:'3. Chord Builder, Key Modulation & App-Colored Links',
+              t:'3. Chord Builder, Key Modulation & Auto Reference Links',
               b:`<ul class="list-disc pl-4 space-y-1">
                 <li><strong>Quick Key Chords &amp; Modulation (<code>@key:</code>):</strong> Quick chord buttons adapt automatically to the key at your cursor. Select text before inserting a modulation to transpose those chords automatically.</li>
-                <li><strong>Reference Links:</strong> Add YouTube, Spotify, Apple Music, MultiTracks, or chord site links—each gets its platform icon and color automatically.</li>
+                <li><strong>Reference Links:</strong> Click <strong>✨ Auto YT + Spotify</strong> to auto-populate YouTube Music (or YouTube) and Spotify links for the song, or add manual links (Apple Music, MultiTracks, chord sites) with automatic icons and colors.</li>
               </ul>`
             },
             {
@@ -1017,7 +1034,7 @@
               b:`<ul class="list-disc pl-4 space-y-1">
                 <li><strong>Auto Setlist Name:</strong> Picking a date automatically formats the setlist name (e.g. <em>Sunday, January 3, 2027</em>) unless you type a custom name.</li>
                 <li><strong>Library-style Song Picker:</strong> Search, sort by least played, and expand/collapse artist folders right inside the setlist editor. <strong>Sunday</strong> or <strong>Thursday</strong> dates automatically update each song's play history.</li>
-                <li><strong>📊 Google Sheets / CSV:</strong> In <em>Library → Google Sheets</em>, import shared sheets (or <code>.csv</code> / pasted cells), fill empty fields safely, and auto-fetch missing lyrics/BPM.</li>
+                <li><strong>📊 Google Sheets / CSV:</strong> In <em>Library → Google Sheets</em>, import shared sheets (or <code>.csv</code> / pasted cells), fill empty fields safely, and auto-fetch missing lyrics/BPM/links.</li>
               </ul>`
             }
           ]
@@ -1079,6 +1096,7 @@
     function applyRestoredPrefsUI(){
       $('minorMode').value=loadPref('minor_mode','rel');
       $('libSortSelect').value=libSortMode;
+      if($('inRefYtPref'))$('inRefYtPref').value=loadPref('yt_pref','ytm');
       $('colBtn').classList.toggle('bg-indigo-100',twoColumns);
       const fb=$('focusScrollBtn');if(fb){fb.classList.toggle('bg-indigo-100',focusScrollEnabled);fb.classList.toggle('border-indigo-300',focusScrollEnabled);fb.classList.toggle('text-indigo-800',focusScrollEnabled);}
       const b=$('preview-container');
@@ -1416,7 +1434,7 @@
       return rows.filter(r=>r.some(c=>c.trim()!==''));
     }
     function parseSpreadsheetText(raw){
-      const firstLine=(raw||'').split(/\r?\n/)[0]||'';
+      const firstLine=(raw||'').split(/\r?\n)[0]||'';
       const tabCnt=(firstLine.match(/\t/g)||[]).length,comCnt=(firstLine.match(/,/g)||[]).length,semCnt=(firstLine.match(/;/g)||[]).length;
       return parseDelimitedRows(raw,tabCnt>comCnt&&tabCnt>0?'\t':(semCnt>comCnt&&semCnt>0?';':','));
     }
@@ -1475,17 +1493,18 @@
     const parsePastedSheetText=()=>loadParsedSheetRows(parseSpreadsheetText($('shPasteArea').value));
 
     async function enrichSongAuto(title,artist,needLyrics,needBpm){
-      const res={lyrics:'',bpm:''};
+      const res={lyrics:'',bpm:'',deezerUrl:'',isrc:''};
       if(needLyrics){try{let u=artist?`https://lrclib.net/api/search?track_name=${encodeURIComponent(title)}&artist_name=${encodeURIComponent(artist)}`:`https://lrclib.net/api/search?q=${encodeURIComponent(title)}`,r=await fetch(u),d=r.ok?await r.json():[];if((!Array.isArray(d)||!d.length)&&artist){r=await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(title+' '+artist)}`);d=r.ok?await r.json():[];}const hit=Array.isArray(d)?d.find(x=>x.plainLyrics&&x.plainLyrics.trim()):null;if(hit)res.lyrics=`# ${lang==='es'?'Verso 1':'Verse 1'}\n${hit.plainLyrics.trim()}`;}catch{}}
-      if(needBpm){try{const sr=await fetchJsonp(`https://api.deezer.com/search?q=${encodeURIComponent((title+' '+artist).trim())}&limit=2&output=jsonp`,4500),first=sr?.data?.[0];if(first?.id){const tr=await fetchJsonp(`https://api.deezer.com/track/${first.id}?output=jsonp`,4500);if(tr?.bpm>0)res.bpm=String(Math.round(tr.bpm));}}catch{}}
+      if(needBpm){try{const sr=await fetchJsonp(`https://api.deezer.com/search?q=${encodeURIComponent((title+' '+artist).trim())}&limit=2&output=jsonp`,4500),first=sr?.data?.[0];if(first?.id){const tr=await fetchJsonp(`https://api.deezer.com/track/${first.id}?output=jsonp`,4500);if(tr?.bpm>0)res.bpm=String(Math.round(tr.bpm));if(tr?.link)res.deezerUrl=tr.link;if(tr?.isrc)res.isrc=tr.isrc;}}catch{}}
       return res;
     }
     async function runSheetsImport(){
       if(!canEdit||!shRows.length)return;
       const drafts=shRows.map(rowToSongDraft).filter(Boolean);if(!drafts.length)return;
-      const mode=$('shMergeMode').value,enrich=$('shAutoEnrichChk').checked,existing=[...getSongs()];
+      const mode=$('shMergeMode').value,enrich=$('shAutoEnrichChk').checked,enrichLinks=$('shAutoLinksChk')?.checked,existing=[...getSongs()];
       shCancelImport=false;$('shRunImportBtn').disabled=true;$('shRunImportBtn').classList.add('opacity-50');$('shStopBtn').classList.remove('hidden');
       let added=0,updated=0;
+      const ytPref=loadPref('yt_pref','ytm');
       for(let i=0;i<drafts.length;i++){
         if(shCancelImport)break;
         const d=drafts[i],ex=findExistingMatch(d,existing);$('shProgressTxt').textContent=`${i+1} / ${drafts.length}: ${d.title}`;
@@ -1495,19 +1514,36 @@
           if(!merged.artist&&d.artist){merged.artist=d.artist;ch=true;}if(!merged.key&&d.key){merged.key=d.key;ch=true;}
           if(!merged.bpm&&d.bpm){merged.bpm=d.bpm;ch=true;}if(!merged.time&&d.time){merged.time=d.time;ch=true;}
           if(!merged.lastSunday&&d.lastSunday){merged.lastSunday=d.lastSunday;ch=true;}if(!merged.lastThursday&&d.lastThursday){merged.lastThursday=d.lastThursday;ch=true;}
-          const exRefs=normRefs(merged);d.refUrls.forEach(nr=>{if(!exRefs.some(er=>er.url===nr.url)){exRefs.push(nr);ch=true;}});
-          if(ch&&exRefs.length){merged.refUrls=exRefs;merged.refUrl=exRefs[0].url;}
+          let exRefs=normRefs(merged);d.refUrls.forEach(nr=>{if(!exRefs.some(er=>er.url===nr.url)){exRefs.push(nr);ch=true;}});
           const bEmpty=!merged.body||!merged.body.trim()||merged.body.trim()==='# Verso 1'||merged.body.trim()==='# Verse 1';
           if(bEmpty&&d.body){merged.body=d.body;ch=true;}
+          let dzUrl='',isrc='';
           if(enrich){
             const needL=!merged.body||!merged.body.trim()||merged.body.trim()==='# Verso 1'||merged.body.trim()==='# Verse 1',needB=!String(merged.bpm||'').trim();
-            if(needL||needB){const enr=await enrichSongAuto(merged.title,merged.artist,needL,needB);if(needL&&enr.lyrics){merged.body=enr.lyrics;ch=true;}if(needB&&enr.bpm){merged.bpm=enr.bpm;ch=true;}await new Promise(r=>setTimeout(r,150));}
+            if(needL||needB){const enr=await enrichSongAuto(merged.title,merged.artist,needL,needB);if(needL&&enr.lyrics){merged.body=enr.lyrics;ch=true;}if(needB&&enr.bpm){merged.bpm=enr.bpm;ch=true;}dzUrl=enr.deezerUrl;isrc=enr.isrc;await new Promise(r=>setTimeout(r,150));}
           }
+          if(enrichLinks){
+            const needYt=!hasYtLink(exRefs)||exRefs.some(x=>isYtUrl(x.url)&&isSearchRefUrl(x.url));
+            const needSp=!hasSpLink(exRefs)||exRefs.some(x=>isSpUrl(x.url)&&isSearchRefUrl(x.url));
+            if(needYt||needSp){
+              const lr=await resolveSongStreamingLinks(merged.title,merged.artist,{preferPlatform:ytPref,deezerUrl:dzUrl,isrc,needYt,needSp});
+              const mg=mergeStreamingLinksIntoList(exRefs,lr,needYt,needSp);
+              if(mg.changed){exRefs=mg.list;ch=true;}
+            }
+          }
+          if(ch&&exRefs.length){merged.refUrls=exRefs;merged.refUrl=exRefs[0].url;}
           if(ch){await persistSong(merged);updated++;}
         }else{
-          let body=d.body,bpm=d.bpm;
-          if(enrich&&(!body||!bpm)){const enr=await enrichSongAuto(d.title,d.artist,!body,!bpm);if(!body&&enr.lyrics)body=enr.lyrics;if(!bpm&&enr.bpm)bpm=enr.bpm;await new Promise(r=>setTimeout(r,150));}
-          const newS={id:genId('song',d.title),title:d.title,artist:d.artist,key:d.key||'G',bpm:bpm||'',time:d.time||'4/4',capo:'0',refUrls:d.refUrls,refUrl:d.refUrls[0]?.url||'',lastSunday:d.lastSunday,lastThursday:d.lastThursday,body:body||`# ${lang==='es'?'Verso 1':'Verse 1'}\n`,t:0,nm:notationMode,ls:lineSpacing,updatedAt:Date.now()};
+          let body=d.body,bpm=d.bpm,dzUrl='',isrc='',refs=[...d.refUrls];
+          if(enrich&&(!body||!bpm)){const enr=await enrichSongAuto(d.title,d.artist,!body,!bpm);if(!body&&enr.lyrics)body=enr.lyrics;if(!bpm&&enr.bpm)bpm=enr.bpm;dzUrl=enr.deezerUrl;isrc=enr.isrc;await new Promise(r=>setTimeout(r,150));}
+          if(enrichLinks){
+            const needYt=!hasYtLink(refs),needSp=!hasSpLink(refs);
+            if(needYt||needSp){
+              const lr=await resolveSongStreamingLinks(d.title,d.artist,{preferPlatform:ytPref,deezerUrl:dzUrl,isrc,needYt,needSp});
+              refs=mergeStreamingLinksIntoList(refs,lr,needYt,needSp).list;
+            }
+          }
+          const newS={id:genId('song',d.title),title:d.title,artist:d.artist,key:d.key||'G',bpm:bpm||'',time:d.time||'4/4',capo:'0',refUrls:refs,refUrl:refs[0]?.url||'',lastSunday:d.lastSunday,lastThursday:d.lastThursday,body:body||`# ${lang==='es'?'Verso 1':'Verse 1'}\n`,t:0,nm:notationMode,ls:lineSpacing,updatedAt:Date.now()};
           if(await persistSong(newS)){existing.push(newS);added++;}
         }
       }
@@ -1618,7 +1654,7 @@
     async function lockEditorMode(){canEdit=false;applyEditPermissionUI();if(fbAuth?.currentUser&&!fbAuth.currentUser.isAnonymous){try{await fbAuth.signOut();await fbAuth.signInAnonymously();}catch{}}showToast(i18n[lang].toastEditorLocked);}
 
     // INDEXEDDB
-    function openWorshipIDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open('worshipchart_pro_db',1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('songs'))d.createObjectStore('songs',{keyPath:'id'});if(!d.objectStoreNames.contains('setlists'))d.createObjectStore('setlists',{keyPath:'id'});};r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(e.target.error);});}
+    function openWorshipIDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open('worshipchart_pro_db',1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('songs'))d.createObjectStore('songs',{keyPath:'id'});if(!d.objectStoreNames.contains('setlists'))d.createObjectStore('setlists',{keyPath:'id'});};r.onsuccess=e=>res(e.target.result);r.onerror=()=>rej(r.error);});}
     const idbAll=s=>new Promise((res,rej)=>{const r=idb.transaction(s,'readonly').objectStore(s).getAll();r.onsuccess=()=>res((r.result||[]).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)));r.onerror=()=>rej(r.error);});
     const idbPut=(s,it)=>new Promise((res,rej)=>{const tx=idb.transaction(s,'readwrite');tx.objectStore(s).put(it);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});
     const idbDel=(s,id)=>new Promise((res,rej)=>{const tx=idb.transaction(s,'readwrite');tx.objectStore(s).delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});
@@ -1635,7 +1671,7 @@
     }
     const genId=(p,l)=>`${(l||p).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,28)||p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`;
 
-    // LINKS DE REFERENCIA CON COLORES POR APP
+    // LINKS DE REFERENCIA CON COLORES POR APP + AUTO-COMPLETADO YT MUSIC / SPOTIFY
     const APP_THEMES=[
       {m:u=>u.includes('music.youtube.com'),name:'YT Music',short:'YT Music',icon:'🎵',cls:'bg-red-50 hover:bg-red-100 text-red-700 border-red-300',pill:'bg-red-100 text-red-700 border-red-300'},
       {m:u=>u.includes('youtube.com')||u.includes('youtu.be'),name:'YouTube',short:'YouTube',icon:'▶',cls:'bg-red-50 hover:bg-red-100 text-red-700 border-red-300',pill:'bg-red-100 text-red-700 border-red-300'},
@@ -1671,6 +1707,152 @@
         :`<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border font-semibold inline-flex items-center gap-1 transition-colors ${ap.cls}">${ap.icon} ${esc(lb)}</a>`;
     }).join('');
 
+    const isYtUrl=u=>/youtube\.com|youtu\.be/i.test(u||'');
+    const isSpUrl=u=>/spotify\.com/i.test(u||'');
+    const isSearchRefUrl=u=>/music\.youtube\.com\/search\?|youtube\.com\/results\?|open\.spotify\.com\/search\//i.test(u||'');
+    const hasYtLink=list=>(list||[]).some(x=>isYtUrl(x.url));
+    const hasSpLink=list=>(list||[]).some(x=>isSpUrl(x.url));
+    const cleanSongQuery=t=>(t||'').replace(/\((?:ejemplo|example|live|en vivo|acoustic|ac[uú]stic[oa]|studio|official|video|lyric[s]?|version|versi[oó]n)[^)]*\)/gi,'').replace(/\s+/g,' ').trim();
+
+    async function fetchJsonTimeout(url,ms=4500){
+      const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),ms);
+      try{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)return null;return await r.json();}
+      catch{return null;}
+      finally{clearTimeout(tm);}
+    }
+    function pickBestTrackMatch(items,cleanTitle,getTitle){
+      if(!Array.isArray(items)||!items.length)return null;
+      const nt=normCmp(cleanTitle);
+      if(!nt)return items[0];
+      return items.find(it=>normCmp(getTitle(it))===nt)||items.find(it=>normCmp(getTitle(it)).includes(nt)||nt.includes(normCmp(getTitle(it))))||items[0];
+    }
+    async function resolveOdesliLinks(seedUrl){
+      if(!seedUrl)return null;
+      const api=`https://api.song.link/v1-alpha.1/links?url=${encodeURIComponent(seedUrl)}`;
+      const extract=d=>d?.linksByPlatform?{
+        ytm:d.linksByPlatform.youtubeMusic?.url||'',
+        yt:d.linksByPlatform.youtube?.url||'',
+        sp:d.linksByPlatform.spotify?.url||''
+      }:null;
+      let res=extract(await fetchJsonTimeout(api,3000));
+      if(res&&(res.ytm||res.yt||res.sp))return res;
+      const proxies=[`https://corsproxy.io/?url=${encodeURIComponent(api)}`,`https://api.allorigins.win/raw?url=${encodeURIComponent(api)}`];
+      try{
+        res=await Promise.any(proxies.map(async u=>{
+          const out=extract(await fetchJsonTimeout(u,4500));
+          if(!out||(!out.ytm&&!out.yt&&!out.sp))throw new Error('empty');
+          return out;
+        }));
+        return res;
+      }catch{return null;}
+    }
+    async function resolveMusicBrainzLinks(isrc){
+      if(!isrc)return null;
+      const d=await fetchJsonTimeout(`https://musicbrainz.org/ws/2/isrc/${encodeURIComponent(isrc)}?inc=url-rels&fmt=json`,4000);
+      if(!d?.recordings)return null;
+      let ytm='',yt='',sp='';
+      for(const rec of d.recordings){
+        for(const rel of (rec.relations||[])){
+          const u=rel?.url?.resource||'';if(!u)continue;
+          if(!ytm&&/music\.youtube\.com/i.test(u))ytm=u;
+          else if(!yt&&/(youtube\.com|youtu\.be)/i.test(u))yt=u;
+          else if(!sp&&/open\.spotify\.com\/track/i.test(u))sp=u;
+        }
+      }
+      return(ytm||yt||sp)?{ytm,yt,sp}:null;
+    }
+    async function resolveSongStreamingLinks(title,artist,opts={}){
+      const pref=opts.preferPlatform||'ytm',needYt=opts.needYt!==false,needSp=opts.needSp!==false;
+      const cTitle=cleanSongQuery(title),cArtist=cleanSongQuery(artist),q=[cTitle,cArtist].filter(Boolean).join(' ').trim()||[title,artist].filter(Boolean).join(' ').trim();
+      if(!q)return{ytUrl:'',spUrl:'',ytExact:false,spExact:false};
+
+      let deezerUrl=opts.deezerUrl||'',isrc=opts.isrc||'',itunesUrl='';
+      if(!deezerUrl||!isrc){
+        const dzP=(async()=>{
+          try{
+            let sr=await fetchJsonp(`https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=4&output=jsonp`,4500);
+            if((!sr?.data?.length)&&cTitle&&cArtist)sr=await fetchJsonp(`https://api.deezer.com/search?q=${encodeURIComponent(cTitle)}&limit=4&output=jsonp`,4500);
+            const hit=pickBestTrackMatch(sr?.data,cTitle,x=>x.title);
+            if(hit){
+              if(!deezerUrl&&hit.link)deezerUrl=hit.link;
+              if(!isrc&&hit.id){
+                const tr=await fetchJsonp(`https://api.deezer.com/track/${hit.id}?output=jsonp`,4000).catch(()=>null);
+                if(tr?.isrc)isrc=tr.isrc;
+                if(!deezerUrl&&tr?.link)deezerUrl=tr.link;
+              }
+            }
+          }catch{}
+        })();
+        const itP=(async()=>{
+          try{
+            const sr=await fetchJsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=4`,4500);
+            const hit=pickBestTrackMatch(sr?.results,cTitle,x=>x.trackName);
+            if(hit?.trackViewUrl)itunesUrl=hit.trackViewUrl;
+          }catch{}
+        })();
+        await Promise.all([dzP,itP]);
+      }
+
+      let ytm='',yt='',sp='';
+      for(const seed of [deezerUrl,itunesUrl].filter(Boolean)){
+        if((!needYt||ytm||yt)&&(!needSp||sp))break;
+        const od=await resolveOdesliLinks(seed);
+        if(od){ytm=ytm||od.ytm;yt=yt||od.yt;sp=sp||od.sp;}
+      }
+      if(((needYt&&!ytm&&!yt)||(needSp&&!sp))&&isrc){
+        const mb=await resolveMusicBrainzLinks(isrc);
+        if(mb){ytm=ytm||mb.ytm;yt=yt||mb.yt;sp=sp||mb.sp;}
+      }
+
+      const exactYt=pref==='yt'?(yt||ytm):(ytm||yt);
+      const fbYt=pref==='yt'?`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`:`https://music.youtube.com/search?q=${encodeURIComponent(q)}`;
+      const fbSp=`https://open.spotify.com/search/${encodeURIComponent(q)}`;
+      return{
+        ytUrl:needYt?(exactYt||fbYt):'',
+        spUrl:needSp?(sp||fbSp):'',
+        ytExact:Boolean(exactYt),
+        spExact:Boolean(sp)
+      };
+    }
+    function mergeStreamingLinksIntoList(list,res,needYt,needSp){
+      const out=[...list];let changed=false;
+      const applyOne=(url,isMatchFn)=>{
+        if(!url)return;
+        const idx=out.findIndex(x=>isMatchFn(x.url));
+        if(idx>=0){if(isSearchRefUrl(out[idx].url)&&!isSearchRefUrl(url)){out[idx]={...out[idx],url};changed=true;}}
+        else{out.push({label:'',url});changed=true;}
+      };
+      if(needYt&&res.ytUrl)applyOne(res.ytUrl,isYtUrl);
+      if(needSp&&res.spUrl)applyOne(res.spUrl,isSpUrl);
+      return{list:out,changed};
+    }
+    async function autoFillEditorLinks(opts={}){
+      const title=(opts.title??$('inTitle').value).trim(),artist=(opts.artist??$('inArtist').value).trim();
+      if(!title&&!artist){if(!opts.quietIfFilled){showToast(i18n[lang].toastLinksNeedTitle);$('inTitle').focus();}return false;}
+      const cur=getEffEditorRefs();
+      const needYt=!hasYtLink(cur)||cur.some(x=>isYtUrl(x.url)&&isSearchRefUrl(x.url));
+      const needSp=!hasSpLink(cur)||cur.some(x=>isSpUrl(x.url)&&isSearchRefUrl(x.url));
+      if(!needYt&&!needSp){if(!opts.quietIfFilled)showToast(i18n[lang].toastLinksAlready);return false;}
+
+      const btn=$('btnAutoFillLinks'),prevHtml=btn?btn.innerHTML:'';
+      if(btn){btn.disabled=true;btn.innerHTML='⏳ ...';}
+      try{
+        const pref=$('inRefYtPref')?.value||loadPref('yt_pref','ytm');
+        const res=await resolveSongStreamingLinks(title,artist,{preferPlatform:pref,deezerUrl:opts.deezerUrl,isrc:opts.isrc,needYt,needSp});
+        const merged=mergeStreamingLinksIntoList(editorRefUrls,res,needYt,needSp);
+        if(merged.changed){
+          editorRefUrls=merged.list;renderEditorRefLinks();render();
+          if(!$('autoFillModal').classList.contains('hidden'))renderProtectionBar();
+          const anyExact=(needYt&&res.ytExact)||(needSp&&res.spExact),allExact=(!needYt||res.ytExact)&&(!needSp||res.spExact);
+          showToast(allExact?i18n[lang].toastLinksExact:(anyExact?i18n[lang].toastLinksMixed:i18n[lang].toastLinksSearch));
+          return true;
+        }
+        return false;
+      }finally{
+        if(btn){btn.disabled=false;btn.innerHTML=prevHtml;}
+      }
+    }
+
     // AUTO-COMPLETAR (LRCLIB + DEEZER JSONP + PARSER TUNEBAT + IMPORTAR PDF / WORD / TEXTO)
     function fetchJsonp(url,timeoutMs=6000){
       return new Promise((res,rej)=>{
@@ -1686,10 +1868,11 @@
       if(f==='key')return !manualFields.key;
       if(f==='time')return !manualFields.time;
       if(f==='body'){const b=$('inBody').value.trim();return !b||((b==='# Verso 1'||b==='# Verse 1')&&!manualFields.body);}
+      if(f==='links'){const cur=getEffEditorRefs();return !hasYtLink(cur)||!hasSpLink(cur);}
       return false;
     }
     function renderProtectionBar(){
-      const fs=[['title',i18n[lang].songTitle],['artist',i18n[lang].artist],['key',i18n[lang].key],['bpm','BPM'],['time',i18n[lang].timeSig],['body',i18n[lang].lyricsBadge]];
+      const fs=[['title',i18n[lang].songTitle],['artist',i18n[lang].artist],['key',i18n[lang].key],['bpm','BPM'],['time',i18n[lang].timeSig],['body',i18n[lang].lyricsBadge],['links',i18n[lang].linksBadge]];
       $('afProtectionBar').innerHTML=fs.map(([k,l])=>{const ok=canAutoFillField(k);return`<span class="px-2 py-0.5 rounded-full font-semibold border ${ok?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-slate-200/80 text-slate-600 border-slate-300'}">${ok?'✓':'🔒'} ${esc(l)}</span>`;}).join('')+`<span class="ml-auto text-[10px] text-slate-500">✓ ${esc(i18n[lang].fieldWillFill)} · 🔒 ${esc(i18n[lang].fieldProtected)}</span>`;
     }
     function updateTunebatLink(){const t=($('afTitle').value||$('inTitle').value||'').trim(),a=($('afArtist').value||$('inArtist').value||'').trim(),q=encodeURIComponent([t,a].filter(Boolean).join(' '));$('afTunebatLink').href=q?`https://tunebat.com/Search?q=${q}`:'https://tunebat.com';}
@@ -1721,10 +1904,10 @@
       const [lrcList,dzList]=await Promise.all([lrcP,dzP]),merged=[];
       lrcList.slice(0,8).forEach(l=>{
         const nt=normCmp(l.trackName),na=normCmp(l.artistName),dz=dzList.find(d=>normCmp(d.title)===nt||(normCmp(d.title).includes(nt)&&normCmp(d.artist?.name).includes(na)))||dzList.find(d=>normCmp(d.title).includes(nt)),bpm=dz&&dz.bpm>0?Math.round(dz.bpm):null;
-        merged.push({title:l.trackName||'',artist:l.artistName||'',album:l.albumName||'',duration:l.duration||0,bpm,lyrics:(l.plainLyrics||'').trim(),src:'LRCLIB'+(bpm?' + Deezer':'')});
+        merged.push({title:l.trackName||'',artist:l.artistName||'',album:l.albumName||'',duration:l.duration||0,bpm,lyrics:(l.plainLyrics||'').trim(),deezerUrl:dz?.link||'',isrc:dz?.isrc||'',src:'LRCLIB'+(bpm?' + Deezer':'')});
       });
-      if(!merged.length&&qt&&qa){try{const r=await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(qa)}/${encodeURIComponent(qt)}`);if(r.ok){const d=await r.json();if(d.lyrics){const dz=dzList[0];merged.push({title:qt,artist:qa,album:'',duration:0,bpm:dz&&dz.bpm>0?Math.round(dz.bpm):null,lyrics:d.lyrics.trim(),src:'Lyrics.ovh'});}}}catch{}}
-      dzList.forEach(d=>{if(!d?.title)return;if(!merged.some(m=>normCmp(m.title)===normCmp(d.title)&&normCmp(m.artist)===normCmp(d.artist?.name)))merged.push({title:d.title,artist:d.artist?.name||'',album:d.album?.title||'',duration:d.duration||0,bpm:d.bpm>0?Math.round(d.bpm):null,lyrics:'',src:'Deezer'});});
+      if(!merged.length&&qt&&qa){try{const r=await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(qa)}/${encodeURIComponent(qt)}`);if(r.ok){const d=await r.json();if(d.lyrics){const dz=dzList[0];merged.push({title:qt,artist:qa,album:'',duration:0,bpm:dz&&dz.bpm>0?Math.round(dz.bpm):null,lyrics:d.lyrics.trim(),deezerUrl:dz?.link||'',isrc:dz?.isrc||'',src:'Lyrics.ovh'});}}}catch{}}
+      dzList.forEach(d=>{if(!d?.title)return;if(!merged.some(m=>normCmp(m.title)===normCmp(d.title)&&normCmp(m.artist)===normCmp(d.artist?.name)))merged.push({title:d.title,artist:d.artist?.name||'',album:d.album?.title||'',duration:d.duration||0,bpm:d.bpm>0?Math.round(d.bpm):null,lyrics:'',deezerUrl:d.link||'',isrc:d.isrc||'',src:'Deezer'});});
       afResultsData=merged;
       if(!merged.length){$('afResults').innerHTML=`<p class="text-xs text-slate-500 text-center py-8">${esc(i18n[lang].noResultsFound)}</p>`;return;}
       $('afResults').innerHTML=merged.map((m,i)=>{
@@ -1763,7 +1946,11 @@
       showToast(n>0?(overwrite?i18n[lang].toastDocReplaced:`${i18n[lang].toastAutoFilled} (${n})`):i18n[lang].toastNothingToFill);
       return n;
     }
-    const applyAutoFillIndex=i=>{if(afResultsData[i])applySafeMeta(afResultsData[i],false);};
+    const applyAutoFillIndex=async i=>{
+      const it=afResultsData[i];if(!it)return;
+      applySafeMeta(it,false);
+      await autoFillEditorLinks({title:it.title||$('inTitle').value,artist:it.artist||$('inArtist').value,deezerUrl:it.deezerUrl,isrc:it.isrc,quietIfFilled:true});
+    };
     const applyPastedTunebatMeta=()=>applySafeMeta(parseMusicMetaFromText($('afTunebatPaste').value),false);
 
     // PARSER INTELIGENTE DE DOCUMENTOS (PDF / WORD / CHORDPRO / TEXTO)
@@ -2146,7 +2333,9 @@
       if(!parsedDocData)return;
       const payload={...parsedDocData,body:$('afDocBodyPreview').value};
       applySafeMeta(payload,overwrite);
+      const wantLinks=$('afDocAutoLinksChk')?.checked;
       closeAutoFillModal();
+      if(wantLinks)autoFillEditorLinks({title:payload.title||$('inTitle').value,artist:payload.artist||$('inArtist').value,quietIfFilled:true});
     }
 
     // TEORÍA MUSICAL
@@ -2254,7 +2443,7 @@
         let bf=-1;for(let f=0;f<=sF+3;f++){if(f>0&&f<sF)continue;if((tun[bS]+f)%12===tb){bf=f;break;}}
         if(bf===-1)continue;const sh=[-1,-1,-1,-1,-1,-1];sh[bS]=bf;const u=new Set([tb]);
         for(let s=bS+1;s<6;s++){let bF=-1,bs=-999;for(let f=0;f<=sF+3;f++){if(f>0&&f<sF)continue;const pc=(tun[s]+f)%12;if(!pcs.includes(pc))continue;const sc=(!u.has(pc)?10:0)+(f===0?3:-Math.abs(f-sF));if(sc>bs){bs=sc;bF=f;}}if(bF!==-1){sh[s]=bF;u.add((tun[s]+bF)%12);}}
-        const pl=sh.filter(x=>x>=0).length,pos=sh.filter(x=>x>0),sp=pos.length?Math.max(...pos)-Math.min(...pos):0,ts=u.size*15+pl*3-sF*.5-(sp>3?25:0);
+        const pl=sh.filter(x=>x>=0).length,pos=sh.filter(f=>f>0),sp=pos.length?Math.max(...pos)-Math.min(...pos):0,ts=u.size*15+pl*3-sF*.5-(sp>3?25:0);
         if(pl>=4&&sp<=3&&ts>bSc){bSc=ts;best=sh;}
       }
       return best;
