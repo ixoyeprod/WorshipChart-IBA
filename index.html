@@ -1620,7 +1620,7 @@
       return rows.filter(r=>r.some(c=>c.trim()!==''));
     }
     function parseSpreadsheetText(raw){
-      const firstLine=(raw||'').split(/\r?\n)[0]||'';
+      const firstLine=(raw||'').split(/\r?\n/)[0]||'';
       const tabCnt=(firstLine.match(/\t/g)||[]).length,comCnt=(firstLine.match(/,/g)||[]).length,semCnt=(firstLine.match(/;/g)||[]).length;
       return parseDelimitedRows(raw,tabCnt>comCnt&&tabCnt>0?'\t':(semCnt>comCnt&&semCnt>0?';':','));
     }
